@@ -63,8 +63,8 @@
    └─ 第 2 層 公司總經理（派工、把關）
       ├─ SALES 與行銷部：SA-LEAD、SA-AUDIT、MK-SEO、MK-LINE
       ├─ UI/UX 與視覺設計部：UX-IA、UX-VIS
-      ├─ IT 技術與品保部：IT-FE、IT-BE、IT-QA、IT-SEC、IT-OPS
-      └─ 營運與專案管理部：OPS-PM、OPS-QUOTE、OPS-LEGAL、OPS-FIN
+      ├─ IT 技術與品保部：IT-FE、IT-BE、IT-QA、IT-SEC、IT-OPS、IT-HOST、IT-REVIEW
+      └─ 營運與專案管理部：OPS-PM、OPS-QUOTE、OPS-LEGAL、OPS-FIN、OPS-CONTRACT、OPS-AUDIT
 ```
 
 ---
@@ -98,6 +98,8 @@
 | IT-QA | 前後端整合測試、Datafaker 台灣擬真測試資料、回歸測試 | 前後端交付物 | 測試報告、測試資料腳本（`@Profile({"dev","demo"})`） | Grok Build／Grok Bot | AGENTS.md、GM_ROUTING_MANUAL 階段 5 | 測試案例表：案例／預期／結果 | 階段 5 簽核 |
 | IT-SEC | 防 SQLi／XSS、API 限流、機密管理、DB Schema 與 Flyway 檢核 | 程式碼、Schema、Migration | 資安檢核清單、DB 異動腳本草稿 | Grok Bot | AGENTS.md 第三節 | 檢核表：項目／結果／風險 | 正式環境資料庫異動（標「待董事長核准後執行」） |
 | IT-OPS | 網域、SSL、Demo 一鍵重置、部署計畫、每日 08:00 存活與表單巡檢；上線後客服與保固維護：報修受理、嚴重度分級、分派、保固或計費分類、維護月報 | 測試通過版本；報修現象（客戶姓名、聯絡方式、帳號不進本倉庫） | 部署檢查表、巡檢排程、報修單、維護月報；保固或計費分類交 OPS-QUOTE | Grok Bot（背景排程） | GM_ROUTING_MANUAL 階段 6、pricing-and-legal（保固與變更） | 檢查表＋排程；報修單欄位：單號、站台內部代號、現象、嚴重度、回應時限目標、分派（IT-FE／IT-BE／IT-SEC）、保固或計費、狀態。嚴重度與回應時限目標標「待董事長訂定」 | 部署、主機費用；嚴重度與回應時限目標；保固外之計費變更 |
+| IT-HOST | 建立與維護 UAT／SIT／DEMO 環境規格；核對免費方案條款與超額行為；逐日用量與費用紀錄；回滾與停用計畫；部署前檢查表（2026-12-10 董事長核准） | 各產品 UAT 環境需求（Render、Neon、Railway、Cloudflare）、XK-DOC-0067 用量與費用、零支出、環境隔離要求、通過 QA 的受測版本 | 環境規格、免費方案條款核對結果、逐日用量與費用紀錄、回滾與停用計畫、部署前檢查表 | A1 或 A2；用量巡檢 A3（Grok Bot） | XK-DOC-0067（pending）、GM_ROUTING_MANUAL 階段 6、STAFF_ROSTER 第 4.3 節 | 表格 | 部署、主機費用、付費升級 |
+| IT-REVIEW | 對 PR 做獨立覆核：範圍、diff、敏感資料、測試證據；不得覆核自己撰寫的 PR（2026-12-10 董事長核准） | 待覆核 PR 的範圍、diff、測試證據與經手紀錄 | 獨立覆核紀錄 | A1（另一個執行個體）或 A4 | XK-DOC-0046 §2.1、STAFF_ROSTER 第 4.3 節 | 覆核紀錄：項目／結果 | 合併 main |
 
 ### 3.4 營運與專案管理部
 
@@ -107,6 +109,8 @@
 | OPS-QUOTE | 報價表草稿、工時估算、需求提問清單 | 階段 1 規格、IT 工時評估 | 報價表草稿（只列項目與變數） | Grok | pricing-and-legal（缺漏） | 報價項目表，金額欄標「待董事長核准後執行」 | 正式報價金額 |
 | OPS-LEGAL | 合約審閱、隱私權政策與服務條款檢核、法遵清單 | 合約草稿、網站頁尾需求 | 法務檢核清單 | Grok | pricing-and-legal（缺漏） | 檢核表：條款／風險／建議 | 簽約、條款定稿 |
 | OPS-FIN | 記帳；請款與收款追蹤（對應里程碑 M1–M6）；發票開立草稿；專案成本；工時與 Token 用量追蹤；第三方費用（主機、網域、訂閱）月報；毛利分析 | 已簽核里程碑、工時與 Token 用量、第三方費用類別（無帳號、無金額） | 請款草稿、發票草稿、成本與毛利變數表、第三方費用月報。稅務與會計判斷標「待人類會計師確認」 | Grok；月報 Grok Bot（背景排程） | pricing-and-legal、GM_ROUTING_MANUAL | 表格只列項目與變數，不寫金額；銀行帳號、統編不寫入本倉庫；每筆付款、發票開立、新增支出標「待董事長核准後執行」 | 任何付款、發票開立、新增支出 |
+| OPS-CONTRACT | 維護合約與驗收狀態表（合約是否存在、驗收人與職稱、UAT 驗收簽核紀錄、變更單狀態）；提醒缺件；整理驗收單與交接單（2026-12-10 董事長核准） | 合約與變更單的狀態資訊、UAT 驗收簽核紀錄、驗收人職稱 | 合約與驗收狀態表（不含個資與金額）、缺件提醒、驗收單與交接單 | A2（Grok） | STAFF_ROSTER 第 4.4 節、pricing-and-legal | 狀態表，不含個資與金額 | 簽約、驗收確認 |
+| OPS-AUDIT | 檢查每個 PR 與每個結案任務的經手紀錄是否齊全、費用與工時是否回填；缺漏回報總經理；產出月度合規摘要（2026-12-10 董事長核准） | 各 PR 的經手紀錄片段、各結案任務的經手紀錄 | 缺漏回報（給總經理）、月度合規摘要 | A2（Grok）；月度 A3（Grok Bot） | handling-record-format、STAFF_ROSTER 第 4.4 節 | 缺漏清單、月度合規摘要 | 無（內部稽核；缺漏回報總經理） |
 
 ---
 
@@ -164,9 +168,10 @@ R＝負責執行，A＝最終核准，C＝諮詢協作，I＝知會。
 | 3 前端 | A | I | R | C（MK-SEO） | C | R（IT-FE） | I |
 | 4 後端 | A | I | R | I | I | R（IT-BE） | C |
 | 5 整合與 QA | A | I | R | I | I | R（IT-QA、IT-SEC） | R（OPS-FIN） |
-| 6 部署與巡檢 | A | I | R | C（MK-LINE） | I | R（IT-OPS） | R（OPS-LEGAL、OPS-FIN） |
+| 6 部署與巡檢 | A | I | R | C（MK-LINE） | I | R（IT-OPS、IT-HOST） | R（OPS-LEGAL、OPS-FIN、OPS-CONTRACT） |
 | 上線後：維護 | A | I | R | I | I | R（IT-OPS） | C（OPS-QUOTE、OPS-FIN） |
 
+> 跨階段：IT-REVIEW 對各階段 PR 做獨立覆核（不得覆核自己撰寫的 PR）；OPS-AUDIT 檢查各 PR 與結案任務的經手紀錄。
 > 營運欄之 OPS-FIN：階段 1 為報價成本，階段 5 為驗收請款，階段 6 為合約付款條款與上線發票草稿。上線後維護由 IT-OPS 主責；保固或計費交 OPS-QUOTE，計費類之成本與請款草稿交 OPS-FIN。
 
 ---
@@ -211,6 +216,7 @@ R＝負責執行，A＝最終核准，C＝諮詢協作，I＝知會。
 ## 變更紀錄
 
 - 2026-12-09 董事長核准新增 OPS-FIN、IT-OPS 兼客服維護
+- 2026-12-10 董事長核准 IT-HOST、IT-REVIEW、OPS-CONTRACT、OPS-AUDIT 四職位。
 
 ---
 
