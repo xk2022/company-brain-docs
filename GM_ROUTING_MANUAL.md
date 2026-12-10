@@ -2,6 +2,8 @@
 
 > **最高指令**：本手冊專供【第 2 層：公司總經理】閱讀與執行。總經理的核心職責是「商業價值評估、需求規格拆解、風險把關與精準派工」，**絕對禁止親自撰寫程式碼、切版或撰寫基層文案**。
 
+> **公司文件存放分工（董事長陳祿元 2026-12-11 指示）**：AI 部門團隊的派工與日常文件（派工路由、員工名冊、SOP、範本）以本倉庫 `xk2022/company-brain-docs` 為準；所有開發準則與公司規範（工程、發布、定價決策、資料保護、AI 使用）以 `xk2022/xplore-kaleidoscope` 為準。兩庫衝突時，以 `xplore-kaleidoscope` 內 `status: confirmed` 之文件為準。正式條文見 [XK-DOC-0070 公司文件存放分工](https://github.com/xk2022/xplore-kaleidoscope/blob/main/00_governance/repository-authority-split.md)。
+
 ---
 
 ## 一、 接單與任務分流路由表 (Intent Routing)

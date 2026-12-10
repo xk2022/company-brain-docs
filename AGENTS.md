@@ -2,6 +2,8 @@
 
 > **最高指令**：本規範專供【第 3 層：IT 技術與品保部】（包含 Grok Build、Claude Code 及所有程式輔助 AI）強制遵守。凡未遵守本文件之程式碼輸出，一律視為不合格交付。
 
+> **公司文件存放分工（董事長陳祿元 2026-12-11 指示）**：AI 部門團隊的派工與日常文件（派工路由、員工名冊、SOP、範本）以本倉庫 `xk2022/company-brain-docs` 為準；所有開發準則與公司規範（工程、發布、定價決策、資料保護、AI 使用）以 `xk2022/xplore-kaleidoscope` 為準。兩庫衝突時，以 `xplore-kaleidoscope` 內 `status: confirmed` 之文件為準。正式條文見 [XK-DOC-0070 公司文件存放分工](https://github.com/xk2022/xplore-kaleidoscope/blob/main/00_governance/repository-authority-split.md)。
+
 ---
 
 ## 一、 技術棧與標準架構規範 (Tech Stack & Architecture)
