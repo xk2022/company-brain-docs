@@ -33,7 +33,7 @@
    - 涉及技術或制度變更的 PR，必須經過獨立角色覆核（撰寫者不得覆核自己的 PR）。**單帳號（`xk2022`）下，獨立覆核以固定首行 PR COMMENT 為依據：`Reviewer: ROLE｜Head SHA｜PASS/FAIL｜GATE2 隔離`，不以 GitHub Approved 綠勾為依據；Head SHA 變動即須重新覆核**（`XK-DOC-0046 v1.12` §1.3）。最終由**董事長核准後合併進 `main`**（全公司所有分支含純文件分支 `doc/*` 一律採**標準 Merge Commit（`--merge`）**合併進 `main`，保留完整分支合併軌跡，禁用 Squash Merge／Rebase；AI 代理一律不得自行合併，須由董事長核准後執行；**董事長核准以 PR COMMENT `CHAIRMAN-APPROVED <SHA>` 記錄，`<SHA>` 須等於合併時的 PR Head SHA**）。
 4. **三級寫入矩陣（`XK-DOC-0046 v1.12` §1.2，2026-12-11 董事長拍板）**：
    - **A 級**：`xplore-kaleidoscope/20_memory/**` 動態記憶區，授權 GM 直推 `main`（僅限 `20_memory/**`，不得夾帶 B 級檔案；既有凍結範圍如 `02_TASKS/legacy/` 非董事長另行裁示不得修改）。
-   - **B 級**：`xplore-kaleidoscope` 內 `status: confirmed` 規範與 `10_decisions/`、本倉庫（`company-brain-docs`）全庫，一律 `doc/<XS或XKS編號>-<slug>` 分支 → PR → `main`，依上列第 3 點覆核與核准，**不再有直推例外**（2026-12-11 當日 6 筆 B 級直推已由董事長追認，見 `XK-DEC-0009`）。
+   - **B 級**：`xplore-kaleidoscope` 內 `status: confirmed` 規範與 `10_decisions/`、本倉庫（`company-brain-docs`）全庫，一律 `doc/<XS或XKS編號>-<slug>` 分支 → PR → `main`，依上列第 3 點覆核與核准，**不再有直推例外**（2026-12-11 當日 9 筆 B 級直推（含 `ad6dfa6`、`0c486cf`、`ace7d98`）已由董事長追認，見 `XK-DEC-0009`）。
    - **C 級**：各案專案倉、共用庫等程式倉，工作分支 → PR → `dev`；嚴禁直推 `dev`／`main`。
    - **新倉初始化 1 次直推例外**：新建（空）專案倉於建倉當下得直推 1 次僅含 `README.md`、`AGENTS.md`、LICENSE、`.gitignore` 等文件之初始化提交並記錄 SHA；程式骨架經 PR #1 進 `dev`；其後一律走 A／B／C 路徑。
 5. **重大裁示兩邊並記（R10）**：重大裁示於 `xplore-kaleidoscope/20_memory` 留日常討論過程（A 級）；定案後再經 B 級 PR 以 `XK-DEC-NNNN` 寫入 `xplore-kaleidoscope/10_decisions/`。`20_memory` 的 `DEC-2026-MMDD-NN` 不單獨作為 `confirmed` 規範依據。
