@@ -141,19 +141,19 @@ company-brain-docs/
 | 類別 | 可否寫入 | 出處 |
 | :-- | :-- | :-- |
 | 金額（含報價金額、合約金額）與含金額之報價、合約草稿 | **可以**（自 2026-12-11 起） | [ops-dept/contract-template.md](ops-dept/contract-template.md) 使用說明第 2 點；[ops-dept/pricing-and-legal.md](ops-dept/pricing-and-legal.md) 第 9.3 節 C1；[AI_TEAM_STRUCTURE.md](AI_TEAM_STRUCTURE.md) |
-| 憑證、密碼、權杖 | **不得**；例外：Basic Auth 與 UAT 測試環境憑證**可以**（董事長決定，2026-12-11），正式環境憑證、密碼、權杖仍不得 | [ops-dept/contract-template.md](ops-dept/contract-template.md) 使用說明第 2 點 |
+| 憑證、密碼、權杖 | **不得**（正式與 UAT 皆然，含 Basic Auth 與金鑰；董事長裁定方案 B，2026-12-11）；UAT 測試憑證存放於公司 Drive 內僅董事長可存取之 Google 文件，本倉庫只放該文件連結 | [ops-dept/contract-template.md](ops-dept/contract-template.md) 使用說明第 2 點 |
 | 銀行帳號 | **不得** | 同上；[AI_TEAM_STRUCTURE.md](AI_TEAM_STRUCTURE.md) |
 | 個人資料／客戶個資 | **不得**（姓名以外之個人資料，如身分證字號、電話、Email、地址）；例外：客戶真實姓名**可以**（董事長決定，2026-12-11） | 同上；[STAFF_ROSTER.md](STAFF_ROSTER.md) 第 8 節第 3 點 |
-| 帳密 | **不得**；例外：Basic Auth 與 UAT 測試環境帳密**可以**（董事長決定，2026-12-11），正式環境與後台管理帳號密碼仍不得 | [STAFF_ROSTER.md](STAFF_ROSTER.md) 第 8 節第 3 點；[ops-dept/handling-record-format.md](ops-dept/handling-record-format.md) 第 2 節 |
+| 帳密 | **不得**（含 Basic Auth 與 UAT 測試環境帳密，董事長裁定方案 B，2026-12-11）；UAT 測試帳密存放方式同上，正式環境與後台管理帳號密碼同樣不得 | [STAFF_ROSTER.md](STAFF_ROSTER.md) 第 8 節第 3 點；[ops-dept/handling-record-format.md](ops-dept/handling-record-format.md) 第 2 節 |
 | 未公開客戶名稱 | **可以**（客戶真實姓名，董事長決定，2026-12-11 起） | 同上 |
 | 統編 | **不得** | [AI_TEAM_STRUCTURE.md](AI_TEAM_STRUCTURE.md) OPS-FIN 列 |
 | 報價底價 | **不得寫入經手紀錄** | [ops-dept/handling-record-format.md](ops-dept/handling-record-format.md) 第 2 節 |
 | 客戶資料、客戶專屬內容、名單本體 | **不得**；客戶資料不進本倉庫，客戶資料存放路徑仍待確認；名單本體不得提交進本倉庫，存放位置待董事長指定 | [AI_TEAM_STRUCTURE.md](AI_TEAM_STRUCTURE.md) 第 4.3 節、第七節；[ops-dept/handling-record-format.md](ops-dept/handling-record-format.md) 第 3 節；[sales-dept/lead-gen-sop.md](sales-dept/lead-gen-sop.md) 第 2 節 |
 
-- 依 XK-DOC-0070 第 4 節與 XK-DOC-0023（資料保護）：兩庫皆不得寫入憑證、密碼或權杖；測試環境或後台管理帳號與明文密碼屬禁止項；銀行帳號與個人資料同樣不得寫入。惟依董事長決定（2026-12-11），客戶真實姓名與 Basic Auth／UAT 測試環境憑證可以寫入本倉庫。
+- 依 XK-DOC-0070 第 4 節與 XK-DOC-0023（資料保護）：兩庫皆不得寫入憑證、密碼或權杖；測試環境或後台管理帳號與明文密碼屬禁止項；銀行帳號與個人資料同樣不得寫入。依董事長裁定方案 B（2026-12-11），客戶真實姓名、專案名稱與金額可以寫入本倉庫；憑證、Token 與金鑰（正式與 UAT 皆然，含 Basic Auth）一律不得寫入，UAT 測試憑證存放於公司 Google Drive（system.xk2022）內僅董事長可存取之 Google 文件，本倉庫只保留該文件的連結。
 - 範例一律使用合成資料（[STAFF_ROSTER.md](STAFF_ROSTER.md) 第 8 節第 3 點）。
 - 允許金額進庫，不改變「正式報價金額只出草稿並標『待董事長核准後執行』」的紅線（[GM_ROUTING_MANUAL.md](GM_ROUTING_MANUAL.md) 第三節）。
-- 客戶真實姓名、Basic Auth 與 UAT 測試環境憑證**可以**寫入本倉庫（董事長決定，2026-12-11）；上列其他禁止項不變。
+- 客戶真實姓名、專案名稱與金額**可以**寫入本倉庫；憑證、Token 與金鑰（正式與 UAT 皆然）**不得**寫入，UAT 測試憑證只存於董事長專屬之 Google 文件，本倉庫僅留連結（董事長裁定方案 B，2026-12-11）；上列其他禁止項不變。
 
 ## 7. 部門子手冊狀態
 
@@ -187,3 +187,4 @@ company-brain-docs/
 | 2026-12-11 | 員工名冊與三份部門子手冊（獲客、提案、報價）核准轉正為 v1.0（董事長 2026-12-11 核准） | #12 |
 | 2026-12-11 | 第 6 節四列與各文件禁止條文補註例外（客戶真實姓名、Basic Auth 與 UAT 測試環境憑證可寫入；董事長 2026-12-11「全部對齊」） | #13 |
 | 2026-12-11 | 專案名稱比照客戶名稱可入庫；對外提案／設計圖未公開客戶名稱須經該客戶同意；合約條款同意乙方私有版本控制儲存庫存放客戶名稱、專案名稱及 Basic Auth／UAT 測試憑證；「不填價格／無金額」對齊金額可入庫（董事長 2026-12-11 11:01「都改，都授權」） | #14 |
+| 2026-12-11 | 第 6 節：撤回「Basic Auth 與 UAT 測試環境憑證可寫入本倉庫」；憑證、Token 與金鑰（正式與 UAT 皆然）一律不得寫入，UAT 測試憑證存於董事長專屬之 Google 文件、本倉庫只留連結；客戶真實姓名、專案名稱與金額維持可寫入（董事長裁定方案 B，2026-12-11） | 〔本 PR〕 |
