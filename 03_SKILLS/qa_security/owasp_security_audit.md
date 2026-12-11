@@ -1,6 +1,12 @@
 # 技能切片：OWASP 資安審查與敏感資料掃描 (owasp_security_audit.md)
 
-- **適用角色**：`SECURITY_AGENT`｜**執行關卡**：Quality Gate L2 & 上線前安檢
+- **適用角色**：`SECURITY_AGENT`｜**執行關卡**：**Stage 3 架構安檢（必須製作）**、Quality Gate L2 & 上線前安檢
+- **Stage 3 必做標準模板**：`xk2022/xplore-kaleidoscope` `11_templates/stage3-security-mandatory-arch-audit-template.md`（實作檔依 R2 落於專案倉 `docs/`）
+- **產出物**：《資安稽核報告》（含漏洞風險等級、敏感資料掃描結果與修復建議）
+
+## 0. Stage 3 架構安檢必做規範
+
+- 凡案件進入 Stage 3，`SECURITY_AGENT` **必須製作**獨立之《Stage 3 架構資安稽核報告》，並以總部庫 `11_templates/stage3-security-mandatory-arch-audit-template.md` 作為標準模板，逐項審查架構設計書與 UI/UX 規格書；未產出並通過此必做安檢報告前，不得交付 `DEVELOPER` 拆卡與開發。
 
 ## 1. 程式碼與架構資安檢查清單
 
