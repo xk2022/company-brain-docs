@@ -4,14 +4,16 @@
 
 ## 一、 部門使命與核心職責
 
-維護全公司交付品質與資安底線，以「獨立第三方紅隊（Red-Team）」視角執行 `GATE 2` 技術審查與資安稽核，杜絕 AI 幻覺完工與資料外洩。
+維護全公司交付品質與資安底線，以「獨立第三方紅隊（Red-Team）」視角執行 **Stage 3 架構資安預審** 與 **Stage 4 `GATE 2` 技術審查與資安稽核**，杜絕 AI 幻覺完工與資料外洩。
 
 ## 二、 標準作業節奏 (Department SOP)
 
-1. **獨立功能與 RWD 驗收 (`QA_AGENT`)**：依 `functional_rwd_qa.md` 逐條核對 PRD、實測至少 3 項異常邊界條件、查核 `375px/768px/1440px` 截圖及 PR 經手紀錄片段。
-2. **資安與資料紅線稽核 (`SECURITY_AGENT`)**：依 `owasp_security_audit.md` 檢查權限控制、SQLi/XSS 防護，並掃描確認零正式/UAT 憑證、銀行帳號、統編或個資入庫。
+1. **Stage 3 架構安檢（`SECURITY_AGENT` 必做產出）**：**必須製作**《Stage 3 架構資安稽核報告》（標準模板：`xk2022/xplore-kaleidoscope` `11_templates/stage3-security-mandatory-arch-audit-template.md`，實作檔依 R2 落於專案倉 `docs/`），依 `owasp_security_audit.md` 審查系統架構與 UI/UX 規格之存取控制、SQLi/XSS、CORS/安全標頭、檔案上傳限制與 Git 敏感資料掃描；未產出並通過此必做安檢報告前，不得交付 `DEVELOPER` 拆卡開發。
+2. **Stage 4 獨立功能與 RWD 驗收 (`QA_AGENT`)**：依 `functional_rwd_qa.md` 逐條核對 PRD、實測至少 3 項異常邊界條件、查核 `375px/768px/1440px` 截圖及 PR 經手紀錄片段。
+3. **Stage 4 程式碼資安與資料紅線稽核 (`SECURITY_AGENT`)**：依 `owasp_security_audit.md` 檢查權限控制、SQLi/XSS 防護，並掃描確認零正式/UAT 憑證、銀行帳號、統編或個資入庫。
 
 ## 三、 部門交付底線與交接介面
 
-- **交接出口**：產出標準化《QA 與資安審查報告》（`PASS` 交予 GM 執行 `GATE 3` 終審；`FAIL` 附缺陷清單退回 `REWORK`）。
+- **Stage 3 必做交付物 (`SECURITY_AGENT`)**：《Stage 3 架構資安稽核報告》（套用 `11_templates/stage3-security-mandatory-arch-audit-template.md`，含漏洞風險等級、敏感資料掃描結果與修復建議）。
+- **Stage 4 交接出口**：產出標準化《QA 與資安審查報告》（`PASS` 交予 GM 執行 `GATE 3` 終審；`FAIL` 附缺陷清單退回 `REWORK`）。
 - **合規紅線**：**嚴禁直接修改開發者程式碼**；沒有可追溯硬證據嚴禁給予 `PASS`；無權自行批准中高風險資安例外。
