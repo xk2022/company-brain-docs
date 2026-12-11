@@ -2,7 +2,7 @@
 
 - **文件編號**：XK-CHARTER-004
 - **層級**：C0（啟動必讀最高法典）
-- **依據決議**：`XK-DOC-0070 v1.1`（公司文件存放分工：兩庫＋各案獨立專案倉）、`XK-DOC-0046 v1.11`（任務、分支與合併）、`XK-DOC-0020`（命名與編號）、`XK-DOC-0021`（文件欄位）。
+- **依據決議**：`XK-DOC-0070 v1.1`（公司文件存放分工：兩庫＋各案獨立專案倉）、`XK-DOC-0046 v1.12`（任務、分支與合併，含 `XK-DEC-0009` 三級寫入矩陣）、`XK-DOC-0020`（命名與編號）、`XK-DOC-0021`（文件欄位）。
 
 ---
 
@@ -19,19 +19,25 @@
 
 ---
 
-## 2. Git 分支管理與 Pull Request 修改規範 (XK-DOC-0046 v1.11)
+## 2. Git 分支管理與 Pull Request 修改規範 (XK-DOC-0046 v1.12／XK-DEC-0009)
 
 本倉庫（`company-brain-docs`）為純法典與規則庫，預設分支為 `main`，任何修改必須嚴格遵守以下流程：
 
 1. **工作分支鐵律**：
    - 必須從最新 `main` 切出獨立工作分支，**嚴禁直接推送（Push）至 `main` 或 `dev`，嚴禁執行 `Force Push`**。
-   - 分支命名格式：`feat/任務編號-主題`、`fix/任務編號-主題`、`doc/任務編號-主題`、`ci/任務編號-主題`、`hotfix/任務編號-主題`（註：Grok 雲端代理若受平台限制固定使用 `cursor/*` 分支，得依實際平台機制辦理）。
+   - 分支命名統一為 `<type>/<XS或XKS編號>-<slug>`（`type` 限 `feat`、`fix`、`doc`、`ci`、`hotfix`；例：`doc/XS-62-git-governance-fixes`、`feat/XKS-2026-0002-auth-skeleton`）；舊命名保留歷史、不追溯改名。Commit 統一採 Conventional Commits（`feat`、`fix`、`docs`、`ci`、`chore`、`refactor`、`test`；例：`docs(governance): …（XS-62）`）（註：Grok 雲端代理若受平台限制固定使用 `cursor/*` 分支，得依實際平台機制辦理）。
 2. **PR 必附經手紀錄**：
    - 每個 Pull Request 的本文（Description）最前面，**必須附上標準經手紀錄片段**（見 `07_TEMPLATES/HANDLING_RECORD_AND_PR.md`）。
    - **硬性門檻**：缺少經手紀錄片段的 PR，總經理不得驗收，也不得呈報董事長核准。
 3. **獨立覆核與合併**：
-   - 涉及技術或制度變更的 PR，必須經過獨立角色覆核（撰寫者不得覆核自己的 PR），最終由**董事長核准後合併進 `main`**（全公司所有分支含純文件分支 `doc/*` 一律採**標準 Merge Commit（`--merge`）**合併進 `main`，保留完整分支合併軌跡，禁用 Squash Merge／Rebase；AI 代理一律不得自行合併，須由董事長核准後執行）。
-4. **GM 動態記憶區特批寫入權**：依 `XK-DOC-0046 v1.11` 特批，授權 GM 對 `xplore-kaleidoscope/20_memory/**` 具備直接寫入 `main` 之權限；此特批**僅限 `20_memory/**` 動態記憶區**，不及於 `xplore-kaleidoscope` 內 `status: confirmed` 規範文件、本倉庫（`company-brain-docs`）或任何專案 Repo，上述範圍仍須走 PR 與董事長核准。
+   - 涉及技術或制度變更的 PR，必須經過獨立角色覆核（撰寫者不得覆核自己的 PR）。**單帳號（`xk2022`）下，獨立覆核以固定首行 PR COMMENT 為依據：`Reviewer: ROLE｜Head SHA｜PASS/FAIL｜GATE2 隔離`，不以 GitHub Approved 綠勾為依據；Head SHA 變動即須重新覆核**（`XK-DOC-0046 v1.12` §1.3）。最終由**董事長核准後合併進 `main`**（全公司所有分支含純文件分支 `doc/*` 一律採**標準 Merge Commit（`--merge`）**合併進 `main`，保留完整分支合併軌跡，禁用 Squash Merge／Rebase；AI 代理一律不得自行合併，須由董事長核准後執行；**董事長核准以 PR COMMENT `CHAIRMAN-APPROVED <SHA>` 記錄，`<SHA>` 須等於合併時的 PR Head SHA**）。
+4. **三級寫入矩陣（`XK-DOC-0046 v1.12` §1.2，2026-12-11 董事長拍板）**：
+   - **A 級**：`xplore-kaleidoscope/20_memory/**` 動態記憶區，授權 GM 直推 `main`（僅限 `20_memory/**`，不得夾帶 B 級檔案；既有凍結範圍如 `02_TASKS/legacy/` 非董事長另行裁示不得修改）。
+   - **B 級**：`xplore-kaleidoscope` 內 `status: confirmed` 規範與 `10_decisions/`、本倉庫（`company-brain-docs`）全庫，一律 `doc/<XS或XKS編號>-<slug>` 分支 → PR → `main`，依上列第 3 點覆核與核准，**不再有直推例外**（2026-12-11 當日 9 筆 B 級直推（含 `ad6dfa6`、`0c486cf`、`ace7d98`）已由董事長追認，見 `XK-DEC-0009`）。
+   - **C 級**：各案專案倉、共用庫等程式倉，工作分支 → PR → `dev`；嚴禁直推 `dev`／`main`。
+   - **新倉初始化 1 次直推例外**：新建（空）專案倉於建倉當下得直推 1 次僅含 `README.md`、`AGENTS.md`、LICENSE、`.gitignore` 等文件之初始化提交並記錄 SHA；程式骨架經 PR #1 進 `dev`；其後一律走 A／B／C 路徑。
+5. **重大裁示兩邊並記（R10）**：重大裁示於 `xplore-kaleidoscope/20_memory` 留日常討論過程（A 級）；定案後再經 B 級 PR 以 `XK-DEC-NNNN` 寫入 `xplore-kaleidoscope/10_decisions/`。`20_memory` 的 `DEC-2026-MMDD-NN` 不單獨作為 `confirmed` 規範依據。
+6. **平台設定（R7）**：三座核心倉已關閉 `allow_squash_merge`、`allow_rebase_merge`（保留 `allow_merge_commit=true`、`delete_branch_on_merge=false`），從平台端鎖定僅允許兩親 `--merge`。
 
 ---
 

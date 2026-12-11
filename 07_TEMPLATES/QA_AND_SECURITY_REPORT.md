@@ -3,7 +3,7 @@
 - **審查工單編號**：XKS-2026-XXXX
 - **受審分支 / PR**：`feat/XKS-2026-XXXX-feature-name` (PR #XX)
 - **主責開發者 (`Owner`)**：`DEVELOPER_AGENT`
-- **獨立審查人 (`Reviewer`)**：`QA_AGENT` / `SECURITY_AGENT`（確認非本人自審）
+- **獨立審查人 (`Reviewer`)**：`QA_AGENT` / `SECURITY_AGENT`（確認非本人自審；PR COMMENT 首行固定 `Reviewer: ROLE｜Head SHA｜PASS/FAIL｜GATE2 隔離`）
 - **最終審查結論**：`PASS` / `FAIL (退回 REWORK)`
 
 ---
