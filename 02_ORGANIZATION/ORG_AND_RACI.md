@@ -50,6 +50,27 @@
 
 ---
 
+## 三、 AI 員工工具與 Codex（`gpt-relay`）使用權限矩陣（`DEC-2026-1211-04`，2026-12-11 董事長裁示）
+
+| 角色 | 類別 | Codex（透過 `gpt-relay`） | 主要可用工具 | 備註 |
+| :--- | :--- | :--- | :--- | :--- |
+| GROK GM（總經理） | 第 2 層 | ❌ 不再代送 | 檔案系統、Git、網頁檢索 | **覆核與監督**：覆核拆卡、交底包與 Codex 交付，不代 `DEVELOPER` 轉派或發送 Codex 任務 |
+| `SALES` | 法典按需員工 | ❌ 禁用 | 檔案系統、網頁檢索 | — |
+| `DESIGN` | 法典按需員工 | ❌ 禁用 | 檔案系統、網頁檢索 | — |
+| `ARCHITECT` | 法典按需員工 | ❌ 禁用 | 檔案系統、網頁檢索 | — |
+| `DEVELOPER`／`DEVELOPER_AGENT` | 法典按需員工 | ✅ **唯一獲准** | 檔案系統、Shell、Git、測試、Codex（`gpt-relay`） | 多 PR 階段性拆卡執行、自行產出交底包（含 `XK-DOC-0048` 八項固定首層目錄與 `XK-DOC-0056` 檢核）、直接發送 Codex 開發任務 |
+| `QA` | 法典按需員工 | ❌ 禁用 | 檔案系統、Shell、測試工具 | 維持獨立驗收（開發者不自驗） |
+| `SECURITY` | 法典按需員工 | ❌ 禁用 | 檔案系統、Shell、資安檢核工具 | 維持獨立資安審查 |
+| `OPS` | 法典按需員工 | ❌ 禁用 | 檔案系統、網頁檢索 | — |
+| 傳產客戶獵頭專員 | 獨立常駐 Bot（向總經理匯報） | ❌ 禁用 | 獨立瀏覽器桌面、檔案系統、網頁檢索 | 名單調研與官網健檢；不得擅自對外發信 |
+
+- **`DEVELOPER` 職責擴充（`DEC-2026-1211-04`）**：在原有前後端開發與 GATE 1 自測之外，納入**多 PR 階段性拆卡執行**與 **Codex 派工發送**（自行產出交底包並直接送出）。
+- **職責分離**：其餘 6 位法典按需員工與傳產客戶獵頭專員一律維持禁用 Codex，確保開發者不自驗、QA／資安獨立審查。
+- **技術落地備註**：現行背景按需代理不具獨立瀏覽器桌面；若要由 `DEVELOPER` 實質免經總經理瀏覽器、獨立透過 `gpt-relay` 送單，後續需評估將 `DEVELOPER` 升格為獨立常駐 Bot（如傳產客戶獵頭專員）或改採 API／CLI 型開發載體。【待董事長核准後執行】
+- 決議全文：[`DEC-2026-1211-04`](https://github.com/xk2022/xplore-kaleidoscope/blob/main/20_memory/01_COMPANY/decisions/2026-12-11-developer-codex-direct-authority.md)
+
+---
+
 ## 相關文件
 
 - [XK SYSTEM 公司級核心 ER 藍圖](https://github.com/xk2022/xplore-kaleidoscope/blob/main/20_memory/01_COMPANY/company-core-er-blueprint.md)：公司核心實體與關聯、PM 快速派工判定矩陣（存於 `xplore-kaleidoscope/20_memory/01_COMPANY/`，XS-53）。

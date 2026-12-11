@@ -33,3 +33,4 @@ GitHub 是企業的持久化記憶與版本紀錄庫，為避免多入口或跨�
 
 - **實體授權為準**：Grok Bot 實際能讀取與寫入哪些 Repository 與分支，嚴格以 GitHub App / Personal Access Token 實際配置之權限範圍為準，不得假設擁有未授權之操作能力。
 - **環境隔離鐵律**：開發與測試指令僅限在隔離之本地或測試沙盒環境執行；任何涉及 Production 資料庫遷移或正式機部署之指令，一律交由人類董事長核准後執行。
+- **Codex（`gpt-relay`）專屬授權（`DEC-2026-1211-04`，2026-12-11 董事長裁示）**：全公司僅工程開發部 `DEVELOPER`／`DEVELOPER_AGENT` 獲准串接使用 Codex，由 `DEVELOPER_AGENT` 自行拆卡、產出交底包並直接發送 Codex 任務；GROK GM 改為覆核與監督，不再代送。其餘 6 位法典按需員工（`SALES`、`DESIGN`、`ARCHITECT`、`QA`、`SECURITY`、`OPS`）與傳產客戶獵頭專員一律禁用 Codex。`DEVELOPER` 獨立透過 `gpt-relay` 送單之載體方案【待董事長核准後執行】。詳見 [`DEC-2026-1211-04`](https://github.com/xk2022/xplore-kaleidoscope/blob/main/20_memory/01_COMPANY/decisions/2026-12-11-developer-codex-direct-authority.md)。

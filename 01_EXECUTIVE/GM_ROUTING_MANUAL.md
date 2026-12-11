@@ -80,3 +80,12 @@ flowchart TD
 6. **Stage 6：正式上線、交付與售後維運 (Go-Live, Closure & MRR)**
    - **負責**：`OPS` 準備部署清單、客戶操作手冊與 Rollback 計畫。
    - **過關門檻**：**合併 `main`、UAT 與 Production 發布必須取得董事長正式核准**。上線後結算有效時薪（`XK-DOC-0031`）與「AI 專案實際毛利率（並行觀察指標）」，寫入 `xplore-kaleidoscope/20_memory/` 專案紀錄，並設定 9 個月後自動觸發續約與 SEO/功能追加銷售提醒。
+
+---
+
+## 三、 Stage 3+ 開發拆卡與 Codex 派工權責（`DEC-2026-1211-04`，2026-12-11 董事長裁示）
+
+1. **`DEVELOPER` 主責**：所有 Stage 3 及以上程式開發之**多 PR 階段性拆卡**（依功能邊界與可獨立驗收為單位）、**交底包產出**（含 `XK-DOC-0048` 八項固定首層目錄與 `XK-DOC-0056` 派工前置交底檢核）及 **Codex 開發任務直接發送**（透過 `gpt-relay` 的 `/codex` 流程），均由工程開發部 `DEVELOPER_AGENT` 執行。延續 `DEC-2026-1211-01`：嚴禁略過 `DEVELOPER_AGENT`。
+2. **GROK GM 改為覆核角色**：總經理**不再代 `DEVELOPER` 轉派或發送 Codex 任務**，改為覆核拆卡、交底包與 Codex 交付，並維持 GATE 3 商業終審。
+3. **Codex 使用紅線**：全公司僅 `DEVELOPER`／`DEVELOPER_AGENT` 獲准使用 Codex；其餘 6 位法典按需員工（`SALES`、`DESIGN`、`ARCHITECT`、`QA`、`SECURITY`、`OPS`）與傳產客戶獵頭專員一律禁用。Codex 交底包仍須明載 `XK-DOC-0046`（僅標準 Merge Commit `--merge`）、`XK-DOC-0023` 方案 B（零憑證、零個資、零華威／遠雄資料）與獨立 QA（GATE 2）門檻。
+4. **技術落地備註**：現行背景按需代理不具獨立瀏覽器桌面，`DEVELOPER` 獨立透過 `gpt-relay` 送單之載體方案（升格獨立常駐 Bot 或改採 API／CLI 型開發載體）【待董事長核准後執行】。決議全文：[`DEC-2026-1211-04`](https://github.com/xk2022/xplore-kaleidoscope/blob/main/20_memory/01_COMPANY/decisions/2026-12-11-developer-codex-direct-authority.md)
