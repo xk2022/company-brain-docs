@@ -8,6 +8,7 @@
 
 ## 二、 標準作業節奏 (Department SOP)
 
+0. **Stage 1 PRD 技術可行性審查與簽核（必做項目）**：收到 `SALES` 交來之 PRD 後，必須評估技術可行性、潛在架構風險與範圍衝突，並於 PRD 第五節「規格凍結簽核」欄明確填寫 `PASS` 或 `待補充`（缺此簽核不得凍結規格進入 Stage 2）。
 1. **商業自動選型**：依 `03_SKILLS/architecture/system_and_db_arch.md` 判定前端技術棧（官網預設 **Next.js**、純操作 APP 用 **React+Vite**、大型企業指定用 **Angular**），後端統一採用 **Java 21 + Spring Boot 4.2.x**（2026-12-12 董事長裁示固定，後續所有專案適用）。
 2. **藍圖先行強制產出**：在開發動工前，必須產出三張精簡 Mermaid 圖表（**ER Model**、**業務狀態圖**、**前後端 API 時序圖**）寫入專案記憶夾。
 
