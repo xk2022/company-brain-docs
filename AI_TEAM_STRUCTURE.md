@@ -3,7 +3,7 @@
 > 狀態：草稿，待董事長核准
 > 依據：`xk2022/company-brain-docs` 的 `CONSTITUTION.md`（三層指揮體系）、`GM_ROUTING_MANUAL.md`（派工路由、6 階段 SOP、紅線）、`AGENTS.md`（IT 開發鐵律），及共用技能「三層指揮體系核心憲法」。本文件與上述規範衝突時，以上述規範為準。
 > 用途：供【第 2 層：公司總經理】往後依角色代號調用第 3 層各部門；不新增組織層級，不修改憲法既有編制。
-> 範圍：只定義角色、派工與驗收方式；不含客戶資料、帳密與金額。
+> 範圍：只定義角色、派工與驗收方式；不含客戶資料、帳密與金額。依董事長 2026-12-11 決定，客戶真實姓名與 Basic Auth／UAT 測試環境憑證可以寫入本倉庫（例外）；其餘客戶資料與帳密仍不得寫入。
 
 ---
 
@@ -231,3 +231,11 @@ R＝負責執行，A＝最終核准，C＝諮詢協作，I＝知會。
 8. 戰國策〈網頁設計服務〉https://www.nss.com.tw/websitebuilder
 9. Sakas & Company〈Change your team structure to scale your agency〉https://sakasandcompany.com/structure-teams-to-scale-your-agency/
 10. Promethean Research〈Digital Agency Industry Report〉https://prometheanresearch.com/digital-agency-industry-report/
+
+---
+
+## 變更紀錄
+
+| 日期（Asia/Taipei） | 內容 | 核准 |
+| :-- | :-- | :-- |
+| 2026-12-11 | 文件頂部「範圍」補註例外：客戶真實姓名、Basic Auth 與 UAT 測試環境憑證可寫入本倉庫 | 董事長（「全部對齊」） |
