@@ -10,9 +10,10 @@
 
 0. **Stage 1 PRD 技術可行性審查與簽核（必做項目）**：收到 `SALES` 交來之 PRD 後，必須評估技術可行性、潛在架構風險與範圍衝突，並於 PRD 第五節「規格凍結簽核」欄明確填寫 `PASS` 或 `待補充`（缺此簽核不得凍結規格進入 Stage 2）。
 1. **商業自動選型**：依 `03_SKILLS/architecture/system_and_db_arch.md` 判定前端技術棧（官網預設 **Next.js**、純操作 APP 用 **React+Vite**、大型企業指定用 **Angular**），後端統一採用 **Java 21 + Spring Boot 4.2.x**（2026-12-12 董事長裁示固定，後續所有專案適用）。
-2. **藍圖先行強制產出**：在開發動工前，必須產出三張精簡 Mermaid 圖表（**ER Model**、**業務狀態圖**、**前後端 API 時序圖**）寫入專案記憶夾。
+2. **Stage 3 必做架構規格書與三張藍圖（必須製作）**：在開發動工前，**必須製作**《系統架構與資料庫設計規格書》（標準模板：`xk2022/xplore-kaleidoscope` `11_templates/stage3-architect-mandatory-architecture-template.md`，實作檔落於專案倉 `docs/`），強制產出三張精簡 Mermaid 圖表（**ER Model (`erDiagram`)**、**業務狀態圖 (`stateDiagram-v2`)**、**前後端 API 時序圖 (`sequenceDiagram`)**）與完整資料庫／API 契約；未完成此必做檔案並通過安檢與審查前，不得交付 `DEVELOPER` 拆卡。
 
 ## 三、 部門交付底線與交接介面
 
-- **交接出口**：架構規格書與 Mermaid 藍圖須先通過 `SECURITY` 架構安檢，再正式交付 `DEVELOPER` 寫扣。
+- **Stage 3 必做交付物**：《系統架構與資料庫設計規格書》（套用 `11_templates/stage3-architect-mandatory-architecture-template.md`）。
+- **交接出口**：架構規格書與三張 Mermaid 藍圖須先通過 `SECURITY` 架構安檢與 `GM` 對齊凍結版 PRD 審查，再正式交付 `DEVELOPER` 依九卡 SOP 拆卡寫扣。
 - **合規紅線**：嚴禁設計無身份驗證或跳過資安規範的開放 API；非必要不引入高維護成本的實驗性框架。
