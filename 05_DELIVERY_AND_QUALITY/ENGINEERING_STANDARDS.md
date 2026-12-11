@@ -8,11 +8,11 @@
 
 ## 一、 權威來源與效力聲明（DEC-04）
 
-本頁僅為指標頁。**所有開發、八分支命名、合併與發布鐵律，一律直接引用並服從 `xk2022/xplore-kaleidoscope` 內 `status: confirmed` 之下列文件；凡本庫（`company-brain-docs`）任何文字與之抵觸者無效**，並須依 `DOCUMENT_GOVERNANCE.md` 第 1 節優先順序處理，無法判定時標註「待確認」並請示董事長。
+本頁僅為指標頁。**所有開發、分支集與命名（APP／SHOP／SAAS 八分支；LP／CORP／BRAND 精簡版；`<type>/<編號>-<slug>`）、合併與發布鐵律，一律直接引用並服從 `xk2022/xplore-kaleidoscope` 內 `status: confirmed` 之下列文件；凡本庫（`company-brain-docs`）任何文字與之抵觸者無效**，並須依 `DOCUMENT_GOVERNANCE.md` 第 1 節優先順序處理，無法判定時標註「待確認」並請示董事長。
 
 | 主題                                              | 權威文件（`xplore-kaleidoscope`）                     | 路徑                                        |
 | :------------------------------------------------ | :----------------------------------------------------- | :------------------------------------------ |
-| 任務、分支（含八分支命名）、合併與發布晉升        | `XK-DOC-0046`（任務、分支與合併）                      | `06_engineering/development-workflow.md`    |
+| 任務、分支（含專案類型分支集與命名）、合併與發布晉升 | `XK-DOC-0046`（任務、分支與合併）                      | `06_engineering/development-workflow.md`    |
 | AI 跨庫開發與文件維護最高準則                     | `XK-DOC-0017`（`AGENTS.md`）                         | `AGENTS.md`                                 |
 | 架構選擇與前端選型                                | `XK-DOC-0045`（架構選擇與系統分工）                    | `06_engineering/architecture.md`            |
 

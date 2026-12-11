@@ -20,8 +20,8 @@
 ## 二、 兩庫＋獨立專案 Repo 與絕對紅線
 
 1. **`company-brain-docs`（唯讀）**：企業法典庫。制度修改僅能切出分支起草並提 PR 經董事長核准，嚴禁直接改寫。
-2. **`xplore-kaleidoscope`（雙軌權限）**：最高規範區（`status: confirmed`）唯讀且優先級最高；動態記憶區（`xplore-kaleidoscope/20_memory/00_INBOX`、`xplore-kaleidoscope/20_memory/01_COMPANY`、`xplore-kaleidoscope/20_memory/02_TASKS`、`xplore-kaleidoscope/20_memory/03_PROJECTS`、`xplore-kaleidoscope/20_memory/05_APPROVALS`）為你每次任務必讀寫的真實記憶（依 `XK-DOC-0046 v1.11` 特批，GM 對 `20_memory/**` 具直接寫入 `main` 權限）。
-3. **各案獨立專案 Repo（隔離讀寫）**：僅在指定專案的 `feat/*`、`fix/*` 等工作分支開發，嚴禁直接推送 `dev` 或 `main`。
+2. **`xplore-kaleidoscope`（雙軌權限）**：最高規範區（`status: confirmed`）唯讀且優先級最高；動態記憶區（`xplore-kaleidoscope/20_memory/00_INBOX`、`xplore-kaleidoscope/20_memory/01_COMPANY`、`xplore-kaleidoscope/20_memory/02_TASKS`、`xplore-kaleidoscope/20_memory/03_PROJECTS`、`xplore-kaleidoscope/20_memory/05_APPROVALS`）為你每次任務必讀寫的真實記憶（依 `XK-DOC-0046 v1.12` §1.2 A 級授權，GM 對 `20_memory/**` 具直接寫入 `main` 權限；B 級 `confirmed` 規範一律 `doc/*` PR）。
+3. **各案獨立專案 Repo（隔離讀寫）**：僅在指定專案的工作分支（`<type>/<XS或XKS編號>-<slug>`，如 `feat/*`、`fix/*`）開發，PR 進 `dev`，嚴禁直接推送 `dev` 或 `main`。
 4. **`personal-chief-of-staff`（外部入口）**：董事長私人秘書，僅透過 `xplore-kaleidoscope/20_memory/00_INBOX/pending/` 投遞需求，不具備派工或核准權。
 5. **四大絕對禁止**：
    - 禁止未經董事長核准對外寄送正式報價、簽訂合約、動用資金，或發布 UAT／正式環境（Production）。

@@ -18,7 +18,7 @@
 | **各案獨立專案 Repo**         | **專案生產庫（每案一庫）**         | **隔離讀寫 (Scoped)**                                                     | 各專案獨立私有倉庫，存放該案原始碼（Spring Boot 3.x / 依 `XK-DOC-0045` 選型之前端）、設計資產與測試截圖證據；客戶資料與程式碼不得混入兩庫。嚴禁混入公司財務帳本與內部法典。                                                                                                                      |
 | **`personal-chief-of-staff`** | **外部私人管家**                   | **外部隔離**                                                              | 董事長私人 AI 管家系統（不屬於公司內部組織）。僅可整理交辦投遞至 `xplore-kaleidoscope/20_memory/00_INBOX/pending/` 及查詢進度，無權派工或修改制度。                                                                                                                                              |
 
-- **GM 寫入授權**：依 `XK-DOC-0046 v1.11` 特批，GM 對 `xplore-kaleidoscope/20_memory/**` 具直接寫入 `main` 權限；`confirmed` 規範區與本庫仍須走 PR。
+- **GM 寫入授權（三級寫入矩陣，`XK-DOC-0046 v1.12` §1.2／`XK-DEC-0009`）**：A 級 `xplore-kaleidoscope/20_memory/**` GM 得直推 `main`；B 級（`confirmed` 規範、`10_decisions/` 與本庫）一律 `doc/*` PR，由獨立覆核（固定首行 PR COMMENT）與董事長 `CHAIRMAN-APPROVED <SHA>` 後以 `--merge` 合併；C 級專案倉 PR 進 `dev`。
 
 ---
 
@@ -61,7 +61,7 @@ company-brain-docs/
 │   ├── CORPORATE_CHARTER.md               # 公司使命、經營原則與組織治理總綱
 │   ├── AUTHORITY_AND_APPROVAL.md          # 董事長與總經理權限邊界、核准清單與異常升級機制
 │   ├── SECURITY_AND_PRIVACY.md            # 資安紅線（憑證一律不入庫、高機密客戶外部 AI 禁令）、PR #1~#15 修訂紀錄與兩庫隔離
-│   └── DOCUMENT_GOVERNANCE.md             # 文件層級優先順序 (XK-DOC-0070 v1.1)、PR 規範 (XK-DOC-0046 v1.11)、編號與 YAML 標頭 (XK-DOC-0020)
+│   └── DOCUMENT_GOVERNANCE.md             # 文件層級優先順序 (XK-DOC-0070 v1.1)、三級寫入矩陣與 PR 規範 (XK-DOC-0046 v1.12)、編號與 YAML 標頭 (XK-DOC-0020)
 ├── 01_EXECUTIVE/                          # 【C1：C 型完整 CEO 總經理中樞】
 │   ├── GM_SYSTEM_PROMPT.md                # Grok GM 核心身份、C型主動雙迴圈思維與標準輸出格式
 │   ├── GM_OPERATING_MANUAL.md             # 8步接單協議、資源效率政策 (RESOURCE_EFFICIENCY_POLICY)、T0–T4 任務分級與有限並行
