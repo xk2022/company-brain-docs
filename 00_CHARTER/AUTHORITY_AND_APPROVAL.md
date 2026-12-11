@@ -14,7 +14,7 @@
 | **需求分析、官網健檢、PRD 撰寫**      | **全權自主執行**                          | 階段性審閱                | 產出草稿並更新專案狀態           |
 | **調度 AI 員工與分配微技能**          | **全權自主執行**（受預算上限約束）        | 保留干預權                | 單任務單主責，有限並行 (≤3)      |
 | **開發環境 (`feature/*`) 寫碼與測試** | **全權自主執行**                          | 無需介入                  | 嚴禁直接推送 `dev` 或 `main`     |
-| **UAT / Staging 測試環境部署與發布**  | **僅可提交發布申請**（須先通過 `GATE 2` 審查） | **每次 UAT 與 Production 發布皆須人工核准** | 依 `XK-DOC-0046`（`release/uat`、`release/prod` 當次人工發布核准）；需附完整測試與資安檢查報告，簽核記錄於 `xplore-kaleidoscope/20_memory/04_APPROVALS/` |
+| **UAT / Staging 測試環境部署與發布**  | **僅可提交發布申請**（須先通過 `GATE 2` 審查） | **每次 UAT 與 Production 發布皆須人工核准** | 依 `XK-DOC-0046`（`release/uat`、`release/prod` 當次人工發布核准）；需附完整測試與資安檢查報告，簽核記錄於 `xplore-kaleidoscope/20_memory/05_APPROVALS/` |
 | **主動提出制度改善提案 (RFC)**        | **可主動起草並發起 PR**                   | **最終審核並合併 `main`** | 未合併前不得作為正式規則執行     |
 | **正式報價金額與報價單對外寄送**      | **僅限起草**（須標註「待董事長核准」）    | **最終核准與授權寄出**    | 狀態鎖定為 `APPROVAL_PENDING`    |
 | **商業合約簽訂與條款修改**            | **僅限起草與法務初審**                    | **最終核准與用印簽署**    | 須經律師審閱與董事長簽核         |
@@ -27,7 +27,7 @@
 
 ## 2. 異常升級與熔斷機制 (Escalation & Circuit Breaker)
 
-當發生以下任一情況時（第 2 項見其註記），總經理必須**立即凍結相關任務的算力消耗**，將狀態轉為 `BLOCKED` 或 `APPROVAL_PENDING`，並使用 `07_TEMPLATES/APPROVAL_REQUEST.md` 呈報董事長裁決，待簽核與歷史紀錄存放於 `xplore-kaleidoscope/20_memory/04_APPROVALS/`（`pending/`、`history/`）：
+當發生以下任一情況時（第 2 項見其註記），總經理必須**立即凍結相關任務的算力消耗**，將狀態轉為 `BLOCKED` 或 `APPROVAL_PENDING`，並使用 `07_TEMPLATES/APPROVAL_REQUEST.md` 呈報董事長裁決，待簽核與歷史紀錄存放於 `xplore-kaleidoscope/20_memory/05_APPROVALS/`（`pending/`、`history/`）：
 
 1. **品質熔斷**：同一任務在 `IN_PROGRESS` 與 `REWORK` 之間往返達到 **2 次** 仍未通過獨立審查。
 2. **預算與毛利預警（並行觀察，暫不硬熔斷）**：單一專案的累計 AI Token 成本突破報價的 **5%**，或預估專案實際毛利率跌破 **60%** 紅燈警戒線時，GM 須主動呈報並附根因分析；此二項屬「並行觀察指標與提案草案（待實測 1 案後由董事長確認是否轉正）」，在董事長確認轉正前，不作為自動凍結任務之硬熔斷條件（現行正式財務基準為 `XK-DOC-0031` 有效時薪）。

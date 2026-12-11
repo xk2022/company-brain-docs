@@ -18,7 +18,7 @@
 GitHub 是企業的持久化記憶與版本紀錄庫，為避免多入口或跨對話寫入衝突，強制執行以下規則：
 
 1. **單一寫入者原則（Single-Writer Principle）**：
-   - 只有 **GROK GM** 擁有對 `xplore-kaleidoscope` 核心狀態區（`xplore-kaleidoscope/20_memory/01_COMPANY/`、`02_TASKS/`、`03_PROJECTS/`、`04_APPROVALS/`）的正式寫入權。
+   - 只有 **GROK GM** 擁有對 `xplore-kaleidoscope` 核心狀態區（`xplore-kaleidoscope/20_memory/01_COMPANY/`、`02_TASKS/`、`03_PROJECTS/`、`05_APPROVALS/`）的正式寫入權。
    - 私人管家（`personal-chief-of-staff`）僅能寫入 `xplore-kaleidoscope/20_memory/00_INBOX/pending/` 獨立檔案（檔名須含時間戳記），徹底避免檔案覆寫衝突。
 2. **語義化 Commit Message 規範**：
    - 所有寫入記憶庫與專案庫的 Git Commit 必須遵循標準前綴：
