@@ -41,7 +41,7 @@ XK SYSTEM 的「AI 部門團隊」規則庫：存放 AI 部門團隊的派工路
 | 1 | `xk2022/xplore-kaleidoscope` 內 `status: confirmed` 之文件；同一議題以後決議為準 | 具約束力（[STAFF_ROSTER.md](STAFF_ROSTER.md) 第 1 節；XK-DOC-0070 第 3 節） |
 | 2 | 本倉庫 [CONSTITUTION.md](CONSTITUTION.md)、[GM_ROUTING_MANUAL.md](GM_ROUTING_MANUAL.md)、[AGENTS.md](AGENTS.md) | 組織憲法、派工、IT 鐵律（[STAFF_ROSTER.md](STAFF_ROSTER.md) 第 1 節） |
 | 3 | [AI_TEAM_STRUCTURE.md](AI_TEAM_STRUCTURE.md) | 角色代號與派工單範本（[STAFF_ROSTER.md](STAFF_ROSTER.md) 第 1 節） |
-| 4 | [STAFF_ROSTER.md](STAFF_ROSTER.md) | 名冊細節；草稿（[STAFF_ROSTER.md](STAFF_ROSTER.md) 第 1 節） |
+| 4 | [STAFF_ROSTER.md](STAFF_ROSTER.md) | 名冊細節；v1.0 正式／已核准（2026-12-11 董事長核准）（[STAFF_ROSTER.md](STAFF_ROSTER.md) 第 1 節） |
 
 - 本倉庫文件不得以草稿狀態覆寫上列 confirmed 規範（[STAFF_ROSTER.md](STAFF_ROSTER.md) 第 1 節）。
 - [AI_TEAM_STRUCTURE.md](AI_TEAM_STRUCTURE.md) 與憲法、派工手冊、AGENTS.md 衝突時，以該三份規範為準。
@@ -56,10 +56,10 @@ XK SYSTEM 的「AI 部門團隊」規則庫：存放 AI 部門團隊的派工路
 | [GM_ROUTING_MANUAL.md](GM_ROUTING_MANUAL.md) | 公司總經理派工路由手冊 |
 | [AGENTS.md](AGENTS.md) | IT 技術與品保部開發鐵律 |
 | [AI_TEAM_STRUCTURE.md](AI_TEAM_STRUCTURE.md) | 草稿，待董事長核准 |
-| [STAFF_ROSTER.md](STAFF_ROSTER.md) | draft｜子手冊缺漏，待董事長確認｜約 80% 草稿 |
-| [sales-dept/lead-gen-sop.md](sales-dept/lead-gen-sop.md) | draft｜子手冊缺漏，待董事長確認｜約 80% 草稿 |
-| [marketing-dept/proposal-template.md](marketing-dept/proposal-template.md) | draft｜子手冊缺漏，待董事長確認｜約 80% 草稿 |
-| [ops-dept/pricing-and-legal.md](ops-dept/pricing-and-legal.md) | draft｜子手冊缺漏，待董事長確認｜約 80% 草稿 |
+| [STAFF_ROSTER.md](STAFF_ROSTER.md) | v1.0 正式／已核准（董事長 2026-12-11 核准） |
+| [sales-dept/lead-gen-sop.md](sales-dept/lead-gen-sop.md) | v1.0 正式／已核准（董事長 2026-12-11 核准） |
+| [marketing-dept/proposal-template.md](marketing-dept/proposal-template.md) | v1.0 正式／已核准（董事長 2026-12-11 核准） |
+| [ops-dept/pricing-and-legal.md](ops-dept/pricing-and-legal.md) | v1.0 正式／已核准（董事長 2026-12-11 核准） |
 | [ops-dept/handling-record-format.md](ops-dept/handling-record-format.md) | draft｜子手冊缺漏，待董事長確認｜約 80% 草稿 |
 | [ops-dept/contract-template.md](ops-dept/contract-template.md) | 範本 v1.0（草稿）；不是已簽署之合約，亦非法律意見 |
 
@@ -157,13 +157,13 @@ company-brain-docs/
 
 ## 7. 部門子手冊狀態
 
-[GM_ROUTING_MANUAL.md](GM_ROUTING_MANUAL.md) 第一節引用的三份部門子手冊，目前**都已存在於 main**，但狀態仍是「80 分草稿（子手冊缺漏補齊），待董事長確認」：
+[GM_ROUTING_MANUAL.md](GM_ROUTING_MANUAL.md) 第一節引用的三份部門子手冊，目前**都已存在於 main**，並已於 2026-12-11 經董事長核准轉正為 **v1.0（正式／已核准）**：
 
 | 子手冊 | 狀態 |
 | :-- | :-- |
-| [sales-dept/lead-gen-sop.md](sales-dept/lead-gen-sop.md) | 子手冊缺漏，待董事長確認 |
-| [marketing-dept/proposal-template.md](marketing-dept/proposal-template.md) | 子手冊缺漏，待董事長確認 |
-| [ops-dept/pricing-and-legal.md](ops-dept/pricing-and-legal.md) | 子手冊缺漏，待董事長確認 |
+| [sales-dept/lead-gen-sop.md](sales-dept/lead-gen-sop.md) | v1.0 正式／已核准（董事長 2026-12-11 核准） |
+| [marketing-dept/proposal-template.md](marketing-dept/proposal-template.md) | v1.0 正式／已核准（董事長 2026-12-11 核准） |
+| [ops-dept/pricing-and-legal.md](ops-dept/pricing-and-legal.md) | v1.0 正式／已核准（董事長 2026-12-11 核准） |
 
 - [AI_TEAM_STRUCTURE.md](AI_TEAM_STRUCTURE.md) 第三節仍寫三份子手冊「在 company-brain-docs main 目前尚未建立」，與現況不符（[STAFF_ROSTER.md](STAFF_ROSTER.md) 第 9 節第 4 項已指出）。
 - UI/UX 與視覺設計部沒有獨立的部門子手冊資料夾；其提案工作使用 [marketing-dept/proposal-template.md](marketing-dept/proposal-template.md)。
@@ -183,3 +183,4 @@ company-brain-docs/
 | 2026-12-11 | 加註公司文件存放分工（對應 xplore-kaleidoscope XK-DOC-0070） | #8 |
 | 2026-12-11 | 允許金額與含金額之報價、合約草稿進入 repo（董事長 2026-12-11 決定） | #9 |
 | 〔合併日〕 | 補齊 README.md：用途、文件層級、目錄地圖、使用方式、修改方式、禁止寫入內容、子手冊狀態與修訂紀錄 | 〔本 PR〕 |
+| 2026-12-11 | 員工名冊與三份部門子手冊（獲客、提案、報價）核准轉正為 v1.0（董事長 2026-12-11 核准） | 〔本 PR〕 |

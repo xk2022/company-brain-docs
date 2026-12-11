@@ -1,10 +1,11 @@
 ---
 title: XK SYSTEM 員工名冊（AI 角色編制）
 kind: document
-status: draft
-label: 子手冊缺漏，待董事長確認
-version: "0.1"
-completeness: 約 80% 草稿
+status: approved
+label: 正式／已核准
+version: "1.0"
+approved_date: 2026-12-11
+approver: 董事長
 language: zh-TW
 related:
   - CONSTITUTION.md
@@ -16,7 +17,7 @@ related:
 
 # XK SYSTEM 員工名冊（AI 角色編制）
 
-> 狀態：**draft**｜**子手冊缺漏，待董事長確認**｜約 80% 草稿，不是定稿，不構成董事長核准。
+> 狀態：**正式／已核准**｜版本 v1.0｜核准日 2026-12-11｜核准人：董事長。
 > 本文件在 `AI_TEAM_STRUCTURE.md`（已合併，角色代號與調用手冊）的基礎上，補上名冊必備欄位：每個角色的職責範圍、輸入輸出、執行載體、可做與不可做、升級路徑、驗收證據；並記錄人力缺口與新角色（2026-12-10 董事長核准）。與憲法、派工手冊、AGENTS.md 衝突時，以後三者為準；衝突項列在第 9 節，不自行裁決。
 > 姓名寫法：董事長陳祿元（「祿」不寫成「禄」）。
 
@@ -29,7 +30,7 @@ related:
 | 1 | `xk2022/xplore-kaleidoscope` 內 `status: confirmed` 之文件（AGENTS、XK-DOC-0046／0047 工程與發布、0031 定價、0021 欄位、0022 AI 使用、0023 資料保護、0066 共用底座），同一議題以後決議為準 | 具約束力 |
 | 2 | 本倉庫 `CONSTITUTION.md`、`GM_ROUTING_MANUAL.md`、`AGENTS.md` | 組織憲法、派工、IT 鐵律 |
 | 3 | `AI_TEAM_STRUCTURE.md` | 角色代號與派工單範本 |
-| 4 | 本文件 | 名冊細節；草稿 |
+| 4 | 本文件 | 名冊細節；v1.0 正式（2026-12-11 董事長核准） |
 
 本倉庫文件不得以草稿狀態覆寫上列 confirmed 規範。
 
@@ -418,3 +419,4 @@ related:
 
 - 2026-12-10 初稿（draft，約 80%），待董事長確認。
 - 2026-12-10 董事長核准 IT-HOST、IT-REVIEW、OPS-CONTRACT、OPS-AUDIT 四職位。
+- 2026-12-11 董事長核准轉正為 v1.0（正式／已核准）；僅更新版本與狀態標示，內容不變。
