@@ -21,7 +21,8 @@ flowchart TD
     Stage -- "Stage 2: 提案報價合約" --> Biz[有限並行: DESIGN + OPS<br>產出: 視覺提案 + 報價單 + 合約草稿]
     Biz --> GM_Apr[GM 必做: 產出 APPROVAL_REQUEST.md<br>彙整兩線呈報董事長拍板]
     GM_Apr --> Gate_Biz{董事長核准?}
-    Gate_Biz -- "APPROVED" --> Stage3
+    Gate_Biz -- "APPROVED" --> RepoNameGate[Stage 3 進入門檻必做: GM 向董事長確認 Repo Name<br>依 XK-DOC-0049 八步驟定名，未核准不得開倉]
+    RepoNameGate --> Stage3
 
     Stage -- "Stage 3: 架構與設計" --> Stage3[有限並行: ARCHITECT + DESIGN<br>強制產出: ER Model + 時序圖 + UI線框]
     Stage3 --> Sec_Check[SECURITY_AGENT 架構安檢]
@@ -73,7 +74,8 @@ flowchart TD
 3. **Stage 3：系統架構與 UI/UX 設計 (Architecture & Design)**
    - **負責**：`ARCHITECT` 產出系統架構（含 Mermaid ER Model 與時序圖）、API 規範與 DB Schema；`DESIGN` 產出設計系統與頁面線框（無依賴部分可採 T2 有限並行）。
    - **過關門檻**：技術與視覺規格對齊 PRD，通過 `GM` 審查。
-   - **Stage 3 順序（`XK-DEC-0009` R2，2026-12-11 董事長拍板）**：① 先開專案倉（既有倉沿用，如 Little Me 沿用 `xk-shop-little-me`）→ ② 技術規格（PRD／架構／API／DB）移入專案倉 `docs/`，總部庫（`xplore-kaleidoscope`）僅留索引、不雙頭維護；**商務報價、毛利核算、合約與審批單留總部庫**，不進開發倉 → ③ `DEVELOPER` 對著真實 repo 拆卡。
+   - **Stage 3 進入門檻（必做前置，未確認不得開倉）**：Stage 2 通過、董事長核准報價與合約後，進入 Stage 3 的**第一件事**是總經理必須先向董事長詢問並確認 `repository name`（依 `XK-DOC-0049` 八步驟流程：定義使用者、主要任務與交付目的、從五大前綴擇一並決定英文主題、檢查格式與組織內無重複名稱、向董事長確認定名後才建倉）；未獲董事長確認前，嚴禁開倉。
+   - **Stage 3 順序（`XK-DEC-0009` R2，2026-12-11 董事長拍板）**：① 取得董事長確認 `repository name` 後開立專案倉（既有倉沿用者亦須確認）→ ② 技術規格（PRD／架構／API／DB）移入專案倉 `docs/`，總部庫（`xplore-kaleidoscope`）僅留索引、不雙頭維護；**商務報價、毛利核算、合約與審批單留總部庫**，不進開發倉 → ③ `DEVELOPER` 對著真實 repo 拆卡。
 4. **Stage 4：敏捷開發與執行者自測 (Development & GATE 1)**
    - **負責**：`DEVELOPER` 於專案工作分支（`<type>/<XS或XKS編號>-<slug>`，如 `feat/XKS-2026-0002-auth-skeleton`）進行 Spring Boot 4.2.x 與前端開發（技術選型依 `XK-DOC-0045`；Angular 僅限客戶指定技術棧）。
    - **過關門檻**：通過 **`GATE 1`**（附帶 `build` 成功日誌與單元測試通過紀錄，始得提交審查）。
