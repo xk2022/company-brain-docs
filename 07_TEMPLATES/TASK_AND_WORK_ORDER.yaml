@@ -1,0 +1,60 @@
+# ==============================================================================
+# XKSYSTEM 標準任務工單與跨對話工作記憶模板 (TASK_AND_WORK_ORDER.yaml)
+# 存放路徑：xplore-kaleidoscope/02_TASKS/active/XKS-YYYY-NNNN.yaml
+# ==============================================================================
+
+task_id: "XKS-2026-0001" # 由 TASK_INTAKE_GATE 依 MAX+1 產生之唯一編號
+project_id: "PROJ-2026-001" # 關聯專案編號（若為獨立單次任務可填 N/A）
+created_at: "2026-12-11T15:30:00+08:00"
+updated_at: "2026-12-11T15:30:00+08:00"
+
+# 1. 任務來源與雙入口追蹤
+source:
+  channel: "direct" # 僅限: direct (董事長直達) | secretary (私人管家轉發) | gm_proactive (CEO主動巡檢)
+  requester: "chairman"
+  inbox_ref: "" # 若來自秘書轉發，填寫原 pending 檔名以供稽核
+
+# 2. 任務定義與資源分級
+task:
+  title: "任務簡明標題"
+  objective: "具體商業或技術目標說明"
+  level: "L1" # L0(GM自辦) | L1(單一專才) | L2(有限並行≤3) | L3(標準開發鏈) | L4(高風險需簽核)
+  priority: "normal" # low | normal | high | urgent
+
+# 3. 權責指派與微技能切片 (單任務、單主責)
+assignment:
+  owner_role: "DEVELOPER_AGENT" # 唯一主責角色
+  reviewer_role: "QA_AGENT" # 獨立覆核角色（嚴禁與 owner_role 相同）
+  loaded_skills: # 本次精準載入之 03_SKILLS/ 切片（上限 2 份）
+    - "engineering/frontend_angular.md"
+
+# 4. 成本預算與毛利監控 (FinOps)
+budget_and_cost:
+  token_budget_usd: 1.50 # 本工單 Token 成本上限
+  actual_cost_usd: 0.00 # 累計實際消耗成本
+  rework_count: 0 # 返工次數計數器（達 2 次強制觸發熔斷轉 BLOCKED）
+
+# 5. 授權紅線與驗收硬證據
+governance:
+  approval_required: false # 是否涉及報價、合約、合併 main 或正式上線
+  status: "RECEIVED" # RECEIVED | ANALYZING | APPROVAL_PENDING | ASSIGNED | IN_PROGRESS | REVIEW | REWORK | ACCEPTED | CLOSED | BLOCKED | CANCELLED | FAILED
+  acceptance_criteria:
+    - "明確可量化的驗收標準 1"
+    - "通過 Quality Gate L1 與 L2 獨立審查"
+  hard_evidence: # 沒有實體證據路徑或 Hash，嚴禁將 status 設為 ACCEPTED
+    build_log_hash: ""
+    test_report_path: ""
+    screenshot_paths: []
+
+# 6. 跨對話工作記憶摘要 (Working Memory Checkpoint — 每次狀態更新必寫)
+working_memory_summary:
+  current_state_desc: "已完成雙入口仲裁與建單，準備指派專才執行。"
+  completed_items:
+    - "確認無重複交辦並產生唯一編號 XKS-2026-0001"
+  pending_items:
+    - "指派主責員工執行並提交 GATE 1 自測證據"
+  key_decisions:
+    - "採用 Angular Standalone 元件架構實作"
+  next_step: "喚醒 DEVELOPER_AGENT 載入 frontend_angular.md 開始開發"
+  related_files:
+    - "xksystem-projects/websites/client-a/src/"
