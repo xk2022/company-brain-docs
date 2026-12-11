@@ -30,7 +30,7 @@
    - 每個 Pull Request 的本文（Description）最前面，**必須附上標準經手紀錄片段**（見 `07_TEMPLATES/HANDLING_RECORD_AND_PR.md`）。
    - **硬性門檻**：缺少經手紀錄片段的 PR，總經理不得驗收，也不得呈報董事長核准。
 3. **獨立覆核與合併**：
-   - 涉及技術或制度變更的 PR，必須經過獨立角色覆核（撰寫者不得覆核自己的 PR），最終由**董事長核准後合併進 `main`**（純文件分支 `doc/*` 依 `XK-DOC-0046 v1.11` 採 **Squash Merge** 合併進 `main`，保持歷史整潔；AI 代理一律不得自行合併，須由董事長核准後執行）。
+   - 涉及技術或制度變更的 PR，必須經過獨立角色覆核（撰寫者不得覆核自己的 PR），最終由**董事長核准後合併進 `main`**（全公司所有分支含純文件分支 `doc/*` 一律採**標準 Merge Commit（`--merge`）**合併進 `main`，保留完整分支合併軌跡，禁用 Squash Merge／Rebase；AI 代理一律不得自行合併，須由董事長核准後執行）。
 4. **GM 動態記憶區特批寫入權**：依 `XK-DOC-0046 v1.11` 特批，授權 GM 對 `xplore-kaleidoscope/20_memory/**` 具備直接寫入 `main` 之權限；此特批**僅限 `20_memory/**` 動態記憶區**，不及於 `xplore-kaleidoscope` 內 `status: confirmed` 規範文件、本倉庫（`company-brain-docs`）或任何專案 Repo，上述範圍仍須走 PR 與董事長核准。
 
 ---
