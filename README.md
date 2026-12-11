@@ -141,11 +141,11 @@ company-brain-docs/
 | 類別 | 可否寫入 | 出處 |
 | :-- | :-- | :-- |
 | 金額（含報價金額、合約金額）與含金額之報價、合約草稿 | **可以**（自 2026-12-11 起） | [ops-dept/contract-template.md](ops-dept/contract-template.md) 使用說明第 2 點；[ops-dept/pricing-and-legal.md](ops-dept/pricing-and-legal.md) 第 9.3 節 C1；[AI_TEAM_STRUCTURE.md](AI_TEAM_STRUCTURE.md) |
-| 憑證、密碼、權杖 | **不得** | [ops-dept/contract-template.md](ops-dept/contract-template.md) 使用說明第 2 點 |
+| 憑證、密碼、權杖 | **不得**；例外：Basic Auth 與 UAT 測試環境憑證**可以**（董事長決定，2026-12-11），正式環境憑證、密碼、權杖仍不得 | [ops-dept/contract-template.md](ops-dept/contract-template.md) 使用說明第 2 點 |
 | 銀行帳號 | **不得** | 同上；[AI_TEAM_STRUCTURE.md](AI_TEAM_STRUCTURE.md) |
-| 個人資料／客戶個資 | **不得** | 同上；[STAFF_ROSTER.md](STAFF_ROSTER.md) 第 8 節第 3 點 |
-| 帳密 | **不得** | [STAFF_ROSTER.md](STAFF_ROSTER.md) 第 8 節第 3 點；[ops-dept/handling-record-format.md](ops-dept/handling-record-format.md) 第 2 節 |
-| 未公開客戶名稱 | **不得** | 同上 |
+| 個人資料／客戶個資 | **不得**（姓名以外之個人資料，如身分證字號、電話、Email、地址）；例外：客戶真實姓名**可以**（董事長決定，2026-12-11） | 同上；[STAFF_ROSTER.md](STAFF_ROSTER.md) 第 8 節第 3 點 |
+| 帳密 | **不得**；例外：Basic Auth 與 UAT 測試環境帳密**可以**（董事長決定，2026-12-11），正式環境與後台管理帳號密碼仍不得 | [STAFF_ROSTER.md](STAFF_ROSTER.md) 第 8 節第 3 點；[ops-dept/handling-record-format.md](ops-dept/handling-record-format.md) 第 2 節 |
+| 未公開客戶名稱 | **可以**（客戶真實姓名，董事長決定，2026-12-11 起） | 同上 |
 | 統編 | **不得** | [AI_TEAM_STRUCTURE.md](AI_TEAM_STRUCTURE.md) OPS-FIN 列 |
 | 報價底價 | **不得寫入經手紀錄** | [ops-dept/handling-record-format.md](ops-dept/handling-record-format.md) 第 2 節 |
 | 客戶資料、客戶專屬內容、名單本體 | **不得**；客戶資料不進本倉庫，客戶資料存放路徑仍待確認；名單本體不得提交進本倉庫，存放位置待董事長指定 | [AI_TEAM_STRUCTURE.md](AI_TEAM_STRUCTURE.md) 第 4.3 節、第七節；[ops-dept/handling-record-format.md](ops-dept/handling-record-format.md) 第 3 節；[sales-dept/lead-gen-sop.md](sales-dept/lead-gen-sop.md) 第 2 節 |
@@ -185,3 +185,4 @@ company-brain-docs/
 | 2026-12-11 | 補齊 README.md：用途、文件層級、目錄地圖、使用方式、修改方式、禁止寫入內容、子手冊狀態與修訂紀錄 | #10 |
 | 2026-12-11 | 第 6 節：客戶真實姓名、Basic Auth 與 UAT 測試環境憑證改為可以寫入本倉庫（董事長決定，2026-12-11） | #11 |
 | 2026-12-11 | 員工名冊與三份部門子手冊（獲客、提案、報價）核准轉正為 v1.0（董事長 2026-12-11 核准） | #12 |
+| 2026-12-11 | 第 6 節四列與各文件禁止條文補註例外（客戶真實姓名、Basic Auth 與 UAT 測試環境憑證可寫入；董事長 2026-12-11「全部對齊」） | 〔本 PR〕 |
