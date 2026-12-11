@@ -1,38 +1,42 @@
-# 工程開發鐵律、Git 工作流與部署規範 (ENGINEERING_STANDARDS.md)
+# 工程開發指引指標頁 (ENGINEERING_STANDARDS.md)
 
 - **文件編號**：XK-DEL-002
-- **層級**：L3（整合原 `AGENTS.md` 核心技術標準與 `XK-DOC-0046` 分支規範）
+- **層級**：C3（工程指引指標頁；本頁不自訂開發鐵律）
+- **對齊決議**：DEC-04（開發準則指標化）、DEC-10（技術棧對齊 `XK-DOC-0045`）
 
 ---
 
-## 一、 公司標準技術棧 (Standard Tech Stack)
+## 一、 權威來源與效力聲明（DEC-04）
 
-除非取得董事長或架構師專案特批，所有新開發網站與數位化系統一律採用以下標準技術棧，以確保共用元件可複用與長期可維護性：
+本頁僅為指標頁。**所有開發、八分支命名、合併與發布鐵律，一律直接引用並服從 `xk2022/xplore-kaleidoscope` 內 `status: confirmed` 之下列文件；凡本庫（`company-brain-docs`）任何文字與之抵觸者無效**，並須依 `DOCUMENT_GOVERNANCE.md` 第 1 節優先順序處理，無法判定時標註「待確認」並請示董事長。
 
-- **前端框架**：**Angular**（最新穩定版，採 Standalone Components、TypeScript Strict Mode、Tailwind CSS / SCSS、支援 SSR/SSG 以滿足企業官網 SEO 需求）。
-- **後端框架**：**Java 17/21 + Spring Boot 3.x**（Spring Web、Spring Data JPA、Spring Security、Jakarta Validation）。
-- **資料庫與快取**：**PostgreSQL**（主力關聯式資料庫，必要時搭配 Redis）。
-- **部署與容器化**：Docker / Docker Compose，搭配自動化 CI/CD 建置檢查。
+| 主題                                              | 權威文件（`xplore-kaleidoscope`）                     | 路徑                                        |
+| :------------------------------------------------ | :----------------------------------------------------- | :------------------------------------------ |
+| 任務、分支（含八分支命名）、合併與發布晉升        | `XK-DOC-0046`（任務、分支與合併）                      | `06_engineering/development-workflow.md`    |
+| AI 跨庫開發與文件維護最高準則                     | `XK-DOC-0017`（`AGENTS.md`）                         | `AGENTS.md`                                 |
+| 架構選擇與前端選型                                | `XK-DOC-0045`（架構選擇與系統分工）                    | `06_engineering/architecture.md`            |
 
----
-
-## 二、 工程開發防偷懶與程式碼品質鐵律
-
-1. **禁止佔位符與省略程式碼**：嚴禁在交付的程式碼中留下 `// TODO: implement later`、`...rest of code` 或假資料敷衍核心邏輯；所有函數與 API 必須完整實作。
-2. **禁止吞掉例外（Empty Catch）**：前後端所有錯誤處理必須具備明確的錯誤日誌記錄與友善的使用者提示。
-3. **強制參數與型別安全**：Angular 端嚴禁濫用 `any` 型別；Spring Boot 端所有外部輸入必須經過 DTO Validation 校驗。
-4. **環境組態分離**：嚴禁在程式碼中寫死網域、Port、API Key 或資料庫帳密，一律透過環境變數注入。
+引用時一律以上述文件之**現行 `confirmed` 版本**為準，本庫不複製其條文，以免版本漂移。
 
 ---
 
-## 三、 Git 分支管理、PR 與發布回復規範 (XK-DOC-0046)
+## 二、 公司預設技術棧標準（DEC-10，對齊 `XK-DOC-0045`）
 
-1. **分支隔離鐵律**：
-   - 開發人員僅能在從最新基準切出的工作分支（`feat/任務編號-主題`、`fix/任務編號-主題`、`hotfix/任務編號-主題`；或雲端代理指定之 `cursor/*` 分支）進行開發。
-   - **嚴禁直接推送（Push）至 `dev` 或 `main` 分支，嚴禁執行 `git push --force`**。
-2. **Pull Request 強制規範**：
-   - 每個 PR 的本文最前面必須包含 `HANDLING_RECORD` 經手紀錄片段。
-   - 必須通過 CI 自動化建置（`ng build` 與 `./mvnw test`）及獨立 `QA` / `SECURITY` 審查後，始得請求合併。
-3. **正式環境部署與回復（Rollback）**：
-   - 合併 `main` 與部署至 Production 環境**必須取得董事長正式核准**。
-   - 每次正式發布前必須備妥資料庫快照與上一版穩定映像檔（Rollback Tag）；若上線後健康檢查異常，立即執行回滾並通報總經理。
+| 專案類型                                         | 公司預設前端標準                          | 說明                                                                                       |
+| :----------------------------------------------- | :---------------------------------------- | :----------------------------------------------------------------------------------------- |
+| **官網**（`LP`、`BRAND`、公開 `CORP`，需 SEO） | **Next.js**                               | 純前端部署採靜態產生與匯出；輸出 HTML 須含主要文案、Title、Description 與 OG 資訊。          |
+| **APP**（登入後依角色權限互動之系統、管理後台）  | **React + TypeScript + Vite**，搭配 Spring Boot | 後端必須對每次 API 請求獨立驗證權限；公開官網與作業後台須分離選型，不得混用。              |
+
+- **後端與資料庫**：沿用 Spring Boot 3.x 模組化單體（Java 版本與依賴版本以目標專案 Repo 之 `pom.xml` 實測為準，見 `XK-DOC-0045` 第 3 節）。
+- **Angular**：非公司預設標準。`03_SKILLS/engineering/frontend_angular.md` 僅為「**客戶指定技術棧專用切片**」，僅在客戶明確指定 Angular 時載入。
+- **缺口 `[待補齊]`**：對應公司預設前端之 `03_SKILLS/engineering/frontend_nextjs.md` 尚未建立，需另案補齊（React + Vite 切片亦尚無）。
+
+---
+
+## 三、 本庫保留之最低底線（不與上列文件抵觸）
+
+1. **禁止佔位符與省略程式碼**：不得留下 `// TODO: implement later`、`...rest of code` 或假資料敷衍核心邏輯。
+2. **禁止吞掉例外（Empty Catch）**：錯誤處理須有明確日誌與友善提示。
+3. **型別與輸入安全**：前端 TypeScript 嚴禁濫用 `any`；Spring Boot 外部輸入須經 DTO Validation。
+4. **環境組態分離**：嚴禁寫死網域、Port、API Key 或資料庫帳密；一律以環境變數注入，正式與 UAT 憑證依 `SECURITY_AND_PRIVACY.md` 不入庫，僅留 `env-links.md` Google Drive 連結。
+5. **發布核准**：UAT 與 Production 之每次發布皆須呈報董事長人工核准（見 `AUTHORITY_AND_APPROVAL.md`）。

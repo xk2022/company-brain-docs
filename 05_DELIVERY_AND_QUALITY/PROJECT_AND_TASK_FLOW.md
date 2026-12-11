@@ -7,7 +7,7 @@
 
 ## 一、 任務標準十二狀態機 (12-State Task Lifecycle)
 
-所有寫入 `xplore-kaleidoscope/02_TASKS/` 的工單（`XKS-YYYY-NNNN.yaml`），其 `status` 欄位僅允許使用以下 12 個標準狀態，且狀態跳轉必須具備對應簽核或硬證據：
+所有寫入 `xplore-kaleidoscope/20_memory/02_TASKS/` 的工單（`XKS-YYYY-NNNN.yaml`），其 `status` 欄位僅允許使用以下 12 個標準狀態，且狀態跳轉必須具備對應簽核或硬證據：
 
 ### 正常流轉狀態（9 態）
 

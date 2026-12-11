@@ -1,6 +1,7 @@
 # ==============================================================================
 # XKSYSTEM 標準任務工單與跨對話工作記憶模板 (TASK_AND_WORK_ORDER.yaml)
-# 存放路徑：xplore-kaleidoscope/02_TASKS/active/XKS-YYYY-NNNN.yaml
+# 存放路徑：xplore-kaleidoscope/20_memory/02_TASKS/active/XKS-YYYY-NNNN.yaml
+# 資安：本工單嚴禁寫入任何正式／UAT 環境帳密、憑證或 Token；環境資訊僅引用專案夾 env-links.md（Google Drive 權限連結）。
 # ==============================================================================
 
 task_id: "XKS-2026-0001" # 由 TASK_INTAKE_GATE 依 MAX+1 產生之唯一編號
@@ -18,7 +19,7 @@ source:
 task:
   title: "任務簡明標題"
   objective: "具體商業或技術目標說明"
-  level: "L1" # L0(GM自辦) | L1(單一專才) | L2(有限並行≤3) | L3(標準開發鏈) | L4(高風險需簽核)
+  level: "T1" # T0(GM自辦) | T1(單一專才) | T2(有限並行≤3) | T3(標準開發鏈) | T4(高風險需簽核)
   priority: "normal" # low | normal | high | urgent
 
 # 3. 權責指派與微技能切片 (單任務、單主責)
@@ -26,7 +27,7 @@ assignment:
   owner_role: "DEVELOPER_AGENT" # 唯一主責角色
   reviewer_role: "QA_AGENT" # 獨立覆核角色（嚴禁與 owner_role 相同）
   loaded_skills: # 本次精準載入之 03_SKILLS/ 切片（上限 2 份）
-    - "engineering/frontend_angular.md"
+    - "engineering/backend_springboot.md"
 
 # 4. 成本預算與毛利監控 (FinOps)
 budget_and_cost:
@@ -36,11 +37,11 @@ budget_and_cost:
 
 # 5. 授權紅線與驗收硬證據
 governance:
-  approval_required: false # 是否涉及報價、合約、合併 main 或正式上線
+  approval_required: false # 是否涉及報價、合約、合併 main 或 UAT／正式發布（每次 UAT 與 Production 發布皆須董事長人工核准）
   status: "RECEIVED" # RECEIVED | ANALYZING | APPROVAL_PENDING | ASSIGNED | IN_PROGRESS | REVIEW | REWORK | ACCEPTED | CLOSED | BLOCKED | CANCELLED | FAILED
   acceptance_criteria:
     - "明確可量化的驗收標準 1"
-    - "通過 Quality Gate L1 與 L2 獨立審查"
+    - "通過 GATE 1 自測與 GATE 2 獨立審查"
   hard_evidence: # 沒有實體證據路徑或 Hash，嚴禁將 status 設為 ACCEPTED
     build_log_hash: ""
     test_report_path: ""
@@ -54,7 +55,8 @@ working_memory_summary:
   pending_items:
     - "指派主責員工執行並提交 GATE 1 自測證據"
   key_decisions:
-    - "採用 Angular Standalone 元件架構實作"
-  next_step: "喚醒 DEVELOPER_AGENT 載入 frontend_angular.md 開始開發"
+    - "採用 Spring Boot 3.x 模組化單體架構實作"
+  next_step: "喚醒 DEVELOPER_AGENT 載入 backend_springboot.md 開始開發"
   related_files:
-    - "xksystem-projects/websites/client-a/src/"
+    - "{project-repo-name}/src/" # 各案獨立專案 Repo
+    - "env-links.md" # xplore-kaleidoscope/20_memory/03_PROJECTS/PROJ-YYYY-NNN-{slug}/env-links.md（僅留 Google Drive 權限連結，不放明文憑證）

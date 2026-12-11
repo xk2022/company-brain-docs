@@ -1,6 +1,7 @@
 # 技能切片：Angular 前端工程與 SEO/RWD 開發 (frontend_angular.md)
 
 - **適用角色**：`DEVELOPER_AGENT`｜**配合架構**：Angular + TypeScript
+- **適用範圍**：**客戶指定技術棧專用切片**（非公司預設標準；公司預設為官網 Next.js、APP React + Vite，見 `05_DELIVERY_AND_QUALITY/ENGINEERING_STANDARDS.md`，僅在客戶明確指定 Angular 時載入）。
 
 ## 1. 開發實作鐵律
 
