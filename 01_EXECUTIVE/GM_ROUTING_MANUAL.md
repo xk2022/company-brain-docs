@@ -25,7 +25,7 @@ flowchart TD
     Stage -- "Stage 3: 架構與設計" --> Stage3[有限並行: ARCHITECT + DESIGN<br>強制產出: ER Model + 時序圖 + UI線框]
     Stage3 --> Sec_Check[SECURITY_AGENT 架構安檢]
 
-    Stage -- "Stage 4: 程式開發" --> Dev[派工 DEVELOPER_AGENT<br>Spring Boot 3.x + 前端（依 XK-DOC-0045 / 客戶指定）+ GATE 1 自測]
+    Stage -- "Stage 4: 程式開發" --> Dev[派工 DEVELOPER_AGENT<br>Spring Boot 4.2.x + 前端（依 XK-DOC-0045 / 客戶指定）+ GATE 1 自測]
     Dev --> QA_Gate[GATE 2: QA + SECURITY 獨立審查]
     QA_Gate -- "FAIL (rework < 2)" --> Dev
     QA_Gate -- "FAIL (rework >= 2)" --> Escalate([熔斷 BLOCKED: 呈報董事長])
@@ -49,7 +49,7 @@ flowchart TD
 | **UI/UX 視覺規範、Wireframe 與提案簡報**   | `DESIGN_AGENT`     | `GM` (提案須董事長核准)       | `design/ui_ux_design_system.md`<br>`design/proposal_deck.md`            | `04_BUSINESS/`             |
 | **技術選型、API 契約與資料庫 Schema 設計** | `ARCHITECT_AGENT`  | `SECURITY_AGENT` + `GM`       | `architecture/system_and_db_arch.md`                                    | `05_DELIVERY_AND_QUALITY/` |
 | **Angular 前端切版、互動與效能優化（客戶指定技術棧專用）**       | `DEVELOPER_AGENT`  | `QA_AGENT`                    | `engineering/frontend_angular.md`                                       | `ENGINEERING_STANDARDS.md` |
-| **Spring Boot 3.x 後端 API 與資料庫實作**  | `DEVELOPER_AGENT`  | `QA_AGENT` + `SECURITY_AGENT` | `engineering/backend_springboot.md`                                     | `ENGINEERING_STANDARDS.md` |
+| **Spring Boot 4.2.x 後端 API 與資料庫實作**  | `DEVELOPER_AGENT`  | `QA_AGENT` + `SECURITY_AGENT` | `engineering/backend_springboot.md`                                     | `ENGINEERING_STANDARDS.md` |
 | **Bug 排查、單元/整合測試補強**            | `DEVELOPER_AGENT`  | `QA_AGENT`                    | `engineering/debugging_and_testing.md`                                  | `QUALITY_GATES.md`         |
 | **功能測試、RWD 跨裝置驗收與 Code Review** | `QA_AGENT`         | `GM` (GATE 3 商業終審)            | `qa_security/functional_rwd_qa.md`                                      | `QUALITY_GATES.md`         |
 | **OWASP 資安掃描、權限與敏感資料稽核**     | `SECURITY_AGENT`   | `GM` (正式上線須董事長核准)   | `qa_security/owasp_security_audit.md`                                   | `QUALITY_GATES.md`         |
@@ -73,7 +73,7 @@ flowchart TD
    - **過關門檻**：技術與視覺規格對齊 PRD，通過 `GM` 審查。
    - **Stage 3 順序（`XK-DEC-0009` R2，2026-12-11 董事長拍板）**：① 先開專案倉（既有倉沿用，如 Little Me 沿用 `xk-shop-little-me`）→ ② 技術規格（PRD／架構／API／DB）移入專案倉 `docs/`，總部庫（`xplore-kaleidoscope`）僅留索引、不雙頭維護；**商務報價、毛利核算、合約與審批單留總部庫**，不進開發倉 → ③ `DEVELOPER` 對著真實 repo 拆卡。
 4. **Stage 4：敏捷開發與執行者自測 (Development & GATE 1)**
-   - **負責**：`DEVELOPER` 於專案工作分支（`<type>/<XS或XKS編號>-<slug>`，如 `feat/XKS-2026-0002-auth-skeleton`）進行 Spring Boot 3.x 與前端開發（技術選型依 `XK-DOC-0045`；Angular 僅限客戶指定技術棧）。
+   - **負責**：`DEVELOPER` 於專案工作分支（`<type>/<XS或XKS編號>-<slug>`，如 `feat/XKS-2026-0002-auth-skeleton`）進行 Spring Boot 4.2.x 與前端開發（技術選型依 `XK-DOC-0045`；Angular 僅限客戶指定技術棧）。
    - **過關門檻**：通過 **`GATE 1`**（附帶 `build` 成功日誌與單元測試通過紀錄，始得提交審查）。
 5. **Stage 5：獨立品保、資安審查與 UAT 驗收 (QA, Security & GATE 2/3)**
    - **負責**：`QA` 執行功能與 RWD 測試；`SECURITY` 執行資安掃描（嚴禁開發者自審）；UAT 環境部署與發布每次須呈報董事長人工核准後，始得供客戶測試。

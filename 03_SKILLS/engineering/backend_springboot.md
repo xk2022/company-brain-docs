@@ -1,6 +1,12 @@
-# 技能切片：Spring Boot 3.x 後端 API 與資料存取開發 (backend_springboot.md)
+# 技能切片：Spring Boot 4.2.x 後端 API 與資料存取開發 (backend_springboot.md)
 
-- **適用角色**：`DEVELOPER_AGENT`｜**配合架構**：Java 17/21 + Spring Boot 3.x
+- **適用角色**：`DEVELOPER_AGENT`｜**配合架構**：Java 21 + Spring Boot 4.2.x
+
+## 0. 版本鐵律（2026-12-12 董事長裁示）
+
+- 後端固定 **Spring Boot 4.2.x（Java 21，OSS 支援至 2027/12/31；2026-12-12 董事長裁示固定為後續所有專案標準版本，取代已於 2026/06/30 結束免費支援的 3.5.x）**；新案與既有專案之新增開發一律以此為準，對齊 `xk-base@dev`（parent 4.2.x、Java 21）。
+- 不得回退 3.x；實際依賴版本仍須以目標專案 Repo 之 `pom.xml` 實測並於 PR 附證據。
+- 4.x 套件相容性（Jakarta／Hibernate／驅動）有疑義時，先回報 `ARCHITECT_AGENT` 評估，不自行降版。
 
 ## 1. 開發實作鐵律
 
