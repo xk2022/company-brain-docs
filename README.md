@@ -148,7 +148,7 @@ company-brain-docs/
 | 未公開客戶名稱 | **不得** | 同上 |
 | 統編 | **不得** | [AI_TEAM_STRUCTURE.md](AI_TEAM_STRUCTURE.md) OPS-FIN 列 |
 | 報價底價 | **不得寫入經手紀錄** | [ops-dept/handling-record-format.md](ops-dept/handling-record-format.md) 第 2 節 |
-| 客戶資料、名單本體 | 客戶資料不放 GitHub `company-brain-docs`，另存董事長指定的位置；名單本體不得提交進本倉庫 | [sales-dept/lead-gen-sop.md](sales-dept/lead-gen-sop.md) 第 2 節；[STAFF_ROSTER.md](STAFF_ROSTER.md) |
+| 客戶資料、客戶專屬內容、名單本體 | **不得**；客戶資料不進本倉庫，客戶資料存放路徑仍待確認；名單本體不得提交進本倉庫，存放位置待董事長指定 | [AI_TEAM_STRUCTURE.md](AI_TEAM_STRUCTURE.md) 第 4.3 節、第七節；[ops-dept/handling-record-format.md](ops-dept/handling-record-format.md) 第 3 節；[sales-dept/lead-gen-sop.md](sales-dept/lead-gen-sop.md) 第 2 節 |
 
 - 依 XK-DOC-0070 第 4 節與 XK-DOC-0023（資料保護）：兩庫皆不得寫入憑證、密碼或權杖；測試環境或後台管理帳號與明文密碼屬禁止項；銀行帳號與個人資料同樣不得寫入。
 - 範例一律使用合成資料（[STAFF_ROSTER.md](STAFF_ROSTER.md) 第 8 節第 3 點）。
