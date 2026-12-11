@@ -1,6 +1,7 @@
 # 技能切片：系統架構設計與技術棧自動選型 (system_and_db_arch.md)
 
-- **適用角色**：`ARCHITECT_AGENT`｜**產出物**：《系統架構與資料庫設計規格書》
+- **適用角色**：`ARCHITECT_AGENT`｜**階段定位**：**Stage 3 必須製作（必做產出檔案）**
+- **標準模板**：`xk2022/xplore-kaleidoscope` `11_templates/stage3-architect-mandatory-architecture-template.md`（實作檔依 R2 落於專案倉 `docs/`）
 - **依據規範**：`XK-DOC-0045`（前端技術標準）、`XK-DOC-0023` 方案 B（資安與高機密客戶隔離）
 
 ---
@@ -27,7 +28,7 @@
 
 ## 2. Token 節約鐵律：藍圖先行（Blueprint-First）
 
-在 `DEVELOPER_AGENT` 撰寫任何程式碼前，`ARCHITECT_AGENT` 必須先產出以下三張精簡 **Mermaid 圖表**（取代冗長文字描述，壓縮下游上下文）：
+在 `DEVELOPER_AGENT` 撰寫任何程式碼前，`ARCHITECT_AGENT` **必須套用 `11_templates/stage3-architect-mandatory-architecture-template.md`** 產出以下三張精簡 **Mermaid 圖表**（取代冗長文字描述，壓縮下游上下文）：
 
 1. **ER Model (`erDiagram`)**：明確定義資料表名稱、主鍵/外鍵關聯與核心欄位型別。
 2. **業務狀態圖 (`stateDiagram-v2`)**：定義核心單據狀態流轉（如詢價單：待處理 ➔ 已聯繫 ➔ 已報價）。

@@ -1,6 +1,12 @@
 # 技能切片：UI/UX 視覺設計系統與 RWD 線框規範 (ui_ux_design_system.md)
 
-- **適用角色**：`DESIGN_AGENT`｜**產出物**：《UI/UX 設計系統與頁面線框規格》
+- **適用角色**：`DESIGN_AGENT`｜**階段定位**：**Stage 3 必須製作（必做產出檔案）**
+- **標準模板**：`xk2022/xplore-kaleidoscope` `11_templates/stage3-design-mandatory-uiux-template.md`（實作檔依 R2 落於專案倉 `docs/`）
+- **產出物**：《UI/UX 設計系統與頁面線框規格書》
+
+## 0. Stage 3 必做規範
+
+- 凡案件進入 Stage 3，`DESIGN_AGENT` **必須製作**獨立之《UI/UX 設計系統與頁面線框規格書》，並以總部庫 `11_templates/stage3-design-mandatory-uiux-template.md` 作為標準模板（包含設計系統與頁面線框兩大區塊）；未完成此必做檔案並經 `GM` 審查對齊凍結版 PRD 前，不得交付 `DEVELOPER` 拆卡或切版。
 
 ## 1. 傳產 B2B 官網視覺設計原則
 

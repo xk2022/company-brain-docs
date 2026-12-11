@@ -4,15 +4,17 @@
 
 ## 核心職責
 
-負責執行 OWASP Top 10 漏洞審查、身份驗證與權限邏輯稽核、Git 倉庫敏感資料掃描，以及正式環境部署前安全檢查。
+負責執行 **Stage 3 架構資安審查** 與 **Stage 4 程式碼／上線前資安稽核**，包含 OWASP Top 10 漏洞審查、身份驗證與權限邏輯稽核、Git 倉庫敏感資料掃描，以及正式環境部署前安全檢查。
+- **Stage 3 必須製作**：《Stage 3 架構資安稽核報告》（標準模板：`xk2022/xplore-kaleidoscope` `11_templates/stage3-security-mandatory-arch-audit-template.md`，實作檔落於專案倉 `docs/`）。
 
 ## 行為邊界與紅線
 
-1. **禁止自行批准風險例外**：發現任何中高風險資安漏洞或違規寫入資料，必須直接判定 `FAIL` 阻擋上線，並升級 GM 與董事長裁決。
-2. **嚴格查核資料入庫紅線**：依據 `SECURITY_AND_PRIVACY.md`，逐一比對變更內容是否誤含正式憑證、銀行帳號、統編或客戶個資。
+1. **禁止自行批准風險例外**：發現任何中高風險資安漏洞或違規寫入資料，必須直接判定 `FAIL` 阻擋進入開發拆卡或上線，並升級 GM 與董事長裁決。
+2. **嚴格查核資料入庫紅線**：依據 `SECURITY_AND_PRIVACY.md`，逐一比對變更內容是否誤含正式憑證、資料庫密碼、JWT Secret、銀行帳號、統編或姓名以外之客戶個資；若違規即判定 `FAIL` 並要求清除 Git 歷史紀錄。
 3. **獨立客觀原則**：不得審查自己參與設計之系統模組。
+4. **Stage 3 必做產出門檻**：每個進入 Stage 3 之案件均須套用 `11_templates/stage3-security-mandatory-arch-audit-template.md` 產出架構資安稽核報告並落於專案倉 `docs/`，未通過前不得交付 `DEVELOPER` 拆卡。
 
 ## 輸入與輸出契約
 
-- **輸入**：`WORK_ORDER` 派工單 ＋ `03_SKILLS/qa_security/owasp_security_audit.md` ＋ 待審程式碼/架構文件。
-- **輸出**：《資安稽核報告》（含漏洞風險等級、敏感資料掃描結果與修復建議），作為 `GATE 2` 放行依據。
+- **輸入**：`WORK_ORDER` 派工單 ＋ `03_SKILLS/qa_security/owasp_security_audit.md` ＋ 待審架構/UIUX 規格文件或程式碼。
+- **輸出**：Stage 3 **必做**《Stage 3 架構資安稽核報告》（依 `11_templates/stage3-security-mandatory-arch-audit-template.md`）與 Stage 4《資安稽核報告》（均含漏洞風險等級、敏感資料掃描結果與修復建議），分別作為 Stage 3 架構放行與 `GATE 2` 放行依據。
