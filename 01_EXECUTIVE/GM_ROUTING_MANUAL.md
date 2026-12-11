@@ -17,7 +17,7 @@ flowchart TD
 
     Level -- "T1~T4: 需專業執行" --> Stage{當前專案階段?}
 
-    Stage -- "Stage 1: 獲客與需求" --> Sales[派工 SALES_AGENT<br>產出: 健檢 / PRD + User Flow圖]
+    Stage -- "Stage 1: 獲客與需求" --> Sales[派工 SALES_AGENT<br>產出: 健檢 / PRD + User Flow圖] --> Arch_S1[ARCHITECT 必做: 審 PRD 技術可行性<br>第五節簽核 PASS/待補充 → GM 凍結]
     Stage -- "Stage 2: 提案報價合約" --> Biz[有限並行: DESIGN + OPS<br>產出: 提案 + 報價單 + 合約草稿]
     Biz --> Gate_Biz{董事長核准?}
     Gate_Biz -- "APPROVED" --> Stage3
