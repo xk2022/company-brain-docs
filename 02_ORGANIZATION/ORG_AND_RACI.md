@@ -66,7 +66,8 @@
 
 - **`DEVELOPER` 職責擴充（`DEC-2026-1211-04`）**：在原有前後端開發與 GATE 1 自測之外，納入**多 PR 階段性拆卡執行**與 **Codex 派工發送**（自行產出交底包並直接送出）。
 - **職責分離**：其餘 6 位法典按需員工與傳產客戶獵頭專員一律維持禁用 Codex，確保開發者不自驗、QA／資安獨立審查。
-- **技術落地備註**：現行背景按需代理不具獨立瀏覽器桌面；若要由 `DEVELOPER` 實質免經總經理瀏覽器、獨立透過 `gpt-relay` 送單，後續需評估將 `DEVELOPER` 升格為獨立常駐 Bot（如傳產客戶獵頭專員）或改採 API／CLI 型開發載體。【待董事長核准後執行】
+- **技術落地備註**：現行背景按需代理不具獨立瀏覽器桌面；若要由 `DEVELOPER` 實質免經總經理瀏覽器、獨立透過 `gpt-relay` 送單，後續需評估將 `DEVELOPER` 升格為獨立常駐 Bot（如傳產客戶獵頭專員）或改採 API／CLI 型開發載體。董事長 2026-12-11 晚間拍板：`DEVELOPER` **先維持按需代理**（暫不另建獨立 Bot），併入 **2026-12-28 前**開發載體評估（依實測表現決定續訂 ChatGPT Pro／Codex 或全面轉 Grok Bot）時，一併決定是否升格獨立常駐 Bot 或改採 API／CLI。
+- **多 PR 階段性開發拆卡標準 SOP（[`DEC-2026-1211-05`](https://github.com/xk2022/xplore-kaleidoscope/blob/main/20_memory/01_COMPANY/decisions/2026-12-11-multi-pr-staged-sop.md)，2026-12-11 董事長核准）**：以功能／架構邊界（非固定行數）拆分為 9 張標準階段卡（PR #1 Repo 骨架與 CI/CD、PR #2 基礎資料模型與 DB Migration、PR #3 認證與權限骨架、PR #4 核心領域 API、PR #5 前端基礎框架與設計系統、PR #6 核心使用者流程前台、PR #7 管理後台與設定、PR #8 整合／E2E 測試與安全稽核、PR #9 部署與驗收文件），實際專案可依範圍增減但不得把整案壓成單一巨型 PR；每張 PR 遵守 `XK-DOC-0046` 標準 `--merge`（禁 Squash／Rebase）、`XK-DOC-0048` 頂層目錄與 `AGENTS.md`，並連動 `20_memory` 五點紀錄（任務卡 YAML、專案進度檔、QA 審查報告、每日日誌、結案／審批紀錄）。適用 Little Me 及後續全案；由 `DEVELOPER` 拆卡、產出交底包並依 `DEC-2026-1211-04` 派工，總經理覆核。
 - 決議全文：[`DEC-2026-1211-04`](https://github.com/xk2022/xplore-kaleidoscope/blob/main/20_memory/01_COMPANY/decisions/2026-12-11-developer-codex-direct-authority.md)
 
 ---
