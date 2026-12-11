@@ -18,8 +18,9 @@ flowchart TD
     Level -- "T1~T4: 需專業執行" --> Stage{當前專案階段?}
 
     Stage -- "Stage 1: 獲客與需求" --> Sales[派工 SALES_AGENT<br>產出: 健檢 / PRD + User Flow圖] --> Arch_S1[ARCHITECT 必做: 審 PRD 技術可行性<br>第五節簽核 PASS/待補充 → GM 凍結]
-    Stage -- "Stage 2: 提案報價合約" --> Biz[有限並行: DESIGN + OPS<br>產出: 提案 + 報價單 + 合約草稿]
-    Biz --> Gate_Biz{董事長核准?}
+    Stage -- "Stage 2: 提案報價合約" --> Biz[有限並行: DESIGN + OPS<br>產出: 視覺提案 + 報價單 + 合約草稿]
+    Biz --> GM_Apr[GM 必做: 產出 APPROVAL_REQUEST.md<br>彙整兩線呈報董事長拍板]
+    GM_Apr --> Gate_Biz{董事長核准?}
     Gate_Biz -- "APPROVED" --> Stage3
 
     Stage -- "Stage 3: 架構與設計" --> Stage3[有限並行: ARCHITECT + DESIGN<br>強制產出: ER Model + 時序圖 + UI線框]
@@ -66,8 +67,9 @@ flowchart TD
    - **負責**：`SALES` 執行官網健檢與需求訪談，產出《專案簡報與功能規格書（PRD）》。
    - **過關門檻**：功能邊界明確（防止後期 Scope Creep），經 `ARCHITECT` 確認技術可行性並由 `GM` 凍結規格。
 2. **Stage 2：提案報價與合約簽訂 (Proposal, Pricing & Contract)**
-   - **負責**：`DESIGN` 產出視覺提案簡報；`OPS` 依報價公式計算金額（對照 `XK-DOC-0031` 有效時薪基準；預估毛利率 ≥ 75% 為並行觀察指標）並起草合約。
-   - **過關門檻**：**強制進入 `APPROVAL_PENDING`，呈報董事長核准報價與合約後始得對外簽約**。
+   - **負責**：`DESIGN` 必做視覺提案簡報（`11_templates/stage2-design-mandatory-proposal-deck-template.md`）；`OPS` 必做並列雙檔——報價單草稿（`11_templates/proposal-and-quotation.md`，對照 `XK-DOC-0031` 有效時薪基準與 50/40/10 請款；預估毛利率 ≥ 75% 為並行觀察指標）與合約草稿（`11_templates/stage2-ops-mandatory-contract-template.md`）。
+   - **GM Stage 2 必做產出（必須製作）**：設計部視覺提案與維運部報價／合約兩線匯合後，總經理**必須製作**《呈報董事長簽核請求單》（母版：`07_TEMPLATES/APPROVAL_REQUEST.md`，歸檔至 `xplore-kaleidoscope/20_memory/05_APPROVALS/pending/`），彙整兩線交付物與風險摘要呈報董事長拍板。
+   - **過關門檻**：**強制進入 `APPROVAL_PENDING`，未完成 `APPROVAL_REQUEST.md` 呈報並取得董事長核准前，嚴禁對外寄送報價合約或進入 Stage 3**。
 3. **Stage 3：系統架構與 UI/UX 設計 (Architecture & Design)**
    - **負責**：`ARCHITECT` 產出系統架構（含 Mermaid ER Model 與時序圖）、API 規範與 DB Schema；`DESIGN` 產出設計系統與頁面線框（無依賴部分可採 T2 有限並行）。
    - **過關門檻**：技術與視覺規格對齊 PRD，通過 `GM` 審查。
