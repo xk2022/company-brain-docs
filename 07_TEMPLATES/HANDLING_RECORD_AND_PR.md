@@ -6,25 +6,25 @@
 
 ## 一、 Pull Request 本文最前方必附片段 (PR Header Snippet)
 
-所有提交至 `company-brain-docs` 或 `xksystem-projects` 的 Pull Request，**本文最上方必須貼上以下片段**（缺少此片段者，總經理不得驗收，亦不得呈報董事長合併 `main`）：
+所有提交至 `company-brain-docs`、`xplore-kaleidoscope` 或各案獨立專案 Repo 的 Pull Request，**本文最上方必須貼上以下片段**（缺少此片段者，總經理不得驗收，亦不得呈報董事長合併 `main`）：
 
 ```markdown
 ### 📋 XKSYSTEM 任務經手與稽核紀錄 (Handling Record)
 
 - **任務編號 (Task ID)**：`XKS-2026-XXXX`
 - **關聯專案 (Project)**：`PROJ-2026-XXX`（〔專案名稱〕）
-- **任務主責 (Owner)**：`DEVELOPER_AGENT`（載入技能：`frontend_angular.md`）
+- **任務主責 (Owner)**：`DEVELOPER_AGENT`（載入技能：〔技能切片檔名，例：`backend_springboot.md`〕）
 - **獨立覆核 (Reviewer)**：`QA_AGENT` / `SECURITY_AGENT`（審查結論：`PASS`）
 - **累計 AI 成本 / 返工次數**：`$0.45 USD` / `0 次返工`
 - **硬證據索引 (Evidence)**：`Build Log Passed` ｜ `Unit Tests 18/18 Passed` ｜ `RWD Screenshots Verified`
-- **資安自檢聲明**：已確認本次變更未包含正式環境憑證、銀行帳號、統編、客戶個資（姓名以外）及公司報價底價。
+- **資安自檢聲明**：已確認本次變更未包含正式與 UAT 環境之帳密／憑證／Token（環境資訊僅引用專案夾 `env-links.md` 之 Google Drive 權限連結）、銀行帳號、統編、客戶個資（姓名以外）及公司報價底價，且未包含華威／遠雄相關專案之任何資料、規格或程式碼進入外部 AI 或未授權空間。
 ```
 
 ---
 
 ## 二、 專案結案毛利結算表 (Project Closure Profitability Summary)
 
-_(於 Stage 6 結案時由 `OPS_AGENT` 填寫並寫入 `xplore-kaleidoscope` 專案紀錄，供 `CEO_DASHBOARD` 彙整)_
+_(於 Stage 6 結案時由 `OPS_AGENT` 填寫並寫入 `xplore-kaleidoscope/20_memory/03_PROJECTS/` 專案紀錄，供 `CEO_DASHBOARD` 彙整)_
 
 - **專案編號與名稱**：`PROJ-2026-XXX` — 〔專案名稱〕
 - **客戶簽約報價金額**：NT$ **\_\_**

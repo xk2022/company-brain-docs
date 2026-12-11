@@ -18,14 +18,14 @@
 GitHub 是企業的持久化記憶與版本紀錄庫，為避免多入口或跨對話寫入衝突，強制執行以下規則：
 
 1. **單一寫入者原則（Single-Writer Principle）**：
-   - 只有 **GROK GM** 擁有對 `xplore-kaleidoscope` 核心狀態區（`01_COMPANY/`、`02_TASKS/`、`03_APPROVALS/`）的正式寫入權。
-   - 私人管家（`personal-chief-of-staff`）僅能寫入 `00_INBOX/pending/` 獨立檔案（檔名須含時間戳記），徹底避免檔案覆寫衝突。
+   - 只有 **GROK GM** 擁有對 `xplore-kaleidoscope` 核心狀態區（`xplore-kaleidoscope/20_memory/01_COMPANY/`、`02_TASKS/`、`03_PROJECTS/`、`04_APPROVALS/`）的正式寫入權。
+   - 私人管家（`personal-chief-of-staff`）僅能寫入 `xplore-kaleidoscope/20_memory/00_INBOX/pending/` 獨立檔案（檔名須含時間戳記），徹底避免檔案覆寫衝突。
 2. **語義化 Commit Message 規範**：
    - 所有寫入記憶庫與專案庫的 Git Commit 必須遵循標準前綴：
      `[任務或專案編號][狀態] 簡明動作說明`
    - 範例：`[XKS-2026-0001][REVIEW] QA 完成首頁 RWD 與表單驗證，附測試日誌`
 3. **跨對話狀態恢復（Stateless Session Recovery）**：
-   - Grok 每次開啟新對話時，禁止依賴對話歷史猜測進度，必須先讀取 `xplore-kaleidoscope/01_COMPANY/operating-status.md` 與目標工單的 `working_memory_summary` 恢復上下文。
+   - Grok 每次開啟新對話時，禁止依賴對話歷史猜測進度，必須先讀取 `xplore-kaleidoscope/20_memory/01_COMPANY/operating-status.md` 與目標工單的 `working_memory_summary` 恢復上下文。
 
 ---
 
