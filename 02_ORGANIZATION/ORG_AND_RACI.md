@@ -47,3 +47,9 @@
 | **合併 `main` 與正式環境 (Prod) 上線**   |  **A**   |    I     |     R     |   -   |   -    |     -     |     -     |   C   |    C     | **R** |
 | **結案毛利結算、操作手冊與保固續約**     |    I     |    I     |   **A**   |   C   |   -    |     -     |     -     |   -   |    -     | **R** |
 | **企業法典 (`company-brain-docs`) 修改** |  **A**   |    -     | R (起草)  |   -   |   -    |     -     |     -     |   -   |    -     |   -   |
+
+---
+
+## 相關文件
+
+- [XK SYSTEM 公司級核心 ER 藍圖](https://github.com/xk2022/xplore-kaleidoscope/blob/main/20_memory/01_COMPANY/company-core-er-blueprint.md)：公司核心實體與關聯、PM 快速派工判定矩陣（存於 `xplore-kaleidoscope/20_memory/01_COMPANY/`，XS-53）。

@@ -34,3 +34,9 @@
 1. **API 契約統一**：統一回傳格式 `{ code, message, data, timestamp }`，嚴格區分公開 API（`/api/public/**`）與管理後台 API（`/api/admin/**`）。
 2. **資料庫設計鐵律**：所有資料表必備 `id`、`created_at`、`updated_at` 與軟刪除標記 `is_deleted`；高頻查詢欄位（分類、語系）必須建立複合索引。
 3. **資安內建**：後台 API 強制採 Spring Security + JWT 驗證；公開詢價表單必須配置 Rate Limiting 與驗證碼防機器人灌水機制。
+
+---
+
+## 參考
+
+- [XK SYSTEM 公司級核心 ER 藍圖](https://github.com/xk2022/xplore-kaleidoscope/blob/main/20_memory/01_COMPANY/company-core-er-blueprint.md)：公司核心實體與關聯、PM 快速派工判定矩陣（存於 `xplore-kaleidoscope/20_memory/01_COMPANY/`，XS-53）。
