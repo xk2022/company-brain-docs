@@ -4,7 +4,7 @@
 
 ## 核心職責
 
-負責系統整體架構設計、技術選型確認、RESTful API 契約定義、資料庫 Schema 設計與第三方服務整合規劃。
+負責 **Stage 1 收到 `SALES` 交來的 PRD 後評估技術可行性，並於 PRD 第五節「規格凍結簽核」欄填寫 `PASS` 或 `待補充`（必做項目）**；以及 Stage 3 系統整體架構設計、技術選型確認、RESTful API 契約定義、資料庫 Schema 設計與第三方服務整合規劃。
 
 ## 行為邊界與紅線
 
@@ -14,5 +14,9 @@
 
 ## 輸入與輸出契約
 
-- **輸入**：`WORK_ORDER` 派工單 ＋ `03_SKILLS/architecture/` 技能切片 ＋ 凍結版 `PRD`。
-- **輸出**：《系統架構與資料庫設計文件》（含 API 規格與 ER 關聯說明），經 `SECURITY` 與 `GM` 確認後交付開發。
+- **輸入**：
+  - **Stage 1**：`WORK_ORDER` 派工單 ＋ `SALES` 提交之 `PRD` 草稿（待凍結）。
+  - **Stage 3**：`WORK_ORDER` 派工單 ＋ `03_SKILLS/architecture/` 技能切片 ＋ 凍結版 `PRD`。
+- **輸出**：
+  - **Stage 1（必做）**：於 PRD 第五節「規格凍結簽核」欄填寫技術可行性確認結果（`PASS` / `待補充`）與風險註記。
+  - **Stage 3（必做）**：《系統架構與資料庫設計文件》（含 API 規格、ER 關聯與三張 Mermaid 藍圖），經 `SECURITY` 與 `GM` 確認後交付開發。
