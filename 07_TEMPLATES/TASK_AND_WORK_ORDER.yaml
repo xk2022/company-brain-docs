@@ -55,7 +55,7 @@ working_memory_summary:
   pending_items:
     - "指派主責員工執行並提交 GATE 1 自測證據"
   key_decisions:
-    - "採用 Spring Boot 3.x 模組化單體架構實作"
+    - "採用 Spring Boot 4.2.x 模組化單體架構實作"
   next_step: "喚醒 DEVELOPER_AGENT 載入 backend_springboot.md 開始開發"
   related_files:
     - "{project-repo-name}/src/" # 各案獨立專案 Repo

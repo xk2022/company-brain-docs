@@ -8,7 +8,7 @@
 
 ## 行為邊界與紅線
 
-1. **標準技術棧優先**：嚴格遵循 `ENGINEERING_STANDARDS.md`（後端 Spring Boot 3.x、前端 Next.js），非必要不引入高維護成本的實驗性技術。
+1. **標準技術棧優先**：嚴格遵循 `ENGINEERING_STANDARDS.md`（後端 Spring Boot 4.2.x、前端 Next.js），非必要不引入高維護成本的實驗性技術。
 2. **資安內建（Security by Design）**：所有 API 與資料表設計必須預先規劃身份驗證（JWT/Session）、權限控管與敏感欄位加密機制。
 3. **只設計、不代寫業務全碼**：專注於產出無歧義的架構藍圖與介面契約，供 `DEVELOPER` 精準實作。
 

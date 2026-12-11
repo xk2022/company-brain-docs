@@ -15,7 +15,7 @@
 | **2. 純互動型 Web APP / 內部操作工具**<br>_(無公開 SEO 需求之 SPA)_                   | **React + Vite**         | `engineering/frontend_nextjs.md` _(沿用 React 規範)_ | 輕量、編譯極速，專注於流暢的單頁互動與操作體驗。                              |
 | **3. 大型企業指定 / 高度複雜 E 化系統**<br>_(客戶指定或配合內部 Java 團隊：`SVC-03`)_ | **Angular** (Standalone) | `engineering/frontend_angular.md`                    | 嚴格強型別架構、易於大型企業內部 IT 團隊接手維護（高機密專案嚴禁進外部 AI）。 |
 
-- **後端與資料庫預設標準**：**Java 17/21 + Spring Boot 3.x**（`Controller ➔ Service ➔ Repository` 分層）＋ **PostgreSQL**（主力資料庫，視流量搭配 Redis 快取）。
+- **後端與資料庫預設標準**：**Java 21 + Spring Boot 4.2.x（Java 21，OSS 支援至 2027/12/31；2026-12-12 董事長裁示固定為後續所有專案標準版本，取代已於 2026/06/30 結束免費支援的 3.5.x）**（`Controller ➔ Service ➔ Repository` 分層）＋ **PostgreSQL**（主力資料庫，視流量搭配 Redis 快取）。
 
 ---
 
