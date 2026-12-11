@@ -1,6 +1,12 @@
 # 技能切片：客戶提案簡報結構與 AI 生圖規範 (proposal_deck.md)
 
-- **適用角色**：`DESIGN_AGENT`｜**核准紅線**：對外提案簡報須呈報董事長核准後方可寄出
+- **適用角色**：`DESIGN_AGENT`｜**階段定位**：**Stage 2 必須製作（必做產出檔案）**
+- **標準模板**：`xk2022/xplore-kaleidoscope` `11_templates/stage2-design-mandatory-proposal-deck-template.md`
+- **核准紅線**：對外提案簡報須呈報董事長核准後方可寄出
+
+## 0. Stage 2 必做規範
+
+- 凡案件進入 Stage 2，`DESIGN_AGENT` **必須製作**獨立之《Stage 2 視覺提案簡報》檔案，並以總部庫 `11_templates/stage2-design-mandatory-proposal-deck-template.md` 作為標準模板；未完成此必做檔案並經核准前，不得逕行對外寄出或跳至 Stage 3。
 
 ## 1. 高成交率提案簡報 6 大章節結構
 
