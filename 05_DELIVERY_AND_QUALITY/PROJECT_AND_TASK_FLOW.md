@@ -13,7 +13,7 @@
 
 1. **`RECEIVED`**：GM 透過 `TASK_INTAKE_GATE` 接收任務，完成去重與唯一編號立案。
 2. **`ANALYZING`**：GM 或 `SALES`/`ARCHITECT` 正在分析需求、評估風險、Token 預算與驗收標準。
-3. **`APPROVAL_PENDING`**：觸及董事長核准紅線（報價、合約、合併 `main`、正式上線、熔斷升級），等待董事長批示。
+3. **`APPROVAL_PENDING`**：觸及董事長核准紅線（報價、合約、文件 PR 合併 `main`、正式上線〔PROD 發布標準兩親 `--merge` 入 `release/prod`，禁止程式分支 Merge 到 `main`〕、熔斷升級），等待董事長批示。
 4. **`ASSIGNED`**：GM 已指派唯一執行者（`owner`）、獨立覆核人（`reviewer`）與微技能切片，等待開工。
 5. **`IN_PROGRESS`**：主責員工正在執行任務，並持續記錄過程與產出物。
 6. **`REVIEW`**：執行者已通過自測（Gate L1）並附上硬證據，交由 `QA` / `SECURITY` 進行獨立審查（Gate L2）。

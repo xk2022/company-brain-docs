@@ -33,7 +33,7 @@ flowchart TD
     QA_Gate -- "FAIL (rework >= 2)" --> Escalate([熔斷 BLOCKED: 呈報董事長])
 
     QA_Gate -- "PASS" --> GM_Check[GATE 3: GROK GM 商業終審]
-    GM_Check --> GoLive_Gate{董事長核准合併 main & UAT/正式發布?}
+    GM_Check --> GoLive_Gate{董事長核准 UAT/正式發布（PROD 標準兩親 --merge 入 release/prod）?}
     GoLive_Gate -- "APPROVED" --> Ops_Close[派工 OPS_AGENT<br>正式上線 + 結算毛利 + 設定9個月續約]
 ```
 
@@ -84,7 +84,7 @@ flowchart TD
    - **過關門檻**：通過 **`GATE 2`（獨立審查報告＋硬證據）** 與 **`GATE 3`（GM 商業終審）**。
 6. **Stage 6：正式上線、交付與售後維運 (Go-Live, Closure & MRR)**
    - **負責**：`OPS` 準備部署清單、客戶操作手冊與 Rollback 計畫。
-   - **過關門檻**：**合併 `main`、UAT 與 Production 發布必須取得董事長正式核准**。上線後結算有效時薪（`XK-DOC-0031`）與「AI 專案實際毛利率（並行觀察指標）」，寫入 `xplore-kaleidoscope/20_memory/` 專案紀錄，並設定 9 個月後自動觸發續約與 SEO/功能追加銷售提醒。
+   - **過關門檻**：**UAT 與 Production 發布必須取得董事長正式核准**；正式環境（PROD）發布執行標準兩親 `--merge` 入 `release/prod`（依 `XK-DOC-0046` §2，須取得董事長當次人工核准），PROD 上線驗證成功後，再以 `doc/*` PR 更新 `main` 純文件發布索引；**禁止將程式分支 Merge 到 `main`**（精簡版 `LP`／`CORP`／`BRAND` 若需 CI/CD 發布須另經管理授權補建對應 `release` 分支）。上線後結算有效時薪（`XK-DOC-0031`）與「AI 專案實際毛利率（並行觀察指標）」，寫入 `xplore-kaleidoscope/20_memory/` 專案紀錄，並設定 9 個月後自動觸發續約與 SEO/功能追加銷售提醒。
 
 ---
 
