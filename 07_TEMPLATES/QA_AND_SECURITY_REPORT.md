@@ -5,6 +5,7 @@
 - **主責開發者 (`Owner`)**：`DEVELOPER_AGENT`
 - **獨立審查人 (`Reviewer`)**：`QA_AGENT` / `SECURITY_AGENT`（確認非本人自審；PR COMMENT 首行固定 `Reviewer: ROLE｜Head SHA｜PASS/FAIL｜GATE2 隔離`）
 - **最終審查結論**：`PASS` / `FAIL (退回 REWORK)`
+- **董事長核准時間**：`[YYYY-MM-DDTHH:MM:SS+08:00]`（例：`2026-12-12T10:30:00+08:00`，採帶時區 ISO 8601；**強制規範**：於董事長在 PR 留下 `CHAIRMAN-APPROVED <SHA>` 後，由 `20_memory` 五點連動流程自動填入，未核准前標註 `待核准`）
 
 ---
 
