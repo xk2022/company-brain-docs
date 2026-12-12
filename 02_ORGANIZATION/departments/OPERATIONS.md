@@ -12,7 +12,12 @@
    - **必做 1｜報價單草稿（報價母版）**：套用 `xk2022/xplore-kaleidoscope` `11_templates/proposal-and-quotation.md`，依 `XK-DOC-0031` 規則、`50/40/10` 請款比例、有效期 14 天，並並行觀察毛利率 ≥ 75%。
    - **必做 2｜委託開發合約草稿（合約公版）**：套用 `xk2022/xplore-kaleidoscope` `11_templates/stage2-ops-mandatory-contract-template.md`，內含五大法務紅線、50/40/10 請款與臺灣新北地方法院管轄條款。
 2. **上線交付與結案結算**：取得董事長正式發布核准後，依 `delivery_handover.md` 完成上線、交付操作手冊，並精算本案「有效時薪」與「AI 專案毛利率」寫入 `ceo-dashboard.md`。
-3. **售後 MRR 經營**：上線滿 9 個月時，依 `maintenance_upsell.md` 主動發起年度健康檢查與續約提案。
+3. **Stage 5 第一步｜整合凍結與 UAT 環境備妥（OPS 必交）**：GM 下指令後，OPS 備妥 UAT 環境並記錄環境規格，並**必須製作**下列三項 OPS 產出，三者均為**強制必交文件（非選填）**：**缺一不可，未齊則 Stage 5 第二步不得啟動**。本項與 `xk2022/xplore-kaleidoscope` `11_templates/stage5-step1-freeze-and-uat-env-template.md`（PR #60，第 3.2–3.4 節）對齊：
+   1. **① 連線核對紀錄**：核對資料庫（DB）、前後端與第三方服務連線是否正常，記錄結果與 `Asia/Taipei` ISO 8601 時間（`YYYY-MM-DDTHH:MM:SS+08:00`）；**不含任何帳密、連線字串實值或金鑰**（對應模板第 3.2 節）。
+   2. **② 受控 Drive 存取連結核對**：確認憑證檔與受控設定檔存放於 `system.xk2022` 受控 Google Drive 指定資料夾，且 OPS 可正常存取；**repo 僅留受控 Drive 連結**（呼應 `env-links.md`），帳密與憑證本體絕不入檔（對應模板第 3.3 節）。
+   3. **③ 部署註冊表**：記錄本案伺服器／託管平台、前端與後端部署環境、對應分支／建置識別與環境註冊資訊；**僅記位置與環境識別，不含帳密與私鑰**（對應模板第 3.4 節）。
+   - **合規紅線**：全程遵守 `XK-DOC-0023` Plan B 零敏感資料原則；合併僅限標準兩親 `--merge`，禁止 Squash／Rebase 並保留原分支；**不擅自部署正式環境、不產生費用**。
+4. **售後 MRR 經營**：上線滿 9 個月時，依 `maintenance_upsell.md` 主動發起年度健康檢查與續約提案。
 
 ## 三、 部門交付底線與交接介面
 
@@ -20,5 +25,10 @@
   1. 《報價單草稿》（報價母版：`11_templates/proposal-and-quotation.md`）
   2. 《委託開發合約草稿》（合約公版：`11_templates/stage2-ops-mandatory-contract-template.md`）
   兩者均須標註「【草稿待董事長核准後執行】」。
+- **Stage 5 第一步 OPS 強制必交文件（並列，非選填）**：
+  1. 《連線核對紀錄》
+  2. 《受控 Drive 存取連結核對》
+  3. 《部署註冊表》
+  三者均為**強制必交文件（非選填）**：**缺一不可，未齊則 Stage 5 第二步不得啟動**；與 `xk2022/xplore-kaleidoscope` `11_templates/stage5-step1-freeze-and-uat-env-template.md`（PR #60，第 3.2–3.4 節）同步。
 - **交接出口**：報價單、合約草稿與正式上線清單必須通過 `GM` 覆核後，進入 `20_memory/05_APPROVALS/pending/` 呈報董事長批示。
 - **合規紅線**：未經董事長核准嚴禁對外寄送報價或合約；**嚴禁將公司內部「報價底價」寫入經手紀錄或 PR**。
