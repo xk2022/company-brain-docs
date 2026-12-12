@@ -28,6 +28,8 @@
 | **APP**（登入後依角色權限互動之系統、管理後台）  | **React + TypeScript + Vite**，搭配 Spring Boot | 後端必須對每次 API 請求獨立驗證權限；公開官網與作業後台須分離選型，不得混用。              |
 
 - **後端與資料庫**：固定 **Spring Boot 4.2.x（Java 21，OSS 支援至 2027/12/31；2026-12-12 董事長裁示固定為後續所有專案標準版本，取代已於 2026/06/30 結束免費支援的 3.5.x）** 模組化單體（對齊 `xk-base@dev`；實際依賴版本以目標專案 Repo 之 `pom.xml` 實測為準，見 `XK-DOC-0045` 第 3 節）。
+- **資料庫版本（2026-12-12 董事長核准 [t508u]，`XK-DEC-0011`）**：正式鎖定 **PostgreSQL 17.x** 為標準資料庫版本（最新小版 `17.12`，官方支援至 **2029/11/08**），小版本隨官方安全修補滾動更新；**PostgreSQL 18.x**（支援至 2030/11/14）列為 2027 下半年新案評估選項；**19.0** 剛發布不採用。已於 Little Me 與御品園以 PostgreSQL 17.12 實作驗證。
+- **資料庫連線安全**：生產與測試託管資料庫連線強制 `sslmode=verify-full`＋`channelBinding=require`；DB 伺服器 TLS 憑證限 **RSA／ECDSA**，**禁用 Ed25519**（防範 `CVE-2026-53712`／SCRAM-SHA-256-PLUS 降級）；pgJDBC 維持最新修補版並定期 OSV 掃描。資料庫帳密與連線字串實值依 `SECURITY_AND_PRIVACY.md` 不入庫。
 - **Angular**：非公司預設標準。`03_SKILLS/engineering/frontend_angular.md` 僅為「**客戶指定技術棧專用切片**」，僅在客戶明確指定 Angular 時載入。
 - **缺口 `[待補齊]`**：對應公司預設前端之 `03_SKILLS/engineering/frontend_nextjs.md` 尚未建立，需另案補齊（React + Vite 切片亦尚無）。
 
