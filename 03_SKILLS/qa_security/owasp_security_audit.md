@@ -18,3 +18,12 @@
 ## 2. Git 倉庫敏感資料掃描（對照 `SECURITY_AND_PRIVACY.md`）
 
 - 掃描本次變更的所有檔案，確認**零出現** Production 憑證、資料庫密碼、JWT Secret、銀行帳號、公司統編或客戶個資（姓名以外）。若發現任何違規，立即判定 `FAIL` 並要求清除 Git 歷史紀錄。
+
+## 3. Stage 5 第二步（上線前全量驗收與資安總檢）適用範圍
+
+- **適用時機**：Stage 5 第一步完成且 OPS 三項強制必交文件齊全後，`SECURITY_AGENT` 於上線前資安總檢中適用本切片第 1、2 節全部檢查項目，並與 `QA_AGENT` **雙簽**。
+- **總檢範圍**：OWASP 存取控制／SQLi／XSS、CORS 與安全標頭、檔案上傳限制、權限隔離，以及依 `XK-DOC-0023` Plan B 執行敏感資料掃描（零正式／UAT 憑證、帳密、銀行帳號、統編或個資入庫）。
+- **強制必交產出（非選填）**，兩者**缺一不可**：
+  1. **① PR 固定首行評論**：第一行固定為 `Reviewer: SECURITY｜<Head SHA>｜PASS/FAIL｜GATE2 隔離`，其後列硬證據；PR Head SHA 變動後須重新留言。
+  2. **② 資安審查報告檔**：依 `07_TEMPLATES/QA_AND_SECURITY_REPORT.md` 產出並存於專案倉 `docs/evidence/`，須含漏洞風險等級、敏感資料掃描結果與截圖／紀錄路徑。
+- **對齊規範與門禁**：與 `XK-DEC-0009` R3 及 `05_DELIVERY_AND_QUALITY/QUALITY_GATES.md`（`XK-DEL-003`）GATE 2 對齊；**無硬證據嚴禁給予 `PASS`**；未齊或未取得 QA／SECURITY 雙 `PASS`，Stage 5 第三步（客戶 UAT）不得啟動。SECURITY 對開發分支維持唯讀，嚴禁直接修改開發者程式碼；全程遵循 `XK-DOC-0023` Plan B 零敏感資料原則。
