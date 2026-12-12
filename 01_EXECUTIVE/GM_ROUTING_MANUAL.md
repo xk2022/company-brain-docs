@@ -64,6 +64,17 @@ flowchart TD
 
 所有網站開發專案必須嚴格按以下六階段推進，每一階段結束皆須完成記憶更新（`xplore-kaleidoscope/20_memory/`）與對應簽核 Gate：
 
+### 二之一、GM 接案強制 SOP（`XK-DEC-0010`，2026-12-12 董事長正式核准方案 A）
+
+總經理（GM）收到新案件後（含董事長直達、首席管家轉發，或 `SALES` 提交 6+3 需求彙整表單後），**必須製作**以下兩項正式**製作項目（production deliverable）**，**不得省略或延後**，納入專案編號管理與後續驗收追蹤：
+
+1. **第一步（必須製作）：成立新的專案資料夾**——於專案倉（依 `XK-DEC-0009` R2）或總部庫 `xplore-kaleidoscope/20_memory/03_PROJECTS/` 對應目錄（`PROJ-YYYY-NNN-<slug>/`）建立專屬專案資料夾，並依 `TASK_INTAKE_GATE` 編列任務編號（`XKS-YYYY-NNNN`）與專案編號（`PROJ-YYYY-NNN`）。
+2. **第二步（必須製作）：於該資料夾建立《新案件立項評估檔》**——套用 `xplore-kaleidoscope/11_templates/project-initiation-assessment.md` 模板，內容須含專案編號與基本識別、客戶背景、6+3 需求摘要、範圍初判、成本與時程初估、分級派工、資安與治理紅線、待董事長裁示事項。
+3. **驗收定位**：兩項皆為新案啟動之強制交付物，未完成不得進入 Stage 1 深化或後續報價／開發階段；維持 `XK-DOC-0023` 方案 B（零憑證、零客戶個資入 Git、零華威／遠雄資料）、僅標準兩親 `--merge`（禁 Squash／Rebase），未經董事長核准不得對外聯繫、報價、簽約、採購或部署。
+
+正式決議：[`XK-DEC-0010`](https://github.com/xk2022/xplore-kaleidoscope/blob/main/10_decisions/XK-DEC-0010-gm-intake-mandatory-sop.md)（對應 `xplore-kaleidoscope` XS-75 PR 合併後生效）。
+
+
 1. **Stage 1：商機評估與需求凍結 (Discovery & PRD)**
    - **負責**：`SALES` 執行官網健檢與需求訪談，產出《專案簡報與功能規格書（PRD）》。
    - **過關門檻**：功能邊界明確（防止後期 Scope Creep），經 `ARCHITECT` 確認技術可行性並由 `GM` 凍結規格。
