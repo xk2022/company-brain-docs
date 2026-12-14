@@ -1,3 +1,5 @@
+> **CB-ARCH-001 相容保留候選。** 本檔保留歷史角色代碼及既有強制產物；V2責任逐項映射見 [遷移方案](../LEGACY_ROLE_MIGRATION.md)，完整角色制度見 [17角色與RACI](../ORG_AND_RACI.md)。舊文件不再作V2新增派工的獨立權威；未生效前操作仍受現行正式授權限制。此為文件指標，不修改正式Bot提示詞或擴張Codex權限。
+
 # 部門手冊：ENGINEERING 工程開發部 (ENGINEERING.md)
 
 - **文件編號**：XK-DEPT-005｜**主責角色**：`DEVELOPER_AGENT`｜**匯報對象**：GROK GM

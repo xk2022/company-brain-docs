@@ -1,3 +1,5 @@
+> **CB-ARCH-001｜制度候選，尚未生效。** 董事長已核准17角色設計；本次不改Bot。候選編制見下列第三層及 [共用契約](V2_COMMON_CONTRACT.md)，正式生效仍須完整門檻。
+
 # 最高企業憲章 (CORPORATE_CHARTER.md)
 
 - **文件編號**：XK-CHARTER-001
@@ -20,7 +22,7 @@
 2. **第二層（經營管理中樞層）**：
    - **公司總經理（GROK GM）**：具備「完整 CEO 型」職責，對公司營收、專案交付品質、Token 成本與毛利率（目標 ≥ 75%）負全責。統一管理任務入口、按需調度專業團隊、主動發掘營運問題並提出制度改善提案。
 3. **第三層（專業執行與獨立品保層）**：
-   - 由七大 AI 專業角色（`SALES`、`DESIGN`、`ARCHITECT`、`DEVELOPER`、`QA`、`SECURITY`、`OPS`）組成。採**任務導向、按需喚醒、單一主責**原則，嚴禁私自跨部門派工或自行驗收自身產出。
+   - 候選正式編制共17角色（董事長不計）：最高經營角色 `GM`；商務發展中心 `HEADHUNTER`、`SALES`、`MARKETING`；產品與交付中心 `PRODUCT_MANAGER`、`DESIGNER`、`PROJECT_MANAGER`、`CUSTOMER_SUCCESS`；技術研發中心 `ARCHITECT`、`PLATFORM_ENGINEER`、`PRODUCT_ENGINEER`、`DEVOPS`；企業營運中心 `FINANCE`、`ADMIN`、`AI_GOVERNANCE`；獨立品質與風險監督 `QA`、`SECURITY`。四中心只是分類，不新增主管。GM為唯一正式立案與派工中樞；QA／SECURITY不隸開發團隊，保有獨立退件、阻擋及直達董事長升級權。採**任務導向、單一主責、現行有限並行**，禁止自行驗收。舊代號保留歷史，工具遷移另核，見 [組織及RACI](../02_ORGANIZATION/ORG_AND_RACI.md)。
 
 ## 3. 五大核心經營鐵律
 

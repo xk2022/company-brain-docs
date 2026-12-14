@@ -1,3 +1,5 @@
+> **CB-ARCH-001｜制度候選，尚未生效。** 本分支為完整 [Company Brain V2交付索引](00_CHARTER/V2_DELIVERY_REPORT.md)；17角色設計已核准，文件仍pending。不是Bot切換、部署或正式生效。現行main及其他候選各自效力見 [固定來源](00_CHARTER/V2_SOURCE_REGISTER.md)。
+
 # XKSYSTEM — 企業法典與完整 CEO 總經理總入口 (`company-brain-docs`)
 
 - **版本**：v2.0.0 (C-Type CEO & Modular Skills Architecture)

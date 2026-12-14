@@ -1,110 +1,123 @@
-# 總經理派工路由表與六階段專案 SOP (GM_ROUTING_MANUAL.md)
+# 總經理派工路由與 Stage 0–7 對齊候選
 
-- **文件編號**：XK-EXEC-004
-- **層級**：C1（總經理派工與路由中樞）
-- **符號說明**：任務分級 `T0–T4`（Task Tier）、品質關卡 `GATE 1–3`、上下文層級 `C0–C4`（Context Layer）；與 `XK-DOC-0046` 測試發布層級 `L0–L4` 不同。
+> **CB-ARCH-001｜V2.0 文件候選，尚未正式生效。** 既有文件編號 `XK-EXEC-004` 保留追溯；本次不改正式 Bot、不實際派工、不寫其他庫、不部署。17 角色之職能編制方向已核准；文件生效、權限遷移及 Runtime 驗證分別管理。
 
----
+共用權限、資料及授權邊界以 [V2 共用契約](../00_CHARTER/V2_COMMON_CONTRACT.md)、[董事長核准制度](../00_CHARTER/AUTHORITY_AND_APPROVAL.md)與 `xplore-kaleidoscope` 有效 confirmed 規範為準。任務分級 T0–T4 與有限並行 ≤3 沿用 [經營手冊](GM_OPERATING_MANUAL.md)；狀態流轉只依 [共用生命週期](../05_DELIVERY_AND_QUALITY/PROJECT_AND_TASK_FLOW.md)。本頁配置 owner，不授予工具、帳號、資料或發布權。
 
-## 零、 總經理視覺化派工羅盤 (GM Visual Routing Compass)
+## 1. GM 派工羅盤
 
 ```mermaid
 flowchart TD
-    Start([董事長直達 / 管家轉發任務]) --> Intake[TASK_INTAKE_GATE: 去重仲裁 & 建單]
-    Intake --> Level{判斷任務分級 T0~T4}
-
-    Level -- "T0: 查詢 / 簡單分析" --> GM_Self[GROK GM 親自讀記憶庫回覆]
-
-    Level -- "T1~T4: 需專業執行" --> Stage{當前專案階段?}
-
-    Stage -- "Stage 1: 獲客與需求" --> Sales[派工 SALES_AGENT<br>產出: 健檢 / PRD + User Flow圖] --> Arch_S1[ARCHITECT 必做: 審 PRD 技術可行性<br>第五節簽核 PASS/待補充 → GM 凍結]
-    Stage -- "Stage 2: 提案報價合約" --> Biz[有限並行: DESIGN + OPS<br>產出: 視覺提案 + 報價單 + 合約草稿]
-    Biz --> GM_Apr[GM 必做: 產出 APPROVAL_REQUEST.md<br>彙整兩線呈報董事長拍板]
-    GM_Apr --> Gate_Biz{董事長核准?}
-    Gate_Biz -- "APPROVED" --> RepoNameGate[Stage 3 進入門檻必做: GM 向董事長確認 Repo Name<br>依 XK-DOC-0049 八步驟定名，未核准不得開倉]
-    RepoNameGate --> Stage3
-
-    Stage -- "Stage 3: 架構與設計" --> Stage3[有限並行: ARCHITECT + DESIGN<br>強制產出: ER Model + 時序圖 + UI線框]
-    Stage3 --> Sec_Check[SECURITY_AGENT 架構安檢]
-
-    Stage -- "Stage 4: 程式開發" --> Dev[派工 DEVELOPER_AGENT<br>Spring Boot 4.2.x + 前端（依 XK-DOC-0045 / 客戶指定）+ GATE 1 自測]
-    Dev --> QA_Gate[GATE 2: QA + SECURITY 獨立審查]
-    QA_Gate -- "FAIL (rework < 2)" --> Dev
-    QA_Gate -- "FAIL (rework >= 2)" --> Escalate([熔斷 BLOCKED: 呈報董事長])
-
-    QA_Gate -- "PASS" --> GM_Check[GATE 3: GROK GM 商業終審]
-    GM_Check --> GoLive_Gate{董事長核准 UAT/正式發布（PROD 標準兩親 --merge 入 release/prod）?}
-    GoLive_Gate -- "APPROVED" --> Ops_Close[派工 OPS_AGENT<br>正式上線 + 結算毛利 + 設定9個月續約]
+    D[董事長直接交辦] --> I[GM 收件、校驗、去重與立案]
+    A[Alfred / APEX / 企業窗口必要轉譯與資料檢核] --> B[公司正式收件匣]
+    B --> I
+    I --> S0[Stage 0 專案夾與立項評估]
+    S0 --> S1[Stage 1 SALES需求訪談 / PRODUCT_MANAGER PRD]
+    S1 --> T[ARCHITECT 可行性簽核 / GM 凍結]
+    T --> S2[Stage 2 DESIGNER提案 / FINANCE報價 / ADMIN合約]
+    S2 --> H[GM彙整簽核單 / 董事長核准]
+    H --> S3[Stage 3 Repo name確認 / 架構與設計落檔 / SECURITY安檢]
+    S3 --> S4[Stage 4 授權工程角色拆卡實作 / GATE 1]
+    S4 --> Q[獨立 QA 與 SECURITY GATE 2]
+    Q -->|FAIL| R[退件修復 / 達2次熔斷]
+    R --> S4
+    Q -->|PASS| S5[Stage 5 環境證據 / 全量驗收 / 客戶UAT / GM GATE 3]
+    S5 --> P[董事長當次PROD發布核准]
+    P --> S6[Stage 6 授權發布與交付結案]
+    S6 --> S7[Stage 7 營運與持續改善候選]
 ```
 
----
+UAT 部署／發布亦須董事長當次核准，不能等到 PROD 才核准。圖中的環節不表示自動執行或跳過下列子步驟。
 
-## 一、 業務場景與部門派工路由表
+## 2. 17 角色受控路由
 
-當任務判定需啟動專業員工（T1～T4）時，GM 必須依下表精準指派主責角色、獨立覆核人，並**僅載入對應的微技能切片**：
+| 場景 | 唯一主責 | 上下游與交付 | 審查／核准邊界 |
+|---|---|---|---|
+| 正式收件、去重、立案、資源與公司優先序 | GM | [入口規範](TASK_INTAKE_GATE.md)；任務及專案索引、正式派工單 | 制度／支出／對外承諾仍呈董事長；不得代專業審查 PASS |
+| 商機調研、來源可靠度與官網初檢 | HEADHUNTER | 脫敏商機摘要 → GM → SALES | 名單本體不上 Git；不得自動聯絡或承諾 |
+| 商務需求訪談、6+3 彙整、客戶確認 | SALES | 需求及訪談證據 → GM／PRODUCT_MANAGER | 不獨占 PRD、不核定金額交期；外寄先核准 |
+| 品牌、SEO 與 Showcase 策略 | MARKETING | 策略、授權檢核 → SALES／DESIGNER | 使用客戶名稱或截圖須客戶同意及董事長核准 |
+| PRD、產品範圍、Backlog、Roadmap | PRODUCT_MANAGER | 需求追溯、範圍、驗收條件 → ARCHITECT／DESIGNER／PROJECT_MANAGER | ARCHITECT 技術可行性簽核、GM 凍結；範圍變更走 CR |
+| UX、視覺提案、設計系統與線框 | DESIGNER | Stage 2 提案、Stage 3 規格 → 工程／QA | 不核定技術契約、不自行改凍結範圍 |
+| 排程、依賴、風險與交付協調 | PROJECT_MANAGER | WBS、關鍵路徑、風險表 → GM及各 owner | 不代工程技術拆卡或發送 Codex；不另派正式工單 |
+| 客戶 UAT、教育訓練與售後 | CUSTOMER_SUCCESS | UAT 案例、操作手冊、服務工單 → QA／GM／SALES | 不代客戶簽認、不代工程 PASS、不自行部署 |
+| 技術選型、架構、模組邊界及契約 | ARCHITECT | ER／業務狀態圖／API時序圖及契約 → SECURITY／工程 | 不代工程實作拆卡或發送 Codex |
+| 共用平台與模組實作 | PLATFORM_ENGINEER | 相容性設計、共用實作、遷移說明 → QA／PRODUCT_ENGINEER | 工具權限遷移待核准；不得吸收客戶專屬邏輯 |
+| 產品功能與客戶專案實作 | PRODUCT_ENGINEER | 產品 PR、自測、整合回饋 → QA／SECURITY／PLATFORM_ENGINEER | 工具權限遷移待核准；不得直接改共用庫 |
+| 基建、CI/CD、備份、復原與發布準備 | DEVOPS | 環境證據、備份／復原與回滾計畫 → QA／SECURITY／GM | 部署、復原、CI/CD 及帳號變更各依有效授權，本案不執行 |
+| 報價計算、成本毛利與請款 | FINANCE | 報價草稿、里程碑與成本證據 → ADMIN／GM | 金額／折讓／付款／發票均不得自行批准 |
+| 合約、行政與核准紀錄 | ADMIN | 合約草稿、附件及核准稽核索引 → GM | 不代董事長用印簽署；不代律師或會計師作專業判斷 |
+| AI 角色、Skill、知識與工具治理 | AI_GOVERNANCE | 規則衝突、Skill版本與權限提案 → GM／QA／SECURITY | 不自行開工具、改 Bot 或擴張其他角色權限 |
+| 獨立品質驗收 | QA | 規格逐條覆核、反向案例、缺陷與品質結論 → owner／GM | 唯讀審查，獨立退件；不得改工程或用 Codex |
+| 獨立安全、隱私與合規審查 | SECURITY | 安全風險、資料／權限結論與阻擋 → owner／GM／董事長 | 不自行解除重大阻擋、撤憑證或改歷史；不得用 Codex |
 
-| 任務關鍵字／業務場景                       | 主責角色 (`Owner`) | 獨立覆核人 (`Reviewer`)       | 必須載入之微技能切片 (`03_SKILLS/`)                                     | 參考制度 (`C3`)            |
-| :----------------------------------------- | :----------------- | :---------------------------- | :---------------------------------------------------------------------- | :------------------------- |
-| **傳產客戶開發、名單評分、開發信/LINE**    | `SALES_AGENT`      | `GM` (對外寄送須董事長核准)   | `sales_marketing/lead_gen_and_followup.md`                              | `04_BUSINESS/`             |
-| **潛在客戶官網健檢與診斷報告**             | `SALES_AGENT`      | `GM`                          | `sales_marketing/website_audit.md`                                      | `04_BUSINESS/`             |
-| **客戶需求訪談、規格釐清與 PRD 凍結**      | `SALES_AGENT`      | `ARCHITECT_AGENT` + `GM`      | `sales_marketing/discovery_and_prd.md`                                  | `05_DELIVERY_AND_QUALITY/` |
-| **UI/UX 視覺規範、Wireframe 與提案簡報**   | `DESIGN_AGENT`     | `GM` (提案須董事長核准)       | `design/ui_ux_design_system.md`<br>`design/proposal_deck.md`            | `04_BUSINESS/`             |
-| **技術選型、API 契約與資料庫 Schema 設計** | `ARCHITECT_AGENT`  | `SECURITY_AGENT` + `GM`       | `architecture/system_and_db_arch.md`                                    | `05_DELIVERY_AND_QUALITY/` |
-| **Angular 前端切版、互動與效能優化（客戶指定技術棧專用）**       | `DEVELOPER_AGENT`  | `QA_AGENT`                    | `engineering/frontend_angular.md`                                       | `ENGINEERING_STANDARDS.md` |
-| **Spring Boot 4.2.x 後端 API 與資料庫實作**  | `DEVELOPER_AGENT`  | `QA_AGENT` + `SECURITY_AGENT` | `engineering/backend_springboot.md`                                     | `ENGINEERING_STANDARDS.md` |
-| **Bug 排查、單元/整合測試補強**            | `DEVELOPER_AGENT`  | `QA_AGENT`                    | `engineering/debugging_and_testing.md`                                  | `QUALITY_GATES.md`         |
-| **功能測試、RWD 跨裝置驗收與 Code Review** | `QA_AGENT`         | `GM` (GATE 3 商業終審)            | `qa_security/functional_rwd_qa.md`                                      | `QUALITY_GATES.md`         |
-| **OWASP 資安掃描、權限與敏感資料稽核**     | `SECURITY_AGENT`   | `GM` (正式上線須董事長核准)   | `qa_security/owasp_security_audit.md`                                   | `QUALITY_GATES.md`         |
-| **報價計算、合約草擬、請款與成本毛利結算** | `OPS_AGENT`        | `GM` (報價/合約須董事長核准)  | `operations/project_and_handover.md`                                    | `04_BUSINESS/`             |
-| **正式環境上線交付、操作手冊與保固續約**   | `OPS_AGENT`        | `QA_AGENT` + `董事長放行`     | `operations/delivery_handover.md`<br>`operations/maintenance_upsell.md` | `05_DELIVERY_AND_QUALITY/` |
+具體 Skill 只由 [技能映射](../02_ORGANIZATION/EMPLOYEE_SKILL_MATRIX.md)選 1–2 個；現有切片含舊角色名只作技能內容參考，不能推導舊角色工具權。無有效能力切片時，AI_GOVERNANCE 提交治理補充、GM 決定受控文件任務，不以缺切片為理由跨權執行。
 
----
+## 3. Stage 0–6 必交項目與新主責
 
-## 二、 網站與數位化專案六階段標準作業流程 (6-Stage Project SOP)
+### Stage 0：GM 立案與前置評估
 
-所有網站開發專案必須嚴格按以下六階段推進，每一階段結束皆須完成記憶更新（`xplore-kaleidoscope/20_memory/`）與對應簽核 Gate：
+沿用 `XK-DEC-0010`：GM 必須先成立專屬專案資料夾，並套用 `xplore-kaleidoscope/11_templates/project-initiation-assessment.md` 建立《新案件立項評估檔》。檔案含專案識別、6+3 需求摘要、範圍初判、成本時程初估、分級派工、資安及治理紅線、待裁示事項。兩項均為必做；缺一不得進入 Stage 1。任務／專案編號均須掃描既有資料後編列，不能憑記憶或由私人窗口代編。
 
-### 二之一、GM 接案強制 SOP（`XK-DEC-0010`，2026-12-12 董事長正式核准方案 A）
+董事長直達與窗口轉交同一目標只立一案。商機調研可在正式開發立案前形成脫敏評估材料；外部線索不得自動視為董事長已核准開發。
 
-總經理（GM）收到新案件後（含董事長直達、首席管家轉發，或 `SALES` 提交 6+3 需求彙整表單後），**必須製作**以下兩項正式**製作項目（production deliverable）**，**不得省略或延後**，納入專案編號管理與後續驗收追蹤：
+### Stage 1：商機、訪談與 PRD 凍結
 
-1. **第一步（必須製作）：成立新的專案資料夾**——於專案倉（依 `XK-DEC-0009` R2）或總部庫 `xplore-kaleidoscope/20_memory/03_PROJECTS/` 對應目錄（`PROJ-YYYY-NNN-<slug>/`）建立專屬專案資料夾，並依 `TASK_INTAKE_GATE` 編列任務編號（`XKS-YYYY-NNNN`）與專案編號（`PROJ-YYYY-NNN`）。
-2. **第二步（必須製作）：於該資料夾建立《新案件立項評估檔》**——套用 `xplore-kaleidoscope/11_templates/project-initiation-assessment.md` 模板，內容須含專案編號與基本識別、客戶背景、6+3 需求摘要、範圍初判、成本與時程初估、分級派工、資安與治理紅線、待董事長裁示事項。
-3. **驗收定位**：兩項皆為新案啟動之強制交付物，未完成不得進入 Stage 1 深化或後續報價／開發階段；維持 `XK-DOC-0023` 方案 B（零憑證、零客戶個資入 Git、零華威／遠雄資料）、僅標準兩親 `--merge`（禁 Squash／Rebase），未經董事長核准不得對外聯繫、報價、簽約、採購或部署。
+HEADHUNTER 提交可驗來源與不含名單本體的商機摘要；SALES 主責官網健檢、6+3 客戶商務訪談與確認記錄；PRODUCT_MANAGER 依證據主責 PRD，明列 In-Scope、Out-of-Scope、需求ID、流程、驗收條件及版本。MARKETING 提供品牌／SEO需求，DESIGNER 與 ARCHITECT 協作。
 
-正式決議：[`XK-DEC-0010`](https://github.com/xk2022/xplore-kaleidoscope/blob/main/10_decisions/XK-DEC-0010-gm-intake-mandatory-sop.md)（對應 `xplore-kaleidoscope` XS-75 PR 合併後生效）。
+**原門檻保留**：ARCHITECT 於 PRD 第五節「規格凍結簽核」填 `PASS` 或 `待補充`；未簽或待補充不得凍結。GM 凍結指定版本與證據後才進 Stage 2。SALES 不再同時主責 PRD，但既有訪談與健檢責任不遺失。
 
+### Stage 2：提案、報價與合約
 
-1. **Stage 1：商機評估與需求凍結 (Discovery & PRD)**
-   - **負責**：`SALES` 執行官網健檢與需求訪談，產出《專案簡報與功能規格書（PRD）》。
-   - **過關門檻**：功能邊界明確（防止後期 Scope Creep），經 `ARCHITECT` 確認技術可行性並由 `GM` 凍結規格。
-2. **Stage 2：提案報價與合約簽訂 (Proposal, Pricing & Contract)**
-   - **負責**：`DESIGN` 必做視覺提案簡報（`11_templates/stage2-design-mandatory-proposal-deck-template.md`）；`OPS` 必做並列雙檔——報價單草稿（`11_templates/proposal-and-quotation.md`，對照 `XK-DOC-0031` 有效時薪基準與 50/40/10 請款；預估毛利率 ≥ 75% 為並行觀察指標）與合約草稿（`11_templates/stage2-ops-mandatory-contract-template.md`）。
-   - **GM Stage 2 必做產出（必須製作）**：設計部視覺提案與維運部報價／合約兩線匯合後，總經理**必須製作**《呈報董事長簽核請求單》（母版：`07_TEMPLATES/APPROVAL_REQUEST.md`，歸檔至 `xplore-kaleidoscope/20_memory/05_APPROVALS/pending/`），彙整兩線交付物與風險摘要呈報董事長拍板（備註：簽核請求單彙整時，設計部視覺提案簡報與維運部報價、合約草稿不得刪除，須完整保留附件連結。）
-   - **過關門檻**：**強制進入 `APPROVAL_PENDING`，未完成 `APPROVAL_REQUEST.md` 呈報並取得董事長核准前，嚴禁對外寄送報價合約或進入 Stage 3**。
-3. **Stage 3：系統架構與 UI/UX 設計 (Architecture & Design)**
-   - **負責**：`ARCHITECT` 產出系統架構（含 Mermaid ER Model 與時序圖）、API 規範與 DB Schema；`DESIGN` 產出設計系統與頁面線框（無依賴部分可採 T2 有限並行）。
-   - **過關門檻**：技術與視覺規格對齊 PRD，通過 `GM` 審查。
-   - **Stage 3 進入門檻（必做前置，未確認不得開倉）**：Stage 2 通過、董事長核准報價與合約後，進入 Stage 3 的**第一件事**是總經理必須先向董事長詢問並確認 `repository name`（依 `XK-DOC-0049` 八步驟流程：定義使用者、主要任務與交付目的、從五大前綴擇一並決定英文主題、檢查格式與組織內無重複名稱、向董事長確認定名後才建倉）；未獲董事長確認前，嚴禁開倉。
-   - **Stage 3 順序（`XK-DEC-0009` R2，2026-12-11 董事長拍板）**：① 取得董事長確認 `repository name` 後開立專案倉（既有倉沿用者亦須確認）→ ② 技術規格（PRD／架構／API／DB）移入專案倉 `docs/`，總部庫（`xplore-kaleidoscope`）僅留索引、不雙頭維護；**商務報價、毛利核算、合約與審批單留總部庫**，不進開發倉 → ③ `DEVELOPER` 對著真實 repo 拆卡。
-4. **Stage 4：敏捷開發與執行者自測 (Development & GATE 1)**
-   - **負責**：`DEVELOPER` 於專案工作分支（`<type>/<XS或XKS編號>-<slug>`，如 `feat/XKS-2026-0002-auth-skeleton`）進行 Spring Boot 4.2.x 與前端開發（技術選型依 `XK-DOC-0045`；Angular 僅限客戶指定技術棧）。
-   - **過關門檻**：通過 **`GATE 1`**（附帶 `build` 成功日誌與單元測試通過紀錄，始得提交審查）。
-5. **Stage 5：獨立品保、資安審查與 UAT 驗收 (QA, Security & GATE 2/3)**
-   - **負責**：`QA` 執行功能與 RWD 測試；`SECURITY` 執行資安掃描（嚴禁開發者自審）；UAT 環境部署與發布每次須呈報董事長人工核准後，始得供客戶測試。
-   - **過關門檻**：通過 **`GATE 2`（獨立審查報告＋硬證據）** 與 **`GATE 3`（GM 商業終審）**。
-6. **Stage 6：正式上線、交付與售後維運 (Go-Live, Closure & MRR)**
-   - **負責**：`OPS` 準備部署清單、客戶操作手冊與 Rollback 計畫。
-   - **過關門檻**：**UAT 與 Production 發布必須取得董事長正式核准**；正式環境（PROD）發布執行標準兩親 `--merge` 入 `release/prod`（依 `XK-DOC-0046` §2，須取得董事長當次人工核准），PROD 上線驗證成功後，再以 `doc/*` PR 更新 `main` 純文件發布索引；**禁止將程式分支 Merge 到 `main`**（精簡版 `LP`／`CORP`／`BRAND` 若需 CI/CD 發布須另經管理授權補建對應 `release` 分支）。上線後結算有效時薪（`XK-DOC-0031`）與「AI 專案實際毛利率（並行觀察指標）」，寫入 `xplore-kaleidoscope/20_memory/` 專案紀錄，並設定 9 個月後自動觸發續約與 SEO/功能追加銷售提醒。
+必做且保留三份附件：DESIGNER 的《Stage 2 視覺提案簡報》（六大章節＋首頁視覺概念圖）、FINANCE 的《報價單草稿》、ADMIN 的《委託開發合約草稿》。分別沿用 `11_templates/stage2-design-mandatory-proposal-deck-template.md`、`proposal-and-quotation.md` 與 `stage2-ops-mandatory-contract-template.md`。PROJECT_MANAGER 依架構／工程估算整合 WBS 與排程；不得把排程估算當已拆妥技術卡。
 
----
+現行財務基準仍是 `XK-DOC-0031` 有效時薪與 **50/40/10**；報價有效期及合約五大紅線依既有商務規範。毛利率 ≥75%、AI成本3%／5%、新公式與4-4-2僅並行觀察，待實測及正式確認，不得藉本候選轉正或硬熔斷。
 
-## 三、 Stage 3+ 開發拆卡與 Codex 派工權責（`DEC-2026-1211-04`，2026-12-11 董事長裁示）
+GM **必須製作** `07_TEMPLATES/APPROVAL_REQUEST.md`，彙整三附件與風險，存正式核准索引；不得刪掉原附件。維持 `APPROVAL_PENDING`，董事長未核准前不得對外寄送報價合約或進 Stage 3。詳見 [商務交接](../04_BUSINESS/V2_COMMERCIAL_HANDOFF.md)。
 
-1. **`DEVELOPER` 主責**：所有 Stage 3 及以上程式開發之**多 PR 階段性拆卡**（依功能邊界與可獨立驗收為單位）、**交底包產出**（含 `XK-DOC-0048` 依專案類型適用之固定首層目錄（APP／SHOP 八項必備，LP／CORP／BRAND 可標 N/A；`.github/workflows/` 骨架階段選配）與 `XK-DOC-0056` 派工前置交底檢核）及 **Codex 開發任務直接發送**（透過 `gpt-relay` 的 `/codex` 流程），均由工程開發部 `DEVELOPER_AGENT` 執行。延續 `DEC-2026-1211-01`：嚴禁略過 `DEVELOPER_AGENT`。
-2. **GROK GM 改為覆核角色**：總經理**不再代 `DEVELOPER` 轉派或發送 Codex 任務**，改為覆核拆卡、交底包與 Codex 交付，並維持 GATE 3 商業終審。
-3. **Codex 使用紅線**：全公司僅 `DEVELOPER`／`DEVELOPER_AGENT` 獲准使用 Codex；其餘 6 位法典按需員工（`SALES`、`DESIGN`、`ARCHITECT`、`QA`、`SECURITY`、`OPS`）與傳產客戶獵頭專員一律禁用。Codex 交底包仍須明載 `XK-DOC-0046`（僅標準 Merge Commit `--merge`）、`XK-DOC-0023` 方案 B（零憑證、零個資、零華威／遠雄資料）與獨立 QA（GATE 2）門檻。
-4. **技術落地備註**：現行背景按需代理不具獨立瀏覽器桌面，`DEVELOPER` 獨立透過 `gpt-relay` 送單之載體方案（升格獨立常駐 Bot 或改採 API／CLI 型開發載體）。董事長 2026-12-11 晚間拍板：`DEVELOPER` **先維持按需代理**（暫不另建獨立 Bot），併入 **2026-12-28 前**開發載體評估（依實測表現決定續訂 ChatGPT Pro／Codex 或全面轉 Grok Bot）時，一併決定是否升格獨立常駐 Bot 或改採 API／CLI。
-5. **多 PR 階段性開發拆卡標準 SOP（[`DEC-2026-1211-05`](https://github.com/xk2022/xplore-kaleidoscope/blob/main/20_memory/01_COMPANY/decisions/2026-12-11-multi-pr-staged-sop.md)，2026-12-11 董事長核准）**：以功能／架構邊界（非固定行數）拆分為 9 張標準階段卡（PR #1 Repo 骨架（CI/CD 選配，不自動建）、PR #2 基礎資料模型與 DB Migration、PR #3 認證與權限骨架、PR #4 核心領域 API、PR #5 前端基礎框架與設計系統、PR #6 核心使用者流程前台、PR #7 管理後台與設定、PR #8 整合／E2E 測試與安全稽核、PR #9 部署與驗收文件（僅文件，不自動部署）），實際專案可依範圍增減但不得把整案壓成單一巨型 PR；每張 PR 遵守 `XK-DOC-0046` 標準 `--merge`（禁 Squash／Rebase）、`XK-DOC-0048` 頂層目錄（依專案類型適用表）與 `AGENTS.md`，並連動 `20_memory` 五點紀錄（任務卡 YAML、專案進度檔、QA 審查報告、每日日誌、結案／審批紀錄）。適用 Little Me 及後續全案；由 `DEVELOPER` 拆卡、產出交底包並依 `DEC-2026-1211-04` 派工，總經理覆核。決議全文：[`DEC-2026-1211-04`](https://github.com/xk2022/xplore-kaleidoscope/blob/main/20_memory/01_COMPANY/decisions/2026-12-11-developer-codex-direct-authority.md)
-6. **9 卡 SOP 適用邊界（`XK-DEC-0009` R6，2026-12-11 董事長拍板）**：單一功能小修補可單 PR（仍須兩親 `--merge` 與獨立 QA）；`hotfix/*` 與 `doc/*` 走原路徑，不套用 9 卡；PR #1／#9 不自動建 CI 或部署（`.github/workflows/` 骨架階段選配，真正 CI 經授權後由 `ci/*` 加入，部署須當次人工核准）；`05_APPROVALS` 僅於階段驗收／核准點寫入，不必每卡寫入。
-7. **正式決議兩邊並記**：本節裁示之正式版本以 `xplore-kaleidoscope/10_decisions/` 之 [`XK-DEC-0009`](https://github.com/xk2022/xplore-kaleidoscope/blob/main/10_decisions/2026-12-11-git-governance-fixes.md) 為準（PR 合併後生效），`20_memory` 之 `DEC-2026-1211-01～06` 為討論與執行紀錄。
+### Stage 3：開倉門檻、架構與設計交底
+
+1. GM 先依 `XK-DOC-0049` 八步驟向董事長確認 repo name（沿用既有倉亦須確認），未確認不得建倉。
+2. 開倉後，技術規格（PRD、架構、API、DB、UI/UX）移入專案倉 `docs/`，總部僅留索引、不雙頭維護；報價、毛利、合約與審批單留總部庫，不能進開發倉。
+3. ARCHITECT **必交**《系統架構與資料庫設計規格書》，含 ER Model、業務狀態圖、前後端 API 時序圖三張 Mermaid 藍圖，以及完整 API／DB 契約；沿用 `11_templates/stage3-architect-mandatory-architecture-template.md`。
+4. DESIGNER **必交**《UI/UX 設計系統與頁面線框規格書》，含色彩、字體、元件狀態及 **375／768／1440px** 規格；沿用 `11_templates/stage3-design-mandatory-uiux-template.md`。架構與設計各有唯一版本，API狀態／互動狀態／權限及錯誤呈現交叉核對。
+5. SECURITY **必交**《Stage 3 架構資安稽核報告》，沿用 `11_templates/stage3-security-mandatory-arch-audit-template.md`。未通過不得交工程拆卡。
+6. 規格均已落真實 repo、SECURITY 安檢及 GM 需求對齊審查完成後，才由具有效授權之工程角色依真實 repo 技術拆卡。PROJECT_MANAGER 維護依賴與里程碑；ARCHITECT 不代拆卡，GM 不代送 Codex。
+
+專案類型分支集與 `XK-DOC-0048` 目錄適用表必載入交底；不在本頁複製或另訂工程標準。
+
+### Stage 4：實作與 GATE 1
+
+PLATFORM_ENGINEER 候選責任限共用平台／模組；PRODUCT_ENGINEER 候選責任限產品／客戶專案。兩者依架構契約拆技術卡、自測、記錄交底與依賴，不因角色已定義就取得 Codex；正式權限遷移前，**既有 DEVELOPER／DEVELOPER_AGENT 專屬送單權保持原狀**，不得把一個授權複製給兩角色。各卡須經 GM 正式派工及唯一 owner 鎖定。
+
+依 `DEC-2026-1211-05` 保留九卡參考序列：Repo骨架、資料模型／Migration、認證權限、核心API、前端基礎／設計系統、核心前台流程、管理後台、整合E2E／安檢、部署驗收文件。按功能／架構邊界調整，單一小修可單PR，`doc/*`／`hotfix/*` 沿原規範；第1與9卡不自動建CI或部署。
+
+各卡依正式工程標準從受控分支產出 PR，必先完成 GATE 1：完整 lint／build／單元及適用整合測試原始輸出、自測結果與 Hash，無證據不得進 REVIEW。每張 PR 維持獨立 QA／SECURITY 與標準固定首行評論；Head SHA 改變即重審。仍由 GM 回填任務卡、專案進度、審查索引、每日日誌及階段驗收／核准紀錄五點，`05_APPROVALS` 不因每卡而濫建。
+
+### Stage 5：整合凍結、獨立驗收與客戶 UAT
+
+**第一步：環境與整合凍結。** DEVOPS 承接原 OPS 技術環境責任；PROJECT_MANAGER 協調完成時間，ADMIN 核對歸檔索引，不接管憑證。DEVOPS 依 `11_templates/stage5-step1-freeze-and-uat-env-template.md` 必交三份：①連線核對紀錄（DB／前後端／第三方結果及 `Asia/Taipei` ISO 8601時間）；②受控 Drive 存取連結核對（只記權限驗證與索引，無憑證本體）；③部署註冊表（環境、分支／建置識別、託管位置，無帳密）。缺一不得進第二步。環境準備不授權部署；任何 UAT／Staging 部署發布須先取得董事長**當次人工核准**，並符合既有 Gate 與發布阻擋。
+
+**第二步：獨立全量品質與資安總檢。** QA 與 SECURITY 各自獨立簽署；GM 只提供凍結規格、實際產出、測試日誌，不傳開發者辯解。保留 **QA兩份必交產出**：① PR固定首行 `Reviewer: QA｜<Head SHA>｜PASS/FAIL｜GATE2 隔離`；②專案 `docs/evidence/` 完整測試報告。SECURITY 亦須對應固定首行 `Reviewer: SECURITY｜<Head SHA>｜PASS/FAIL｜GATE2 隔離` 與獨立安檢報告。報告含 E2E 全流程、**375／768／1440px** 與頁尾核對、至少 **3項反向邊界案例**、Build Log Hash、截圖路徑、OWASP與權限／資料掃描。無證據或缺任一產出不得 PASS；未取得 QA及SECURITY **雙PASS** 不得進第三步。獨立審查者唯讀，不直接改開發者程式碼。
+
+**第三步：客戶 UAT、訓練與交接。** CUSTOMER_SUCCESS 主責客戶案例、訓練、問題回收與書面確認；PRODUCT_MANAGER 判別缺陷／新需求，工程修復，QA／SECURITY 對變更重審。ADMIN 負責核准及簽認歸檔索引，簽名／用印的 `RELEASE_READY` 驗收檔只存 `system.xk2022` 受控 Drive，Git `docs/` 只留索引。簽認不能由 CS、GM 或 AI 代客戶完成；逾期效果只能依已核准合約，不能自創默示通過。
+
+GM GATE 3 檢查商業需求、合約、交付與前述證據，不取代獨立雙PASS。UAT客戶簽認不等於工程驗收或PROD發布授權。任一重大安全／品質阻擋未解除即停止推進。
+
+### Stage 6：當次發布、交付與結案
+
+DEVOPS 備妥發布清單、備份／復原與 Rollback 計畫及結果驗證方法；GM 彙整品質、安全、UAT及合約證據呈董事長當次 PROD 發布核准。僅在有效授權與全部既有門檻滿足後，由被授權執行者依 `XK-DOC-0046` 作業：標準兩親 `--merge` 入 `release/prod`；PROD成功後走 `doc/*` PR 更新 `main` 純文件索引；**禁止程式分支 merge 到main**。精簡版專案若需CI/CD及release分支須另經授權，不自動補建。
+
+CUSTOMER_SUCCESS 交操作手冊及訓練；ADMIN 保管交付／合約核准索引；FINANCE 結算有效時薪、實際成本、請款及毛利觀察數據；PROJECT_MANAGER 核對交付與未解事項；GM 全部證據齊備後依生命週期結案。保固依合約（通常3個月），既有「到期前30天月費維運合約銜接」及「上線9個月年度健康檢查與續約」義務保留，不能以Stage7取代。
+
+## 4. Stage 7：營運與持續改善候選
+
+Stage 7 是營運週期分類，**不新增第13個任務狀態**、不回頭改寫已結案歷史。每次售後、事件、更新或改善由 GM 去重並關聯原案另立適用工單，明列合約依據、資料與權限；新範圍走CR，不默認免費。
+
+- CUSTOMER_SUCCESS 受理服務問題、訓練回饋、服務時限與保固／付費分類；依約回報，不承諾24/7。
+- DEVOPS 提交環境健康、備份／復原驗證與發布準備證據；無當次操作權時僅提案，不自行復原、改CI/CD或輪替憑證。
+- FINANCE 核對請款與實際成本；ADMIN 核對到期及合約索引；SALES 協助核准後續約；MARKETING 只在客戶同意及董事長核准後做Showcase。
+- PRODUCT_MANAGER 整理產品回饋與Backlog；ARCHITECT 審共用化契約；PLATFORM_ENGINEER 及PRODUCT_ENGINEER依各自範圍提改進卡；QA／SECURITY維持獨立再驗及阻擋權。
+- AI_GOVERNANCE 整理Skill、知識與工具權限落差；GM 彙整每次1–3條可追溯經驗，經B級PR提制度改善，不把經驗直接當正式規則。
+
+觸發點沿既有保固、到期前30天、9個月節點與事件回顧；本次只定義責任及證據，沒有新增排程、支出、Bot或服務。

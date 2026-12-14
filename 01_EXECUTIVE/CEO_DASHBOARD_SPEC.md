@@ -1,3 +1,5 @@
+> **CB-ARCH-001｜制度候選，尚未生效。** V2以 [17角色制度](../02_ORGANIZATION/ORG_AND_RACI.md) 分欄呈現唯一主責與阻擋；QA／SECURITY判定不可被GM彙總覆蓋。營運數據保留來源、期間、分母、UNKNOWN，未驗不補PASS。本文不建立實際看板或排程。
+
 # CEO 經營儀表板與毛利監控規範 (CEO_DASHBOARD_SPEC.md)
 
 - **文件編號**：XK-EXEC-005

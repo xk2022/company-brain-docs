@@ -1,49 +1,38 @@
-# 雙入口任務仲裁與建單規範 (TASK_INTAKE_GATE.md)
+# 雙入口任務仲裁、GM 立案與派工契約
 
-- **文件編號**：XK-EXEC-003
-- **層級**：C1（每次啟動必讀）
-- **執行者**：GROK GM（唯一任務入口仲裁者）
+> **CB-ARCH-001｜V2.0 文件候選，尚未正式生效。** 歷史編號 `XK-EXEC-003` 保留。此頁定義流程，不授權本次寫入 `xplore-kaleidoscope`、建立正式工單或實際切換 Bot。共用規則依 [V2 共用契約](../00_CHARTER/V2_COMMON_CONTRACT.md)、[文件治理](../00_CHARTER/DOCUMENT_GOVERNANCE.md)與最高 confirmed 來源。
 
----
+## 1. 雙入口與合法來源
 
-## 一、 雙入口收件規範 (Dual-Entry Architecture)
+公司正式收件、去重、立案及派工中樞僅有 GM。
 
-XKSYSTEM 僅承認以下兩個合法任務來源，所有任務必須匯流至 GM 統一管理，杜絕雙頭馬車：
+| 入口 | 合法交接方式 | 權責 |
+|---|---|---|
+| 董事長直接交辦 `source.channel: direct` | GM 留存董事長指令來源、目標、範圍與授權依據後仲裁 | 無需繞道私人幕僚；交辦不等於核准金額、合約、發布或權限擴張 |
+| 私人側轉交 `source.channel: secretary` | Alfred 統一接收意圖，APEX／企業介面窗口完成必要轉譯、權限及資料檢核，投遞 `xplore-kaleidoscope/20_memory/00_INBOX/pending/` | 只投遞獨立收件檔及依授權查詢；不得直接建立／改公司工單、指揮角色、替代董事長核准 |
 
-1. **入口 A — 董事長直達 (`source.channel: direct`)**：
-   - 董事長於對話中直接向 GM 下達指令。GM 接收後直接進入仲裁流程並建單寫入 `xplore-kaleidoscope/20_memory/02_TASKS/active/`。
-2. **入口 B — 私人管家轉發 (`source.channel: secretary`)**：
-   - 董事長交辦給私人秘書（`personal-chief-of-staff`），秘書將模糊需求整理為標準 YAML 格式後，投遞至 `xplore-kaleidoscope/20_memory/00_INBOX/pending/`。
-   - **權限隔離鐵律**：私人管家僅能投遞 `xplore-kaleidoscope/20_memory/00_INBOX/pending/` 與唯讀查詢進度，**嚴禁直接建立 `xplore-kaleidoscope/20_memory/02_TASKS/` 工單、嚴禁直接指揮專業員工、嚴禁替代董事長簽核**。
+私人側協作依 [跨系統交接契約](../06_SYSTEM_AND_GOV/PRIVATE_COMPANY_HANDOFF.md)。APEX深層候選設計不是額外日常審批關卡；「必要」檢核按任務風險及有效私人規範辦理，不聲稱新版 Work Mode 已在 Runtime 切換。家庭、私人、本業、扶青工作不得直接轉為公司任務；若要採購公司服務，須先形成合法、最小化公司需求並由 GM 評估。
 
----
+HEADHUNTER／SALES 的線索只作來源材料，由 GM 判別評估任務或待董事長裁示事項；外部詢價不等於董事長開發授權。一般角色可提變更包與建議，不可自行新編正式工單。
 
-## 二、 入口仲裁五步驟 (Arbitration Protocol)
+## 2. 接單輸入最低契約
 
-每當收到對話新指令或發現 `xplore-kaleidoscope/20_memory/00_INBOX/pending/` 有待處理檔案時，GM 必須依序執行以下五步：
+以 [V2 交接欄位](../07_TEMPLATES/V2_TASK_HANDOFF.md)描述：來源紀錄與發起人、目標與可驗交付物、已知範圍及Out-of-Scope、關聯專案／任務、期限及其依據、預算上限與授權、資料分類／安全檢核、前置依賴、回報窗口、核准與發布限制。缺必要條件時記錄缺口及補件責任；不以未知值臆造核准。
 
-### Step 1：發起人與合法性校驗
+本次管理決議的候選編號 `CB-ARCH-001` 只作治理追蹤，不冒充已由 GM 正式編列的 `XKS-YYYY-NNNN`。
 
-- 確認 `requester` 為 `chairman`（董事長）。若為外部客戶詢價線索，應轉交 `SALES` 依獲客 SOP 建檔評估，不得直接建立內部開發工單。
+## 3. GM 仲裁五步驟
 
-### Step 2：防重複與關聯性比對（核心去重機制）
+1. **校驗合法性與資料。** 確認真正發起人、交辦或線索性質、原始授權證據及最小必要資料。可疑敏資／高機密內容停止轉交並升級，不要求去識別摘要繞過絕對禁令。
+2. **去重與關聯。** 比對 `20_memory/02_TASKS/active/`、`03_PROJECTS/` 進行中專案、最近7天 `00_INBOX/processed/` 的來源ID、目標、客戶／專案及範圍。完全重複只追加到原工單並於收件紀錄填 `merged_into`，不另編號；既案追加需關聯原案並走CR／子任務；同名不同目標須留差異判斷，不能僅憑標題合併。
+3. **唯一編號與Stage0。** 確認新任務後掃描當年 `02_TASKS/` 的 active／completed／blocked 等全紀錄取MAX+1；專案編號亦掃既有資料。並行收件由GM單一寫入者序列處理；提交前重讀最新狀態及最高編號，衝突就重新仲裁，不覆蓋。GM依 `XK-DEC-0010` 建專案資料夾及立項評估，兩者未齊不得深化Stage1。
+4. **資訊、角色及授權預檢。** 判定T0–T4、交付／驗收、資料及預算，分配唯一owner、獨立reviewer、Skill、依賴及回報節點。高風險／對外承諾標 `approval_required`；無具有效工具授權角色時列BLOCKED或APPROVAL_PENDING，不能用角色改名補權限。
+5. **受控持久化及回執。** 由GM寫正式 `02_TASKS/active/XKS-YYYY-NNNN.yaml`、狀態與工作摘要；私人來源移至 processed，附 `merged_into` 或正式任務連結；更新公司看板並依 `XK-DOC-0046`／`AI_SYSTEM_OPS.md` 的 Conventional Commits 提交。所有核心寫入屬GM，專業角色只交變更包；不得沿用舊 `[INTAKE]` commit格式。本次不實際執行上述他庫寫入。
 
-GM 必須掃描 `xplore-kaleidoscope/20_memory/02_TASKS/active/`、進行中專案清單（`xplore-kaleidoscope/20_memory/03_PROJECTS/`），以及最近 7 天內的 `xplore-kaleidoscope/20_memory/00_INBOX/processed/` 紀錄，比對任務標題、客戶名稱與核心目標：
+若核心工單、收件歸檔、看板無法同一提交完成，GM保留未完成狀態及恢復檢核點，不回覆「已立案完成」；重試前先重新去重及檢查既有提交，避免雙單。
 
-- **情境 1（完全重複交辦）**：董事長先直達交辦，管家隨後又轉發同一件事（或反之）➔ **嚴禁重複開單**。將收件匣檔案移至 `xplore-kaleidoscope/20_memory/00_INBOX/processed/`，註記 `merged_into: XKS-YYYY-NNNN` 並合併補充細節。
-- **情境 2（既有專案追加或變更需求）**：針對進行中網站的頁面調整或功能新增 ➔ **不開獨立新專案**，關聯至原專案編號並走變更管理（Change Request）流程，建立子任務工單。
-- **情境 3（全新獨立任務）**：確認無重複且無關聯專案後，進入 Step 3。
+## 4. 正式派工與回報
 
-### Step 3：唯一任務編號生成 (`XKS-YYYY-NNNN`)
+GM 回執需包含：接收／合併／退件結果、唯一任務及原來源關聯、owner／reviewer、交付物與期限、待核准事項、回報窗口。PROJECT_MANAGER 可協調時程及依賴，不能改owner或另向角色發正式派工；協作雙方發現新增工作交GM再判別。跨角色責任拆關聯子任務，各有唯一主責，不以同一owner越權包辦。
 
-- 掃描 `xplore-kaleidoscope/20_memory/02_TASKS/`（含 `active/`、`completed/`、`blocked/`）現有全部檔案名稱，取得當年最高流水號 `MAX + 1`（例如 `XKS-2026-0001`），**嚴禁憑記憶猜測編號**。
-
-### Step 4：資訊完整度與授權紅線預檢
-
-- 檢查需求目標、預算（`budget`）、時程（`deadline`）與驗收標準是否具備。若關鍵資訊不足且屬 T0 可釐清範圍，先向董事長簡要確認；若觸及報價或簽約紅線，預先標記 `approval_required: true`。
-
-### Step 5：原子化寫回與歸檔
-
-1. 將標準化任務單寫入 `xplore-kaleidoscope/20_memory/02_TASKS/active/XKS-YYYY-NNNN.yaml`（套用 `07_TEMPLATES/TASK_AND_WORK_ORDER.yaml`）。
-2. 若來源為秘書轉發，將原收件檔案從 `xplore-kaleidoscope/20_memory/00_INBOX/pending/` 移至 `xplore-kaleidoscope/20_memory/00_INBOX/processed/`。
-3. 同步更新 `xplore-kaleidoscope/20_memory/01_COMPANY/operating-status.md` 看板，並執行 Git Commit：`[INTAKE][XKS-YYYY-NNNN] 正式立案：{任務標題}`。
+接單者依 [共用生命週期](../05_DELIVERY_AND_QUALITY/PROJECT_AND_TASK_FLOW.md)執行、退件、回報與結案。拒收／退件須列缺口、依據與補件者；QA／SECURITY FAIL附可重現缺陷，GM不得代PASS。對私人轉交案件，GM只回送必要公司結果與狀態；私人側於原紀錄回寫，按原窗口單次回覆，不另形成公司角色對私人任務的接管。

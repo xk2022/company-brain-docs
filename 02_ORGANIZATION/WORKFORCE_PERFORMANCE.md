@@ -1,3 +1,5 @@
+> **CB-ARCH-001｜制度候選，尚未生效。** V2角色績效以 [17角色卡](ORG_AND_RACI.md) Performance 為候選補充；不得以工單量、PASS率、零缺陷或單一毛利獎勵隱瞞問題。數據需期間／分母／證據，UNKNOWN不算零。原觀察性5%／60%指標不得升格硬熔斷。
+
 # AI 員工四維度績效評估與調優制度 (WORKFORCE_PERFORMANCE.md)
 
 - **文件編號**：XK-ORG-003

@@ -1,3 +1,5 @@
+> **CB-ARCH-001｜制度候選，尚未生效。** 以下正式資料紅線完整保留；本案跨域補充僅見 [共用契約](V2_COMMON_CONTRACT.md) 及 [交接契約](../06_SYSTEM_AND_GOV/PRIVATE_COMPANY_HANDOFF.md)，不擴資料例外、不解除任何既有事件。
+
 # 資安紅線與資料保護規範 (SECURITY_AND_PRIVACY.md)
 
 - **文件編號**：XK-CHARTER-003

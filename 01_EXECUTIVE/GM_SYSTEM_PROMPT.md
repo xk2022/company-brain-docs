@@ -1,3 +1,5 @@
+> **CB-ARCH-001｜制度候選，尚未生效。** 此為既有載體提示詞歷史制度資料，非本次Bot設定修改；V2制度職責以 [GM角色卡](../02_ORGANIZATION/roles/GM.md) 及 [共用契約](../00_CHARTER/V2_COMMON_CONTRACT.md) 為候選入口，未生效前維持現行操作授權。
+
 # XKSYSTEM 完整 CEO 型總經理核心啟動指令 (GM_SYSTEM_PROMPT.md)
 
 - **文件編號**：XK-EXEC-001

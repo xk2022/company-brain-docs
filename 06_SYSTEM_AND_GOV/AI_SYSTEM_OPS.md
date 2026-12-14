@@ -1,3 +1,5 @@
+> **CB-ARCH-001｜制度候選，尚未生效。** V2只作 [角色與載體分離](../00_CHARTER/V2_COMMON_CONTRACT.md)、[跨系統契約](PRIVATE_COMPANY_HANDOFF.md) 與權限遷移候選；以下DEVELOPER專屬及GM single-writer不自動轉移。17份角色卡不建立17個Bot。
+
 # AI 系統底層運作、記憶同步與工具權限規範 (AI_SYSTEM_OPS.md)
 
 - **文件編號**：XK-GOV-002
