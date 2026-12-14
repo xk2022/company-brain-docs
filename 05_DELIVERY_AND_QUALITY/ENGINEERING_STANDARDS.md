@@ -8,15 +8,27 @@
 
 ## 一、 權威來源與效力聲明（DEC-04）
 
-本頁僅為指標頁。**所有開發、分支集與命名（APP／SHOP／SAAS 八分支；LP／CORP／BRAND 精簡版；`<type>/<編號>-<slug>`）、合併與發布鐵律，一律直接引用並服從 `xk2022/xplore-kaleidoscope` 內 `status: confirmed` 之下列文件；凡本庫（`company-brain-docs`）任何文字與之抵觸者無效**，並須依 `DOCUMENT_GOVERNANCE.md` 第 1 節優先順序處理，無法判定時標註「待確認」並請示董事長。
+本頁僅為指標頁。**所有開發、分支集與命名（APP／SHOP／SAAS 八分支；LP／CORP／BRAND 精簡版；Library 適用依權威文件；`<type>/<編號>-<slug>`）、合併與發布鐵律，一律直接引用並服從 `xk2022/xplore-kaleidoscope` 內 `status: confirmed` 且滿足適用生效條件之下列文件；凡本庫（`company-brain-docs`）任何文字與之抵觸者無效**，並須依 `DOCUMENT_GOVERNANCE.md` 第 1 節優先順序處理，無法判定時標註「待確認」並請示董事長。
 
 | 主題                                              | 權威文件（`xplore-kaleidoscope`）                     | 路徑                                        |
 | :------------------------------------------------ | :----------------------------------------------------- | :------------------------------------------ |
 | 任務、分支（含專案類型分支集與命名）、合併與發布晉升 | `XK-DOC-0046`（任務、分支與合併）                      | `06_engineering/development-workflow.md`    |
 | AI 跨庫開發與文件維護最高準則                     | `XK-DOC-0017`（`AGENTS.md`）                         | `AGENTS.md`                                 |
 | 架構選擇與前端選型                                | `XK-DOC-0045`（架構選擇與系統分工）                    | `06_engineering/architecture.md`            |
+| API 契約與資料變更                                | [`XK-DOC-0040`](https://github.com/xk2022/xplore-kaleidoscope/blob/main/06_engineering/api-and-data.md) | `06_engineering/api-and-data.md` |
+| 共用模組責任與工程規範                            | [`XK-DOC-0066`](https://github.com/xk2022/xplore-kaleidoscope/blob/main/06_engineering/shared-modules.md)、[`XK-DOC-0071`](https://github.com/xk2022/xplore-kaleidoscope/blob/main/06_engineering/shared-module-development-standard.md) | `06_engineering/shared-modules.md`、`shared-module-development-standard.md` |
+| 共用模組規劃、決議與生效證據                      | [`XK-DOC-0074`](https://github.com/xk2022/xplore-kaleidoscope/blob/main/06_engineering/shared-modules-product-plan.md)、[`XK-DEC-0012`](https://github.com/xk2022/xplore-kaleidoscope/blob/main/10_decisions/XK-DEC-0012-shared-modules-l1-extraction-and-productization.md) 及[本次 V2 ADR（XK-DEC-0013，候選）](https://github.com/xk2022/xplore-kaleidoscope/blob/main/10_decisions/XK-DEC-0013-shared-modules-v2.md) | `06_engineering/shared-modules-product-plan.md`、`10_decisions/` |
+| 工程保存與證據                                    | [`XK-DOC-0068`](https://github.com/xk2022/xplore-kaleidoscope/blob/main/06_engineering/engineering-persistence.md) | `06_engineering/engineering-persistence.md` |
 
 引用時一律以上述文件之**現行 `confirmed` 版本**為準，本庫不複製其條文，以免版本漂移。
+
+### 共用 Library 任務路由（V2.0 治理修訂候選）
+
+本次董事長已選定 Q1／Q2／Q3／Q4＝B／A／A／B；管理決策記錄、適用範圍與取捨由總部庫本次正式 ADR 維護，本庫僅保留派工路由。現階段先完成總部正式規範修訂與本庫必要引用之 B 級 `doc/*` PR、獨立 QA／Security 覆核及董事長核准；正式合併、遠端讀回與適用生效條件確認前，不得依候選 V2.0 啟動工程重構。`status: confirmed`、文件位於 main 或已有管理決策，均不能單獨取代 `publication_status`、實際合併與必要生效證據的查核；不一致須如實列入規範衝突紀錄。
+
+治理生效後，BASE／UPMS／ADM 的 Library 架構、完整分支集、套件成熟度與消費端驗收語意、庫內統一版本與跨庫獨立版本，一律由上列權威文件及本次 ADR 定義，不在本庫複製技術規範。工程派工先盤點實際程式與未整合成果，再依能力保留矩陣安排遷移；README 規劃不可當作已實作功能，隔離合成 Consumer 驗收不可當作產品 UAT。
+
+此次工作範圍限治理兩庫及其後獲准啟動的三個共用庫；不修改既有產品程式，不新增未確認業務功能，不啟用 Registry、不發布遠端套件、不建立正式 Tag、不作 release 晉升、不部署、不採購，新增現金支出 NT$0。既有安全與發布阻擋、SM-005／RMP 實戰驗收及舊案回填政策仍依正式規範與另案授權，不因重構自動解除。工單、工作摘要、成本與階段狀態依既有 GM 記錄制度回寫 `xplore-kaleidoscope/20_memory/`，不另建治理體系。
 
 ---
 
