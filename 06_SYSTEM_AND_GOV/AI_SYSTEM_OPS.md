@@ -1,3 +1,5 @@
+> **CB-ARCH-002 原紀錄銜接候選。** 下列GM核心single-writer不接管工程作者原repo證據責任；已適用DOC0077專案進行中狀態／四里程碑索引依 [共用契約§8.1](../00_CHARTER/V2_COMMON_CONTRACT.md) 及固定來源分流，不新增平行看板。未實際更動任何狀態或整合。
+
 > **CB-ARCH-001｜制度候選，尚未生效。** V2只作 [角色與載體分離](../00_CHARTER/V2_COMMON_CONTRACT.md)、[跨系統契約](PRIVATE_COMPANY_HANDOFF.md) 與權限遷移候選；以下DEVELOPER專屬及GM single-writer不自動轉移。17份角色卡不建立17個Bot。
 
 # AI 系統底層運作、記憶同步與工具權限規範 (AI_SYSTEM_OPS.md)

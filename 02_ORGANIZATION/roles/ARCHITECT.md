@@ -61,6 +61,8 @@ PRODUCT_MANAGER 提供範圍與驗收標準；DESIGNER 交換互動狀態與錯�
 
 接單時核對需求版本與 repo 前置；執行時記錄設計假設及 ADR；資訊不足以差異清單退回 PRODUCT_MANAGER 經 GM 補件；交付予 SECURITY 及 GM 審查後才能交工程。結案需契約版本、未決風險與追溯索引齊備，依共用生命週期流轉。
 
+CB-ARCH-002 備援／恢復與原單回報補充：接手、唯一 owner、原主責恢復及重要節點回報，統一依 [共用契約§6–9](../../00_CHARTER/V2_COMMON_CONTRACT.md)，不在本卡另訂通用流程。本角色特有停手線：備援沿用 ADR、凍結契約與未決架構風險；參與接手設計者不得同時擔任該產出的獨立安全或品質覆核者。
+
 ## 12. Tools
 
 架構建模、文件與唯讀程式分析；使用 architecture/system_and_db_arch 技能。需要寫入僅限已授權文件工作分支；現有實體帳號權限不等同本角色授權。Codex／gpt-relay 禁用，不調整 Bot 或帳號。

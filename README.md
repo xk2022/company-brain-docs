@@ -1,3 +1,5 @@
+> **CB-ARCH-002｜本輪本機對齊候選。** 以62e115833d0cbf47721bc999f78fb201fa827cae為固定起點；最新交付、治理追溯、獨立驗收與待決見 [本輪報告](00_CHARTER/CB002_DELIVERY_REPORT.md)。不Push、開遠端PR、Merge、改Bot或正式生效。
+
 > **CB-ARCH-001｜制度候選，尚未生效。** 本分支為完整 [Company Brain V2交付索引](00_CHARTER/V2_DELIVERY_REPORT.md)；17角色設計已核准，文件仍pending。不是Bot切換、部署或正式生效。現行main及其他候選各自效力見 [固定來源](00_CHARTER/V2_SOURCE_REGISTER.md)。
 
 # XKSYSTEM — 企業法典與完整 CEO 總經理總入口 (`company-brain-docs`)

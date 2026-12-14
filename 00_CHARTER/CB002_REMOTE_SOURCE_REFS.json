@@ -1,0 +1,110 @@
+{
+  "task": "CB-ARCH-002",
+  "local_start_commit": "62e115833d0cbf47721bc999f78fb201fa827cae",
+  "local_start_tree": "3c884711dd06635fc90752c94dbd71f6d061cac9",
+  "method": "GitHub connector read-only branches/main and pulls metadata; no remote mutation",
+  "sources": [
+    {
+      "repository": "xk2022/company-brain-docs",
+      "ref": "main",
+      "commit": "3aaa89181347a59e90df83c40074af53b1327930",
+      "tree": "d687fac9b3dd083fdce524ab958453b0819f9028",
+      "open_prs": [
+        {
+          "number": 32,
+          "head": "fd7ea86e02341647a01c6762d50e25440a2cedda",
+          "base": "3aaa89181347a59e90df83c40074af53b1327930",
+          "draft": false,
+          "merged_at": null
+        }
+      ]
+    },
+    {
+      "repository": "xk2022/personal-chief-of-staff",
+      "ref": "main",
+      "commit": "61a9c99f279882eee8c10d3a359fbd47a526294d",
+      "tree": "b89247206b8c23e87aefd57405dd43531865f42a",
+      "open_prs": []
+    },
+    {
+      "repository": "xk2022/xplore-kaleidoscope",
+      "ref": "main",
+      "commit": "d29780231e9a497edd69f0d1bc73e33a69ed84bc",
+      "tree": "248bdf29d73420d91c006745cc94e3d6c817eee6",
+      "open_prs": [
+        {
+          "number": 105,
+          "head": "5ddbad416c532513c452b44611a8c1538b537746",
+          "base": "d29780231e9a497edd69f0d1bc73e33a69ed84bc",
+          "draft": true,
+          "merged_at": null,
+          "tree": "ab206b79ae68adfae16b3c1f5e116b9e19306927",
+          "merged": false,
+          "state": "open"
+        },
+        {
+          "number": 104,
+          "head": "ad54cd166ccfbf86b6e40ebe941230531516b12a",
+          "base": "d29780231e9a497edd69f0d1bc73e33a69ed84bc",
+          "draft": true,
+          "merged_at": null,
+          "tree": "0e79d64d10a08ff0cab90471ef311b4045f6b65d",
+          "merged": false,
+          "state": "open"
+        },
+        {
+          "number": 103,
+          "head": "70b580090ef21a49b9b569c19afd51f67e3cc9a0",
+          "base": "63c8584a6e0133a313a72ffe245a948fad693b01",
+          "draft": false,
+          "merged_at": null
+        }
+      ],
+      "initial_observed_open_prs": [
+        {
+          "number": 105,
+          "head": "63842b22299fa0dd6926aaa30b31b676a5d39b05",
+          "base": "d29780231e9a497edd69f0d1bc73e33a69ed84bc",
+          "draft": true,
+          "merged_at": null
+        },
+        {
+          "number": 104,
+          "head": "26c03e0e5ea21a61899e4f03b2ffe54a8cfa02ae",
+          "base": "d29780231e9a497edd69f0d1bc73e33a69ed84bc",
+          "draft": true,
+          "merged_at": null
+        },
+        {
+          "number": 103,
+          "head": "70b580090ef21a49b9b569c19afd51f67e3cc9a0",
+          "base": "63c8584a6e0133a313a72ffe245a948fad693b01",
+          "draft": false,
+          "merged_at": null
+        }
+      ]
+    },
+    {
+      "repository": "xk2022/xk-base",
+      "ref": "main",
+      "commit": "0ad3599daea29bba2dcc1a2bfb3ef1e993ff9092",
+      "tree": "066d731d51b3da66b23a3a080d71c50103090cc1",
+      "open_prs": []
+    },
+    {
+      "repository": "xk2022/xk-upms",
+      "ref": "main",
+      "commit": "012c17ae72061b51bc6af3e9dce2df8792db4244",
+      "tree": "6429702e1da9557f670d8b7e36691c5bd0dd9c88",
+      "open_prs": []
+    },
+    {
+      "repository": "xk2022/xk-adm",
+      "ref": "main",
+      "commit": "5ff44662ba9f12ac2cfd12f179d71fd1a40b0c2a",
+      "tree": "fd6e8b8e280b0526cf7f0bf1100b39c1399e9529",
+      "open_prs": []
+    }
+  ],
+  "source_drift": "PR104/105 changed during review; initial and final observed refs preserved; both remain open/draft, not effective"
+}
