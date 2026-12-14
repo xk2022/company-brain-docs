@@ -16,7 +16,7 @@ version: 2.0-candidate
 | RACI | 44/44列唯一有效A/R；17/17角色至少一次R。獨立覆核發現R18建倉名稱請示與流程GM主責不一致，已改R為GM、ADMIN只核准證據諮詢；非授權生效 |
 | Skill | 15份實際Skill檔；17角色全列映射；Skill不擴權 |
 | 20項情境 | 20/20文件PASS；20/20 Runtime NOT_VERIFIED |
-| 相對連結 | 非審查產出連結缺失0；審查報告生成後再跑最終全數檢查（本次待產出2連結） |
+| 相對連結 | 最終完整候選相對連結缺失0；獨立報告已加入，無待組裝連結 |
 | Git diff --check Base→候選 | 完整範圍exit0；初輪只檢working tree漏9個新增EOF空行，獨立評閱發現exit2後修正，重新對Base全差異驗證 |
 | 本機基線重建 | 57 blobs逐一等於遠端SHA；真Tree d687fac9b3dd083fdce524ab958453b0819f9028，簽章commit等於3aaa89181347a59e90df83c40074af53b1327930 |
 | 測試前後 | 首次情境檢查17 PASS/3 FAIL（遷移檔產出中依據缺漏）；完整檔案到齊後20 PASS，未把未產出結果報成功 |
