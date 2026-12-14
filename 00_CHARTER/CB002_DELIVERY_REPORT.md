@@ -48,7 +48,7 @@ PCS私人自驗／每週抽查及私人Task ID不移植公司，不改公司獨�
 
 四共用來源庫main固定SHA均與起讀相同。PR104、PR105在獨立覆核期間Head有變；原及新Head、真Tree、時間序列與相同治理Blob已重新讀回。最新觀測104 `ad54cd166ccfbf86b6e40ebe941230531516b12a`、105 `5ddbad416c532513c452b44611a8c1538b537746`，仍open／Draft／未Merge；不依PR body殘留舊Head或舊評論推認新Head已審。
 
-只查Tree／Blob metadata及必要治理正文，未把變更業務紀錄／受限識別實值搬入公司。SEC104-001、HIGH、法律／契約／分發／發布hold仍在；DEC0012歷史雙覆核缺證、DOC0077殘留metadata及過渡、正式角色工具適用、新XS程序／XK-DOC配號、Bot映射等未解清單均留待原權責及董事長裁定。
+共用來源研究僅讀Tree／Blob metadata及必要治理正文；獨立QA查來源漂移時曾收到compare API含業務patch的回應，隨即停止擴讀，交付的scratch證據已去除業務patch／實值，未帶入公司候選庫。交付去敏不代表原工具回應或來源事件已被清除／結案；本輪不重取該業務payload。SEC104-001、HIGH、法律／契約／分發／發布hold仍在；DEC0012歷史雙覆核缺證、DOC0077殘留metadata及過渡、正式角色工具適用、新XS程序／XK-DOC配號、Bot映射等未解清單均留待原權責及董事長裁定。
 
 本輪本機獨立覆核已獲授權，不再請示同一事項；正式Company Gate不由本機文件模擬取代。不新增Docker、獨立OS或其他現行規範未明文的通用Gate；也不只因共享工具另開對話就宣稱實體ACL隔離或正式工具例外已成立。
 
