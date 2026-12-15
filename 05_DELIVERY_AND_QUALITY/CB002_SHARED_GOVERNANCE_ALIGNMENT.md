@@ -221,3 +221,9 @@ xplore open PR本次亦回0；這只記本輪API觀測，不代表無保存分�
 | E01 其他既有工程／發布證據缺口（非新增事件） | 各原專案／共用庫及發布權責；具體適用Owner與範圍需原案核對 | SG17之DB版本僅契約未連線；DOC0071／DEC0013保留真DB TLS/RLS、必要Consumer、Registry、首驗與release條件；平台Checks／保護或有效有限補償及外部基線依原案 | 只由原權責依相應必要測試、合約、安全與管理授權完成；已有有效未變證據可沿用，不強迫無關全量重跑 | 本案未Build、連DB、Migration、發布／Tag／Registry；缺證標NOT_VERIFIED／NOT_RUN，不另創事件或把全部文書工作列RELEASE_HOLD。 |
 
 本輪只更新這份既有對齊報告及必要去敏來源索引，不建立事件看板或複製受限證據。已知索引、原Owner／解除條件缺證、未驗Runtime與原hold持續留存；沒有由本案接受重大安全、法律或契約風險。原工程／工具授權亦未因上游Merge、新角色或本輪12項管理方向而擴張。
+
+## 12. 獨立QA後續metadata收據（治理正文無增量）
+
+實作取證窗口§9之064c8fd1與正文證據保留。獨立QA於2026-12-15 01:25:17 UTC固定讀回最新main `7753f87504edbc6d2144185f21f23e4fb83d10b5`／真Tree `d15127f9729d3463f77bcb52e59e7772760135e9`，第一父節點為064c8fd1；兩次recursive tree metadata均truncated=false，14項必要治理Blob **14/14相同**。檔案層只有45新增、0修改、0刪除，全部屬XKS-2026-0009該日workspace evidence前綴；另6個Tree節點新增／變更。未讀新增evidence payload或compare patch，不核其內容、Gate或hold結論。
+
+這是新增Ref／Tree的metadata增量收據，並不將新增證據當成已驗或改變§9–11正文效力判斷；無必要重讀相同治理正文、重做未變工程或重開已核12方向。六庫Ref上位入口已更新latest visible＝7753，governance_evidence_commit＝064c8fd1，歷史兩窗口及每項Blob均保留。原始收據在QA自己的scratch讀回，最終納外部去敏證據索引；不把scratch連結當遠端持久化。

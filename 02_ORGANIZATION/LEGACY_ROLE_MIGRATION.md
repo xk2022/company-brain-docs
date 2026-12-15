@@ -87,7 +87,9 @@ candidate_id: CB-ARCH-001/MIGRATION
 
 Codex特定授權依固定正式來源 `DEC-2026-1211-04`（本輪xplore `064c8fd1ff3f28d3da7421dac6d7d4ae57ec8227`、Blob `90464dacb689bd0074f1b545832d8c6403ef848f`；與25d8c063所用d297802來源逐Blob相同，按未變來源重用）及已轉正之DEC0009／適用DOC0046；最新PR105雖已合併，適用AGENTS／DOC0046新候選仍列pending／effective_when，不能由merge推定正式Codex覆核角色解禁；精確效力及本輪增量以[共用治理對齊](../05_DELIVERY_AND_QUALITY/CB002_SHARED_GOVERNANCE_ALIGNMENT.md)及其來源登錄為準。該決議原案追溯為XS-57，只用於舊授權來源，不借作本輪治理任務號。該決議可證工程角色專屬 `/codex` 送單、拆卡及交底責任，**不能單獨證明任何真實Bot ID、帳號ACL、repo/ref白名單、席次／並行／API額度、期限或Runtime隔離已具備**。
 
-令 `S0(t)` 為在時點 t 可用原授權索引與現有配置／核准證據共同證明的 DEVELOPER 有效 scope；每一項至少含 `grant_ref、role/carrier、account_domain、tool_action、repo/ref、data_domain、environment、resource_limit、effective/expiry/revocation、holds`。規範中的「全公司專案」不是平台ACL萬用字元。不能證明的分量標 `NOT_VERIFIED`，不得把 `UNKNOWN` 解讀為不限額、全部repo或無到期。原資格只在原已證有效範圍續作，缺證或hold影響之動作沿原停止／升級路徑處理。集合比較逐維涵蓋工具動作、資產／ref、資料、環境、有效時間、限制及同一grant資源識別；原／新role標籤只按將來明示核准的移轉映射對照，不把帳號、載體或限制任意消去。沒有實際核准的身份映射時，新角色仍無grant。
+令 `t0` 為將來**實際移轉前**，由原授權／配置原件與有權核准共同固定之baseline快照時點；不是本設計自行選一個歷史最大額。`S0(t)` 指該原授權在時點t仍可合法移轉的**上限baseline**，起自已證的 `S0(t0)`，每項含 `grant_ref／lineage、role/carrier、account_domain、tool_action、repo/ref、data_domain、environment、resource_limit、effective/expiry/revocation、holds`。正常按已核准切點把原配置扣轉至新角色，不把這個比較上限改成扣轉後DEVELOPER帳上的餘額；實際舊角色分量另記 `G_legacy(t)`／`legacy_allocated`。但原授權的到期、真正撤回、縮權或新hold仍須同步限制／停止整個lineage的相關舊新分量，不能把安全撤回假稱正常移轉以保留權限。原基準原件、可移轉身份映射或當時有效條件未知即NOT_VERIFIED，不配置／不啟用新資格。
+
+規範中的「全公司專案」不是平台ACL萬用字元。不能證明的分量不得解讀為不限額、全部repo或無到期；原資格只在原已證有效範圍續作。集合比較逐維涵蓋工具動作、資產／ref、資料、環境、有效時間、限制及同一grant資源識別；原／新role標籤只按將來明示核准的移轉映射對照，不把帳號、載體或限制任意消去。沒有實際核准的身份映射時，新角色仍無grant。容量式的 `original_effective_limit` 同樣是此可證且仍有效之原上限，不是切點後legacy剩餘配置；原額度本身變小或失效時，舊新合計必須一併服從。
 
 ### 5.2 十二維遷移對照
 

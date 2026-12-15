@@ -36,7 +36,13 @@ basis_commit: 25d8c063354ef67e2aebc39171a861d0ab3e39fa
 | JSON／本機連結 | 預凍結118項斷言全部PASS，584本機Markdown路徑可定位／缺失0；只驗路徑，不冒稱瀏覽器anchor／遠端可讀。最終數量另依完整固定Head讀回。 |
 | Git範圍 | 完整base→新候選的diff --check及新增文件納入情況在凍結／最終讀回記錄；原25為新Commit祖先，不amend／rebase／Force Push。 |
 
-## 3. 語義影響回歸與獨立覆核
+## 3. 獨立覆核發現與最小修復
+
+QA `Q-003-01` 在固定實作Head `c9a0da8f9836f1314eda7b88fd503897bf0083a4` 指出：S0(t)若寫成移交後「現有DEVELOPER有效scope」，可能把已扣轉legacy餘額循環當原上限，誤拒新分量。作者接受後只修遷移§5.1：固定實際移轉前經原證及有權核准之可移轉baseline，不用歷史最大額或切點後legacy餘額；真正到期／撤回／縮權／hold仍限制所有lineage分量，不能藉移轉繞過。G_legacy／legacy_allocated另計實配。同步C02實文判定；兩候選沿單一§5定義，不新增權限、Gate或配置。另建後續Commit保留c9a0歷史，由兩獨立peer對新Head的受影響差異重驗；實際結論各自報告，不由作者關閉缺陷。
+
+獨立QA亦發現Ref前進：main由064c8fd1至7753f875／真Tree d15127f9；於01:25:17 UTC以兩Tree metadata核14必要治理Blob全同，45新增evidence檔／0修改／0刪除（另6Tree節點），未讀新payload。作者只更新latest Ref與兩窗口收據／交付及C08指標，未重讀無變正文、核新evidence Gate或覆寫原064觀測。這些變更與S0澄清一起另建後續固定Head，由獨立peer重核受影響範圍。
+
+## 4. 語義影響回歸與獨立覆核
 
 C01–12的合成輸入、預期接收／拒絕／待驗與實文出處集中於 [驗收C節](CB002_ACCEPTANCE_RESULTS.md)，不在本log重複一張判定表。核心判準為：管理設計不轉grant；舊新總scope及容量守恆；OPS高風險操作不整包繼承；能力／state不當有效scope；Stage7未提前生效；pending／Merge／精確Head評論分列；原Owner hold不由去敏或文書PASS解除；Token不跳必要原文／驗收／核准；本機peer不升正式Gate。
 

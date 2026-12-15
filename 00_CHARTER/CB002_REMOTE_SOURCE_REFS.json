@@ -29,15 +29,18 @@
     {
       "repository": "xk2022/xplore-kaleidoscope",
       "ref": "main",
-      "commit": "064c8fd1ff3f28d3da7421dac6d7d4ae57ec8227",
-      "tree": "085681e4fd6b44bd41d2a49565ad11fb94039f0d",
+      "commit": "7753f87504edbc6d2144185f21f23e4fb83d10b5",
+      "tree": "d15127f9729d3463f77bcb52e59e7772760135e9",
       "changed_from_basis": true,
       "open_pr_count": 0,
       "effective_governance": {
         "agents": "d29780231e9a497edd69f0d1bc73e33a69ed84bc/AGENTS.md v1.7",
         "workflow": "d29780231e9a497edd69f0d1bc73e33a69ed84bc/06_engineering/development-workflow.md v1.12",
         "basis": "New main AGENTS L13 and DOC0046 L25 explicitly retain prior formal effectivity; new long-term §1.3 items5–8 pending and not self-authorizing"
-      }
+      },
+      "governance_evidence_commit": "064c8fd1ff3f28d3da7421dac6d7d4ae57ec8227",
+      "governance_blobs_unchanged_at_latest": 14,
+      "open_pr_count_observation_at": "2026-12-15 01:05:40–01:11:37 UTC; not re-queried at later metadata receipt"
     },
     {
       "repository": "xk2022/xk-base",
@@ -906,5 +909,29 @@
   ],
   "remote_writes": false,
   "formally_effective": false,
-  "holds": "UNCHANGED"
+  "holds": "UNCHANGED",
+  "post_freeze_metadata_receipts": [
+    {
+      "observer": "CB003 independent QA source metadata readback",
+      "observed_at_utc": "2026-12-15 01:25:17 UTC",
+      "repository": "xk2022/xplore-kaleidoscope",
+      "prior_governance_commit": "064c8fd1ff3f28d3da7421dac6d7d4ae57ec8227",
+      "prior_tree": "085681e4fd6b44bd41d2a49565ad11fb94039f0d",
+      "latest_visible_commit": "7753f87504edbc6d2144185f21f23e4fb83d10b5",
+      "latest_true_tree": "d15127f9729d3463f77bcb52e59e7772760135e9",
+      "first_parent_is_prior_governance_commit": true,
+      "necessary_governance_blobs_compared": 14,
+      "necessary_governance_blobs_unchanged": 14,
+      "file_delta": {
+        "added": 45,
+        "modified": 0,
+        "deleted": 0,
+        "scope": "20_memory/02_TASKS/evidence/XKS-2026-0009/workspace-2026-12-15/ only"
+      },
+      "tree_nodes_added_or_changed": 6,
+      "payload_or_patch_read": false,
+      "interpretation": "Metadata only; no claim that added evidence contents, gates, holds or effectivity have been verified",
+      "source_readback_ref": "/workspace/scratch/cb003-qa-remote-readback.json"
+    }
+  ]
 }

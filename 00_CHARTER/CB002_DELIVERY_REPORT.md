@@ -41,7 +41,7 @@ D01–D05均B、U01–U06均A、U07-B，來源為本對話董事長CB-ARCH-003 �
 
 固定最新可見公司main `3aaa89181347a59e90df83c40074af53b1327930`／Tree `d687fac9b3dd083fdce524ab958453b0819f9028`；PCS仍 `61a9c99f279882eee8c10d3a359fbd47a526294d`／Tree `b89247206b8c23e87aefd57405dd43531865f42a`。BASE／UPMS／ADM main及必要dev/security治理ref未變，沿已核原Blob只做metadata收據。
 
-xplore最新可見main已前進至 `064c8fd1ff3f28d3da7421dac6d7d4ae57ec8227`／Tree `085681e4fd6b44bd41d2a49565ad11fb94039f0d`。PR103/104/105/106實際已Merge；這不等於所有新正文條件與正式Gate已滿足。新DOC0046 v1.14及AGENTS v1.8仍明列pending／生效條件並保留舊d297802的v1.12/v1.7正式效力；目前不能由新Merge自解鎖Codex覆核資格或抹掉舊精確Head FAIL／歷史雙覆核缺證。DEC-2026-1211-04之Codex Blob90464dac與DOC0077 Blob93c78未變；DEC0012等新增邊界依實文、原案與過渡證據個別處理。
+實作取證窗口的xplore main為 `064c8fd1ff3f28d3da7421dac6d7d4ae57ec8227`／Tree `085681e4fd6b44bd41d2a49565ad11fb94039f0d`；獨立QA於01:25:17 UTC另固定最新可見main `7753f87504edbc6d2144185f21f23e4fb83d10b5`／真Tree `d15127f9729d3463f77bcb52e59e7772760135e9`，14必要治理Blob全同，45新增僅evidence檔metadata、無正文修改／刪除，未讀新payload。latest Ref與正文原證據窗口分列，未將新evidence當已驗。PR103/104/105/106實際已Merge；這不等於所有新正文條件與正式Gate已滿足。新DOC0046 v1.14及AGENTS v1.8仍明列pending／生效條件並保留舊d297802的v1.12/v1.7正式效力；目前不能由新Merge自解鎖Codex覆核資格或抹掉舊精確Head FAIL／歷史雙覆核缺證。DEC-2026-1211-04之Codex Blob90464dac與DOC0077 Blob93c78未變；DEC0012等新增邊界依實文、原案與過渡證據個別處理。
 
 詳 [最新六庫Ref／增量與歷史快照](CB002_REMOTE_SOURCE_REFS.json) 及共用對齊；原CB002來源快照深拷貝保留為歷史，不覆寫成「從來就是最新」。只讀必要治理差異及metadata／首行評論，未擴讀受限業務patch／私人任務payload；去敏索引不證供應商留存或事件已清除。
 
