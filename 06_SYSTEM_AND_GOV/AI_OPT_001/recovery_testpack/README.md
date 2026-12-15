@@ -1,6 +1,6 @@
 # 額度恢復後一次性最小 Runtime 測試包（未執行）
 
-本包為 AI-OPT-001 原 [A/B 計畫](../../../../deliverables/AI-OPT-001/AB_TEST_PLAN.md) 的**預先凍結有限 pilot**材料，不新增正式 Gate、授權或 Bot 設定。原規格的本機受控附件位置與 SHA256見 [AI_SYSTEM_OPS§4.2](../../AI_SYSTEM_OPS.md)。本相對附件連結只描述原本機材料，不承諾跨環境可讀；原包不可得時先查既有索引，不生成替代歷史證據。
+本包為 AI-OPT-001 原 A/B 計畫（本機受控附件 `/workspace/deliverables/AI-OPT-001/AB_TEST_PLAN.md`）的**預先凍結有限 pilot**材料，不新增正式 Gate、授權或 Bot 設定。原規格的本機受控附件位置與 SHA256見 [AI_SYSTEM_OPS§4.2](../../AI_SYSTEM_OPS.md)。此本機附件位置不是GitHub倉庫內連結，不承諾發布後或跨環境可讀；原包不可得時先查既有索引，不生成替代歷史證據。
 
 固定候選：`9304428d5d71dc64a44d06147c760a6032fbb8bf`／Tree `97c41c82d280601474b5255639937e2760a6cb80`。保留17角色及完整16契約；17份衍生卡不授予角色／工具權。U01–U07與原hold照原證據保留。全部真實 Runtime、工具操作與 Grok 用量仍 `NOT_VERIFIED`，主因 `GROK_QUOTA_EXHAUSTED`；宿主／profile／usage能力另有未解缺證。**本輪執行0次；未量測用量是null，不是0 Tokens。**
 
