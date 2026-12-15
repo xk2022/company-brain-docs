@@ -1,0 +1,42 @@
+{
+  "purpose": "LOCAL_OFFLINE_PROXY_TEXT_ESTIMATION_NOT_GROK_USAGE",
+  "package": "tiktoken",
+  "package_version": "0.12.0",
+  "canonical_hash_authority": "tiktoken_ext/openai_public.py constructors in tiktoken==0.12.0",
+  "public_vocabularies": [
+    {
+      "encoding": "cl100k_base",
+      "supplied_public_json_url": "https://huggingface.co/Xenova/gpt-4/resolve/main/tokenizer.json",
+      "supplied_public_json_sha256": "239eb2359f79c38497476671aaa835e01fb43d42743c612a8514a0dfa2ac93a2",
+      "supplied_public_json_bytes": 4233780,
+      "conversion": "Invert standard GPT-2 ByteLevel byte-to-Unicode map, select rank IDs 0..100255, output canonical sorted base64(byte_token) rank LF lines",
+      "converted_canonical_bpe_sha256": "223921b76ee99bde995b7ff738513eef100fb51d18c93597a113bcffe865b2a7",
+      "converted_canonical_bpe_bytes": 1681126,
+      "canonical_hash_verified": true
+    },
+    {
+      "encoding": "o200k_base",
+      "supplied_public_json_url": "https://huggingface.co/Xenova/gpt-4o/resolve/main/tokenizer.json",
+      "supplied_public_json_sha256": "43a3ad4618a6a938f8c2614154ea10c31ad53a62d5683ae0b0e6133575cef07e",
+      "supplied_public_json_bytes": 9729051,
+      "conversion": "Invert standard GPT-2 ByteLevel byte-to-Unicode map, select rank IDs 0..199997, output canonical sorted base64(byte_token) rank LF lines",
+      "converted_canonical_bpe_sha256": "446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d",
+      "converted_canonical_bpe_bytes": 3613922,
+      "canonical_hash_verified": true
+    }
+  ],
+  "preserved_initial_failure": {
+    "tiktoken_default_vocab_endpoint": "https://openaipublic.blob.core.windows.net/encodings/o200k_base.tiktoken",
+    "ordinary_sandbox_attempt": "socket PermissionError",
+    "single_escalated_attempt": "network proxy 403 Forbidden",
+    "status": "NOT_PASSED",
+    "retried_after_403": false,
+    "scope": "public tokenizer vocabulary, separate from historical GitHub API 403 evidence"
+  },
+  "repository_storage_policy": "Only scripts, hashes, counters and synthetic fixtures are stored here. Multi-megabyte public vocabulary inputs and generated BPE files remain local scratch; no model weights, secrets or raw private source content are included.",
+  "grok_requests": 0,
+  "new_cash_ntd": 0,
+  "actual_grok_tokenizer": "NOT_VERIFIED",
+  "runtime_status": "NOT_VERIFIED",
+  "runtime_reason": "GROK_QUOTA_EXHAUSTED"
+}
