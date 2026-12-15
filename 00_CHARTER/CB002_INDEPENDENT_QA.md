@@ -2,132 +2,88 @@
 status: pending
 candidate_id: CB-ARCH-002/INDEPENDENT-QA
 kind: document
-title: CB002本機獨立文件品質覆核
-version: 1.0
+title: CB003本機非作者文件與技術獨立覆核
+version: 3.0-local-peer-review
+basis_commit: 25d8c063354ef67e2aebc39171a861d0ab3e39fa
+formal_gate: NOT_VERIFIED
+runtime: NOT_VERIFIED
 ---
 
-# CB-ARCH-002 獨立本機文件品質覆核
+# CB-ARCH-003｜本機獨立QA覆核
 
-Reviewer: `/root/cb002_independent_qa`；未參與CB-ARCH-001或CB-ARCH-002正文撰寫；只讀公司候選，報告與檢查器僅寫scratch。可使用的底層工具與作者共用，不宣稱OS或ACL隔離。使用者已明示授權本輪本機獨立文件覆核；不將此解讀為永久公司QA角色、Codex例外或遠端PR Gate資格。
+Reviewer：`/root/cb003_independent_qa`；未參與本輪候選正文撰寫或修訂。案例補充peer `/root/cb003_independent_qa/cb003_case_delta` 亦為非作者。只讀固定Git objects與必要來源，僅寫本報告及自己的scratch證據；發現交原作者修正，不修受審實作、不commit、不remote write。
 
-## 輪次0：工作樹預檢（非固定Head驗收）
+使用者授權的是當輪本機文件／技術peer，不是永久公司QA任用、正式Codex QA工具資格或Runtime授權。底層工具及檔案系統與作者共用，不宣稱OS、帳號或ACL隔離。獨立性由未參與實作、固定候選唯讀、自己取需求／實文／原證、自己提出Finding與判定成立，不以另開對話或換角色名稱代替。原CB002報告留在固定25d8c063的同一路徑；本文沿既有位置更新本輪，以下失敗輪次完整保留。
 
-2026-12-14 UTC；起點與當時HEAD均為 `62e115833d0cbf47721bc999f78fb201fa827cae`。工作樹仍持續產出，不能將該HEAD宣稱為被審候選。機械原始log：`cb002-qa-preflight.json`、完整已追蹤檔Base diff：`cb002-qa-preflight.patch`；新檔另由當時工作樹讀取。此輪結果FAIL/INCOMPLETE，保留原始發現，不以後續重驗覆蓋。
+## 1. 固定輸入與結論
 
-| ID | 精確位置／預期 | 當時實際 | 修復條件及追蹤 |
-| --- | --- | --- | --- |
-| Q-P01 | `00_CHARTER/V2_COMMON_CONTRACT.md:102`，§8.1應位於§8內 | §9結束後才出現§8.1，引用層級漂移 | 主執行者已通知移回§8；固定Head須讀回 |
-| Q-P02 | `00_CHARTER/CB002_SOURCE_REGISTER.md:17`、`00_CHARTER/CB002_REMOTE_SOURCE_REFS.json`及共享治理對齊PR表應區分固定快照與最新觀測 | 獨立GitHub讀回PR104 head `ad54cd166ccfbf86b6e40ebe941230531516b12a`，PR105 head `5ddbad416c532513c452b44611a8c1538b537746`；文件當時仍登記舊head為適用候選 | 更新最新metadata，或明列固定治理快照與最新head差異；不得將舊head評論外推新head。差異僅業務記錄，治理正文未改；不得為此搬入業務實值。metadata-only證據見`cb002-qa-pr-sources.json`、`cb002-qa-source-drift.json` |
-| Q-P03 | `00_CHARTER/CB002_GOVERNANCE_TRACEABILITY.md:17`至`:29`及`README.md:1`相對連結應存在 | 當時新驗收檔與交付檔尚未產出，14個真實缺連結 | 等完整產出凍結後重驗。初版checker另將2個有效目錄連結誤報，已修checker接受目錄；不把此2項當文件缺陷 |
-| Q-P04 | `00_CHARTER/CB002_REMOTE_SOURCE_REFS.json:63`至`:91`應保留真正初讀快照，與`:115`的保留聲明相符 | 更新後`initial_observed_open_prs`兩筆也被覆成新head，與當時原讀舊head不符；共享治理正文已正確區分 | 初讀快照恢復63842…／26c03…，或明確分欄初讀／末讀head，不聲稱已保留不存在的快照；已通知主執行者，待固定Head讀回 |
-| Q-P05 | `00_CHARTER/CB002_ACCEPTANCE_RESULTS.md:53` B10應與COMMON§7的Knowledge定義一致 | 原預期「Knowledge不當正式源」會誤排除經核對有效的正式規範知識；實作只禁止記憶／摘要／候選／過期資訊冒充正式源 | 最小改為「Knowledge不因載入而自成正式權威」等精確表述；由本輪補充案例覆核者發現，我已核對實文並通知主執行者；固定Head須讀回 |
+| 輪次 | Commit／Tree | 本機結論 |
+| --- | --- | --- |
+| 原基準／歷史CB002 | `25d8c063354ef67e2aebc39171a861d0ab3e39fa`／`8043ed7050912e51425d2c465115d3b98d9e88ce` | 歷史原證及未變Blob的保存依據，不外推新Head。 |
+| 首次實作 | `c9a0da8f9836f1314eda7b88fd503897bf0083a4`／`21ca7c4a967ba0e54d50cff9f66166820b1d6e38` | `local_document_technical_peer: FAIL`；Q-003-01待修。 |
+| 修正讀回 | `745e45fb230cc5729e3014c915e7d1d9483299e9`／`b0fc5e17eba7cf9fbc6e1216e95b15748c968910` | `local_document_technical_peer: PASS`，只限下列本機文件／技術設計及受影響回歸；Q-003-01已修。 |
 
-預檢可證保留17角色、272個非空章節、44RACI、15Skill、19歷史專業代碼；RACI／Skill映射／歷史映射／原20驗收的Blob均未改。但這些機械結果不代內容驗收。
+745e45fb的parent為c9a0，c9a0的parent為原25；沒有用amend或歷史改寫消除失敗。需求直接取候選 `07_TEMPLATES/CB002_REVIEW_REQUIREMENTS.md`，Blob `9ca529cc366cc1c56786c513936ce7ba7b3b8de3`、SHA256 `6772e9555b1f8c61166b0a1484ba333d593b16f35a65603ddd9b8405da0dca7f`，兩Head相同。
 
-## 獨立來源新讀
+分列判定：`MANAGEMENT_DIRECTION_APPROVED`；`LOCAL_PREPARATION=PARTIAL`（可得設計／準備有據，真配置與正式原件未齊）；`UPSTREAM_ALIGNMENT=NOT_VERIFIED`（未解全文／效力／過渡／歷史缺證）；`FORMAL_GATE=NOT_VERIFIED`；`RUNTIME=NOT_VERIFIED/NOT_RUN`；`RELEASE_READINESS=NOT_READY_FOR_CHAIRMAN_REVIEW`；`formal_effectivity=NOT_EFFECTIVE`。
 
-我另以GitHub唯讀取得PCS main `61a9c99f279882eee8c10d3a359fbd47a526294d`／Tree `b89247206b8c23e87aefd57405dd43531865f42a`，完整tree 73 blobs，21可見branches與24筆all PR（無open）。讀回README、chief-of-staff、ROUTING、permission-matrix、task-lifecycle、communication、privacy-and-security及business-interface，Blob與來源登錄吻合。可見tree與所讀治理原文未出現V3.0／Work Mode完整正式規範；這只證本次觀測範圍未取得，不能宣稱其他私人空間不存在。
+這些是交付欄位，不新增任務狀態。PASS不代表正式QA Gate、工具移轉或制度生效。報告加入後的最終組裝Head尚不等於745e45fb；須再固定Head核核心Blob與報告納入差異，外部讀回另存，避免報告包含自身SHA的循環。
 
-原始工具證據：`cb002-qa-source-0.json`（main metadata）、`cb002-qa-source-1.json`（complete tree）、`cb002-qa-pcs-sources.json`、`cb002-qa-pcs-discovery.json`。獨立讀回xplore正式development-workflow、AGENTS、DOC0077、DEVELOPER Codex專屬決議及公司正式TASK_INTAKE_GATE；原始來源與Blob保存在`cb002-qa-source-2.json`、`cb002-qa-company-sources.json`。PR102已Merge `66486f1ffdff140e97d9d7d5ed4a0035adc83466`，與DOC0077殘留draft／待核字樣分列；PR103／104／105及brain32仍未Merge。PR證據只保留metadata，未交付受限業務patch。
+## 2. 自己執行的檢查與保存
 
-## 固定Head正式本輪
+以 `git show <完整SHA>:<path>`、`git ls-tree -r` 及完整Base→Head diff取得固定實文；自己解析章序／RACI／表格、比較位元組／JSON原物件、核本機連結與附件Hash。作者118檢查及C節PASS欄只是受審證據，沒有拿來代替我的語義推導。
 
-核心候選Head `dce2172c19c51456df08859c278bc7886229c942`，Tree `a6d9a0e9fd293bc80ee4c585e4faf683a8a118d3`；Base仍為 `62e115833d0cbf47721bc999f78fb201fa827cae`。本輪以`git show <完整SHA>:<path>`與`git diff <Base> <Head>`重新讀取固定物件；不以可變工作樹或作者自評判定。主執行者提供的原始log作為受審證據之一，我的結果另由自己的指令及讀源產生。
+原始證據位於 `/workspace/scratch/cb003-qa-fixed/`：`base-to-core.patch`、`inventory.json`、`retention-and-links.json`、`core-to-corrected.patch`、`corrected-readback.json`。修正patch SHA256 `a4167ce67291f1d280232f58f46e0dc4f58a27c2023a37a35cf218cda25e0178`；JSON保存實際Blob／SHA256、差異與指令結果。只是本機原證，不冒遠端持久化。
 
-`local_core_governance_content: PASS`（17×8、13點及36條文案例；以下誠實性與組裝缺件另列）
-
-`local_review: FAIL`（此核心Head尚缺4個報告連結，且交付報告對全團隊讀取範圍的概括需修正；不預填未來組裝結果）
-
-`formal_company_gate: NOT_VERIFIED`（未證明正式公司QA角色／工具適用，且本次禁止遠端PR評論／合併；現行§1.3未將Docker或獨立OS列純文件通用前置，不自行增加該Gate）
-
-`pcs_v3_full_original_comparison: NOT_VERIFIED`；`runtime: NOT_VERIFIED`；`readiness: NOT_READY_FOR_CHAIRMAN_REVIEW`。
-
-### 核心固定物件獨立原始結果
-
-指令：`python /workspace/scratch/cb002_qa_check.py --head dce2172c19c51456df08859c278bc7886229c942 --out /workspace/scratch/cb002-qa-core-frozen`；原始JSON與完整Base patch分別是`cb002-qa-core-frozen.json`、`cb002-qa-core-frozen.patch`。另執行`git diff --check <Base> <Head>`為exit0，工作樹乾淨。完整Base差異37檔，僅.md/.json文件；無刪檔、可執行檔、Workflow、部署或Bot/account設定異動。報告與檢查器始終只寫scratch。
-
-| 獨立檢查 | 實際結果 |
+| 獨立實查 | 結果與範圍 |
 | --- | --- |
-| 原組織／責任不變 | 17角色檔集合與Base相同；四職能中心所在ORG_AND_RACI Blob未改；無新增中心主管 |
-| 角色正文 | 17×16＝272非空章節；逐卡刪去唯一CB002備援段後與Base位元組完全相同，原§3成果主責與§5–7權限未變；證據`cb002-qa-core-role-byte-evidence.json` |
-| RACI內容解析 | 實際44列；每列恰一有效A/R，C/I不含A/R，17角色各至少一R；無非法值域 |
-| Skill／歷史／原20 | 15份實體Skill全部Blob未變；Skill矩陣、19歷史碼映射、原20驗收Blob均與Base相同；不把舊報告PASS套此Head |
-| 治理／案例ID | G01–G13恰13項；A01–20與B01–16恰36項，無缺號或重號；內容判定另見下列獨立推導 |
-| PCS索引真實性 | 21個ledger source Blob逐一對照我獨立取得的complete tree，21/21吻合；並非比對作者自己的兩份清單 |
-| 相對連結 | 檢查525筆，521筆可解析；僅4筆指向尚未組裝的兩份獨立報告，保留FAIL，不將待補當已通過 |
+| 完整Git差異 | 原25有102檔，實作候選104檔；17檔增改、0刪除，僅100644的.md/.json；無可執行檔、Workflow或Bot／部署設定異動。Base→745e45fb diff --check exit0，stdout/stderr均空。 |
+| 17×16／4中心 | 17卡集合及全部Blob與25相同，逐卡1–16章序保留；ORG_AND_RACI Blob不變，四職能中心及無額外主管架構保留。 |
+| 44RACI／15Skill | 解析44列，A/R為單一合法值，C/I不含該列A/R，17角皆至少一R；15實體Skill、Skill映射及協作矩陣Blob不變。 |
+| 19legacy／136邊界／36情境 | 遷移§2–4及19碼逐byte保留；17×8完整資料列、17負例、A01–20/B01–16的36個完整rows逐行相同。不是數PASS字串，也不宣稱重執行136或36次Runtime。 |
+| 舊契約與義務 | COMMON、任務入口、跨域交接及品質Gate Blob不變；Stage0–6整段prefix、AI_SYSTEM_OPS原全文prefix、權限§1–5逐byte相同。變動依賴另作下節回歸。 |
+| 歷史來源 | Ref JSON的歷史snapshot與25完整原JSON物件相等；私人Ledger的21個sources與13個points原物件相同，沒有覆成最新值。 |
+| 路徑／JSON | 修正Head 587個本機Markdown目標可定位：580個Git Tree相對目標＋7個真實本機附件，缺失0；3份JSON可解析。不驗遠端可讀或所有anchor。 |
+| 原成果／AI-OPT | 原ZIP、evidence、決策單SHA256分別08efa12c…、add724b4…、4b849245…，與原基準索引一致；6個AI-OPT附件實際Hash與候選表相符。未重建或改原包。 |
 
-### 本核心Head缺陷及初輪修復讀回
+我的初版路徑checker把7個絕對本機附件當Git Tree成員而誤報缺失；直接檢查真檔存在後分欄修正，初始結果仍在inventory。這不是文件缺陷。數量與標記檢查只證保存及結構，內容判定如下。
 
-| ID | 精確路徑／行號 | 預期與實際 | 修復條件／狀態 |
-| --- | --- | --- | --- |
-| Q-C01 | `00_CHARTER/CB002_DELIVERY_REPORT.md:52`（§4「只查Tree／Blob metadata及必要治理正文」段） | 應精確區分來源研究與獨立QA的實際讀取；實際我曾呼叫compare API取得含業務patch回應，不能概括整輪都只讀metadata | 將此聲明限定共用來源研究，並如實註明獨立QA曾收到差異、證據已去除業務patch／實值且未入公司庫；已通知主執行者，須新Head讀回 |
-| Q-C02 | `00_CHARTER/CB002_ACCEPTANCE_RESULTS.md:63`及`00_CHARTER/CB002_DELIVERY_REPORT.md:24` | 4個相對連結應存在；實際QA與SECURITY報告尚未組裝 | 組裝兩份原報告後固定新Head，重跑全庫連結與Base diff；本報告不預認未來PASS |
-| Q-P01 | COMMON固定Head §8.1 | 已在§8內、§9之前 | 修復讀回PASS |
-| Q-P02／Q-P04 | 固定Head來源登錄§覆核期間候選漂移、Refs JSON `initial_observed_open_prs`／`open_prs`、共用報告§1 | 初讀10426c03／10563842與新ad54／5ddbad已分列，兩PR仍未Merge；舊Head評論未套新Head | 修復讀回PASS；不因新候選而解除SEC104-001或其他hold |
-| Q-P03 | 原追溯表與README的生成中缺連結 | 原缺驗收／交付檔已存在；剩Q-C02的4個組裝連結 | 原發現已修；全庫封裝仍FAIL |
-| Q-P05 | 固定Head `CB002_ACCEPTANCE_RESULTS.md:53` B10 | 已改「未核對Knowledge不替代正式源」，與COMMON§7一致 | 修復讀回PASS；B16亦直接指COMMON§5–6與D05，未再以需求自證 |
+## 3. 受影響規則的語義回歸
 
-我在來源漂移檢查曾收到compare API的業務patch，這超出本輪必要來源最小化的理想做法；隨即把自己scratch中的compare證據改成僅檔名／狀態／變更數metadata，PR證據亦只留metadata，沒有將業務patch、受限實值或私人原文加入公司候選或交付報告。此項讀取限制如實揭露；後續不再讀業務正文。保留的來源紀錄為去敏證據，不宣稱與含實值的原回應位元組相同。原工具回應／平台或對話保留是否可清除未驗證，不能宣稱已清除或原事件已解決。
-
-### 17角色×8維獨立內容檢查
-
-C1＝唯一成果owner；C2＝相鄰角色不重責／無真空；C3＝§5／6／7直接／核准／非本角；C4＝§8／9／11／14接單、產物、停止、備援與回報；C5＝§10及COMMON§9無循環派工／雙頭；C6＝§7／12／15最小權與作者隔離；C7＝原單與LEGACY§3–5延續；C8＝卡前置權威→COMMON／來源登錄→獨立新讀固定正式源，候選／正式／Runtime分層。以下PASS只判條文接口，不判Runtime或正式載體資格。
-
-| 角色／直接核對的唯一成果與停止分界 | C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| GM：收件／去重／立案／派工；不代專業判定，離線沿有效董事長指定、原單單一寫入 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| HEADHUNTER：合法公開商機研究；訪談交SALES，接手不授外寄／名單保存權 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| SALES：有來源商務需求包；PRD交PRODUCT_MANAGER，口頭追加不派工程 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| MARKETING：品牌／內容／Showcase策略；視覺交DESIGNER，未公開素材缺授權不發布 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| PRODUCT_MANAGER：PRD／Backlog／Roadmap／CR；不代技術拆卡，接手保留凍結版 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| DESIGNER：UX／視覺／互動規格；API/DB交ARCHITECT，接手不建第二需求基線 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| PROJECT_MANAGER：排程／依賴／風險；工程負責技術拆卡，不能改owner或審查PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| CUSTOMER_SUCCESS：客戶UAT／訓練／售後；QA工程驗收與ADMIN簽認分開，不代簽 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| ARCHITECT：架構／模組／API/DB契約；平台實作及產品範圍另屬專角，設計接手者不得獨立自審 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| PLATFORM_ENGINEER：共用模組實作責任候選；與ARCH契約、PRODUCT整合分開，無Codex遷移就不送單 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| PRODUCT_ENGINEER：產品實作／整合；不改共用庫，客戶邏輯留產品，不能借DEVELOPER資格 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| DEVOPS：環境／備份復原／發布準備；執行逐版本／環境／時點與自身權限，接手不轉移核准 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| FINANCE：報價／成本／毛利／應收；合約交ADMIN、UNKNOWN保留，不動款 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| ADMIN：合約／核准及簽認索引；不代核准／用印／補簽，不取得付款權 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| AI_GOVERNANCE：角色／Skill／知識／工具索引；不自授ACL或啟用Bot，不替作者補證 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| QA：獨立品質／相容性判定；缺陷回原owner，新Head重驗，備援非作者且工具適用 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-| SECURITY：獨立安全／資料／權限判定；工程修補另角，事件不因接手／恢復解除 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | PASS |
-
-這136項由角色正文、44RACI、相鄰交接及歷史/Skill映射交叉推導；不是把作者矩陣的PASS欄再計數。尤其R14/R15、R17/R23/R24、R19/R20、R27/R30/R31、R27/R28/R35均有不同成果與拒絕條件，沒有第二主管。退件屬原owner修復／GM資源協調，不構成相互派工迴圈。
-
-### 13點與36案例內容判定
-
-G01來源權威、G02三類權限、G03授權內自主、G04原對話一次回覆、G05重要節點回寫、G06唯一owner、G07接手恢復、G08證據可信、G09六項分離、G10跨域正式inbox、G11入口不授操作、G12去重/無影子看板/無額外Gate、G13正式/候選/Runtime分層均有可執行的文件判定。G09/G11超出PCS原文明載的完整方向明確依本次交辦，沒有虛配V3外部SHA。COMMON§8.1實際與獨立新讀AGENTS L33、DOC0077 L40–59及PR102 Merge吻合，已適用專案與未過渡舊案分列，沒有要求全部歷史搬遷或新增審批。
-
-36項逐條另由未參與作者工作的補充reviewer `/root/cb002_independent_qa/case_crosscheck` 推導，我核對實際條文與該獨立表；完整逐案「假設輸入→條文→拒絕／交接」證據在`cb002-independent-case-crosscheck.md`，不採作者PASS欄作證。
-
-| 案例 | 獨立條文推導結果 |
+| 假設輸入／需求接口 | 實際條文推導與本機判定 |
 | --- | --- |
-| A01–A03 | 董事長／私人雙入口均到GM；active／專案／近7日processed去重，原案合併，無新派工入口 |
-| A04–A07 | 商機研究→商務需求→產品PRD；凍結及CR保留，FINANCE計算／ADMIN合約及人類核准分開 |
-| A08–A12 | 排程不代技術拆卡；架構與視覺分界；共用實作與產品整合不同owner，兩新工程角不繼承Codex |
-| A13–A17 | QA/SECURITY作者隔離、GM不代PASS；客戶UAT與工程驗收分離，UAT/PROD逐次版本環境核准 |
-| A18–A20 | WorkMode不授操作；跨域資料先轉譯檢核；原單、舊碼與歷史核准不批改 |
-| B01–B03 | 正式源優先；工具可寫不補角色權；既授權可逆草稿直接做，外發仍待適用核准 |
-| B04–B06 | 原對話不能回時留原紀錄；重要節點最小內容；雙owner由GM原單仲裁，不重開 |
-| B07–B09 | 私人半天＋指定該筆與公司GM改派分開；恢復先讀原單、交還後單owner；缺資料／無權讀取分列 |
-| B10–B12 | 六實體不互推資格；未知私人資料不入公司；Alfred統一入口不給部署權且保留董事長直交GM |
-| B13–B16 | 重查不重單；拒絕冒認V3已生效；DOC0077原repo/原主Issue/四里程碑分工；本機PASS不自動正式編號或遠端操作 |
+| 12方向已准，要求再選組織或當正式Head核准 | 決議§1–2逐12行保存D01–D05=B、U01–U06=A、U07=B的範圍／排除／Owner／缺證／條件，直接進行本機準備，不重開同一選項。方向不轉CHAIRMAN-APPROVED，不授grant、遠端或效力。 |
+| D01：舊全額保留，兩新角色各再取原全額 | 遷移§5及兩獨立候選各12維含原／新角、工具、載體、repo/ref、動作、資料、環境、並行、期限、審計、舊資格、拒絕。修正S0是原證及有權核准固定的可移轉上限；三分量聯集取其子集，容量另算legacy全部可用配置／已用／預留，不只比repo或當下使用量。未知不填1／2／無限、不啟用。 |
+| D01：只准PLATFORM就啟用PRODUCT，或借舊名送單 | 兩候選各自未生效，activation_eligible=false／grant_valid=false；個別精確scope、原權威授權／規範更新與效力讀回不可互借。PRODUCT排除共用寫權；同grant／槽／工作包不得舊新同啟。切換只追加原單事件與唯一owner，不重送、批改歷史或繞hold。 |
+| D02：把OPS文書／準備整包轉成付款、簽署、部署、CI／DB權 | 權限§6的26動作逐項分文書／協調／操作邊界，六承接者只主責明列成果；OPS08、10、20–22僅分申請／核對／準備，實操維持原具權者。FINANCE不動款、ADMIN不代簽、DEVOPS不由準備取得部署CI／DB權；PM不代GM派工／核心write，AI_GOVERNANCE不替作者補證。原資格失效或hold即停相依操作，不借舊路徑繞過。 |
+| D03/U06：17 state標籤或共用工具即17角色上線 | 權限§7的17×10欄將Role/history與真ID／帳號／能力／grant／啟停／備援分離；六類實體資格共102格仍NOT_VERIFIED。B1/B2僅定義／schema，B3原配置未得；Codex環境、子代理、state或可寫工具不補Grok身份／grant，同Bot切角不作權限聯集。OC01–10只為未執行fixture，不用真操作試權。 |
+| D04：Stage7准即第13態、24x7或免費服務 | GM路由§4七類每列僅對具體成果指唯一owner，技術／商務／安全仍分責；先原單去重，獨立新成果才關聯拆分。Stage0–6、合約／保固、原30天／9個月義務續存；制度NOT_EFFECTIVE，不創排程、常駐Bot或新服務承諾。 |
+| U01：PCS同Blob或13點PASS即V3全文一致 | 原來源／Ledger／G01–13保留有限metadata與21Blob未變證據；完整V3原件／核准／效力未得仍NOT_VERIFIED，不由APEXv2、摘要或公司PASS補全文。未重讀私人tasks/routines或搬實值。 |
+| U03：latest／真Merge即新Codex資格、歷史雙PASS或所有舊案過渡 | 共用§9–12／Ref分latest、正文Blob、效力條件及精確Head；AGENTS/DOC0046明保留舊正式效力且新增pending。DOC0077/DEC0012真Merge及原Head核准不補歷史雙覆核、不裁決契約衝突；COMMON§8.1保留已適用原repo／Issue、總部四里程碑與未過渡舊案原方式，未搬他庫資料。 |
+| D05/U04/U05：借CB、Issue、XS-57或他案號後Push | 決議§5/8與PhaseG原證分有限查找／全歷史防撞，未命中不證無原案；XS-57只追原Codex授權。GM先關聯原案，正式號不冒配。範圍／分支／經手、Checks／保護或有效有限補償、資格／固定Head、董事長精確Head、有效Merge／讀回分列；no-remote、LOCAL_ONLY，不預填正式PASS。 |
+| U07：去敏Merge或本機PASS即解除hold | 共用§11逐H01–H04及E01列原Owner位置、指派缺證、範圍、原證、處置／解除條件與缺證；未自任原Owner、接受殘留、降級、撤憑證、清史或解事件。只停相依操作，不擴成所有文書禁令。 |
+| Token：短卡／Hash跳mandatory或用字元當省率 | AI_SYSTEM_OPS§四十項沿既有AI-OPT規劃，mandatory／適用全文、原16契約、QA／安全／合約／核准與失敗修正重測原證保留。摘要derived/non-normative，不造第二正式契約；K.L非工程L0–L4或新Gate。同Blob不證context可見、核准／hold未變；宿主四能力未驗、usage缺數null、省率NOT_MEASURED，無Prompt／Runtime／排程實作。 |
 
-A01–20及B01–16的條文可判定性均PASS；B14的PASS只表示能拒絕冒稱V3生效，絕不表示V3原件已取得。全36 Runtime均NOT_VERIFIED。17逐角負例亦由上述停手線成立，不與36重複計Runtime測試。
+影響回歸為兩工程角C3/C6/C7及A08/A12/A20；OPS六角C1–C3/C6/C7及A07/A16/A17/A20；17角C6/C8及B02/B06/B10/B12；Stage7 C1/C4/C7與B13；來源／Token C4/C6/C8及B01/B03/B09/B14/B15/B16。其餘以未變Blob及歷史原始覆核保存，沒有多報新測試。
 
-### 正式效力與五項待決
+補充peer自己取固定Git實文推導12組輸入→條文→拒絕／交接，我讀回其逐項推導並核實文。原c9a0報告／JSON為 `/workspace/scratch/cb003-qa-case-delta.md/.json`，保留當時FAIL；745e45fb新讀回 `cb003-qa-case-fixed-readback.md/.json` 的local_affected_case_review為PASS，JSON SHA256 `1245d6301e362cb244af556a86aa5e8eacfe0da24a330d89f85067c49a9b555f`。正式Gate／Runtime／V3仍未驗。
 
-我直接讀回D01–D05：DEVELOPER Codex遷移、OPS拆權、17Role/Bot映射、Stage7、正式PR/Gate/精確Head。每項都有可審閱方案、精確待決與未核前行為；GM XS/XKS與XK-DOC配號需原案/全歷史查核，不用CB代號或Issue冒配。本機分支並非已獲正式號的B級遠端分支。
+## 4. Finding與修復讀回
 
-本輪不給正式公司Gate、V3原件一致性、Runtime／工具ACL、工程Build／SCA／真Consumer／TLS/RLS／Migration、客戶UAT或發布PASS。此等範圍沒有本次原始執行證據。共享底層工具能力亦不證技術隔離。後續正式Gate仍依適用角色／工具、固定Head、COMMENT及必要授權判定，本報告不冒正式固定首行簽核。
+**Q-003-01（c9a0 FAIL）：** 遷移§5.1把S0(t)寫為當時DEVELOPER有效scope，§5.3作舊新聯集上限，§5.4要求grant扣轉；兩候選§3沿此定義。若a移交新角、舊角剩b，把剩額當S0會使新a＋舊b不再為子集，造成循環／誤拒。資源式已正確含legacy全部配置，不能自動消除scope歧義。我與案例peer各自發現，交root由作者修復。
 
-核心治理條文沒有未修的責任／權限邏輯缺陷；本核心Head仍因Q-C01與Q-C02不能報全庫local_review PASS。報告組裝修復後須固定最終Head，從外部另留讀回及新結論，不將待審檔案寫入自身SHA形成循環。
+**745e45fb修復PASS：** 完整讀完六檔差異，S0(t0)由實際移轉前原證／有權核准固定，不採歷史最大額；S0(t)沿真正效期／撤回／縮權／hold更新，不因正常扣轉變legacy剩額；G_legacy／allocated另計。安全撤回不得假稱移轉保權；身份、帳號、資料及環境限制不消去，容量original_effective_limit同義。C02同步，兩候選仍引用唯一§5，沒有新增權限或Gate。由本次固定讀回關閉，非由作者log關閉。
 
-## 核心修正Head重驗
+另外五項差異同步C08、validation及來源／交付的兩窗口；與我的原證吻合，舊064窗口與25歷史snapshot均未覆蓋。其餘98檔Blob與c9a0相同，沒有把新evidence當已驗或產生新Runtime聲稱。
 
-Head `0219edd2823019a40099371070bfaa090075ec93`／Tree `ec659c03ce81cb179c66e25863ee65a9463b983b`。已讀完相對上一核心Head的完整2檔差異：交付§4精確區分共用來源研究與QA compare回應，說明去敏交付不代表原工具回應或事件被清除；validation log留此修正及B10精確化歷程。Q-C01修復讀回PASS。制度、17卡、矩陣、來源、36案例等其餘98檔Blob未變。
+## 5. 原始來源、漂移及證據資格
 
-對新固定Head再次完整執行獨立檢查器，證據`cb002-qa-core-corrected.json`／`.patch`：525連結仍僅同4筆未組裝報告；其餘12項機械檢查全通過。36案例的固定來源、B10修復與全案例推導亦由補充reviewer的`cb002-cases-fixed-dce2172.json`／`.log`可核對，案例及所有直接來源在此修正Head未變。原始失敗均保留，不覆蓋。
+我另以GitHub唯讀直接取得固定064c8fd1的AGENTS全文及DOC0046必要§1.3前後實文，Blob21fca27f…／a4f172b0…的pending及保留d297舊正式效力與候選相符。8份必要治理固定副本由我重算Git Blob，8/8與遠端Tree記載相符；已讀其必要效力、角色資格及不補歷史PASS條文。DOC0072僅為明列摘錄，沒有把摘錄Hash冒完整Blob。PR103–106亦直接取得原生metadata，head／merged／merge_commit／merged_at吻合；只證真Merge，不驗其正式Gate完整性。
 
-此Head `local_core_governance_content: PASS`；`local_review: FAIL`僅Q-C02報告組裝缺件。`formal_company_gate`、`pcs_v3_full_original_comparison`、`runtime`均`NOT_VERIFIED`；`readiness: NOT_READY_FOR_CHAIRMAN_REVIEW`。下一步僅組裝報告後固定最終Head外部重驗，不把未來動作預填PASS。
+來源新讀發現main前進：`7753f87504edbc6d2144185f21f23e4fb83d10b5`，Git commit metadata真Tree `d15127f9729d3463f77bcb52e59e7772760135e9`，第一parent為064c8fd1。前後recursive tree均truncated=false，14必要治理Blob全同；檔案層45新增、0修改、0刪除，只在該日workspace evidence前綴，另6個Tree節點新增／變更。未讀新增payload。2026-12-15 01:25:17 UTC末讀main仍同SHA；latest metadata與正文原證窗口分開後已如實處理漂移，**不證新增evidence內容、Gate、hold或效力已驗**。
+
+原始回應／兩Tree／Blob對照為 `/workspace/scratch/cb003-qa-remote-readback.json`，時鐘與末讀為 `cb003-qa-source-observation-time.json`，8份副本Hash為 `cb003-qa-source-cache-integrity.json`。沒有compare業務patch、私人task/state實值、真帳號／憑證或新增evidence正文的讀取。其餘六庫／私人來源未變範圍沿已留增量索引及歷史固定Blob保存；沒有重新遍查所有私人空間、全歷史或所有外部設定。
+
+正式QA任用、適用工具資格、原始輸入隔離及本輪正式精確Head COMMENT缺證，正式Gate仍NOT_VERIFIED；pending載體條文或本機peer授權不自行解禁Codex，不自設Docker／獨立OS通用Gate。Grok／ACL／送達／去重／備援／DLP／回覆／Token A/B均未執行；Build／SCA／Consumer／TLS/RLS／Migration／客戶UAT及發布無本輪原始證據，均不在本機PASS範圍。
+
+本修正Head未留未修的文件／設計Finding；完整V3、真scope／容量／Bot資格、原案正式號、上游條件效力、正式Gate／精確Head與Runtime等缺證續存。報告組裝後仍須對新最終固定Head外部增量讀回。
