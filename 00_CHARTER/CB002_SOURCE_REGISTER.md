@@ -3,10 +3,14 @@ status: pending
 candidate_id: CB-ARCH-002/SOURCES
 kind: document
 title: CB002固定來源及效力登錄
-version: 2.0-alignment-candidate
+version: 3.0-readiness-candidate
+revision_task: CB-ARCH-003
+basis_commit: 25d8c063354ef67e2aebc39171a861d0ab3e39fa
 ---
 
-# 本輪固定來源及效力登錄
+# 固定來源及效力登錄
+
+**CB-ARCH-003 延續同一來源登錄。** 下列 CB002 起點／六庫表及覆核期間漂移為保留的歷史觀測；本輪起點是 `25d8c063354ef67e2aebc39171a861d0ab3e39fa`／Tree `8043ed7050912e51425d2c465115d3b98d9e88ce`。CB003 私人側最新增量見本檔末節；其餘上游本輪 Ref 及適用差異由既有機讀 Ref 清單及共用治理對齊報告集中維護，不以此歷史表冒稱本輪已重讀全部正文。
 
 本輪起點是公司本機候選Commit `62e115833d0cbf47721bc999f78fb201fa827cae`／Tree `3c884711dd06635fc90752c94dbd71f6d061cac9`；公司遠端main不是本機候選Head。重新以GitHub connector讀各庫main、適用PR與必要治理原文；不修改其他庫或任何遠端。固定Ref機讀證據見 [來源Ref清單](CB002_REMOTE_SOURCE_REFS.json)。原CB001來源及報告保留作歷史，不以舊Head評閱套新Head。
 
@@ -40,3 +44,22 @@ version: 2.0-alignment-candidate
 ## 覆核期間候選來源漂移
 
 獨立QA重新讀回後，PR104由初讀 `26c03e0e5ea21a61899e4f03b2ffe54a8cfa02ae` 更新為 `ad54cd166ccfbf86b6e40ebe941230531516b12a`（Tree `0e79d64d10a08ff0cab90471ef311b4045f6b65d`）；PR105由初讀 `63842b22299fa0dd6926aaa30b31b676a5d39b05` 更新為 `5ddbad416c532513c452b44611a8c1538b537746`（Tree `ab206b79ae68adfae16b3c1f5e116b9e19306927`）。兩PR均open／draft／未merge；新版不因本次重讀變成正式規範。原觀測及最新Ref同時保留於機讀清單；最新候選增量與適用界限見共用治理對齊報告的漂移節。沒有將先前Head上的覆核套新Head。
+
+## CB-ARCH-003 私人治理來源增量核對
+
+核對時間：`2026-12-15 01:07:25 UTC`。董事長於本次 CB-ARCH-003 正式交辦核准 U01-A 與既有 13 點增量對齊方向；這是取得原件／本機補證路線的管理核准，不是私人 V3 原件、正式 PR Head 核准或任何工具／載體啟用依據。
+
+| 核對範圍 | CB002 固定來源 → 本輪新讀 | 增量處理及證據界線 |
+| --- | --- | --- |
+| personal-chief-of-staff main／Tree | `61a9c99f279882eee8c10d3a359fbd47a526294d`／`b89247206b8c23e87aefd57405dd43531865f42a` → 相同 Commit／Tree | 新讀 branch metadata 與完整 recursive tree（73 blobs，truncated=false）；未變更，不製造新版本差異 |
+| 原 Ledger 21 份必要治理來源 | 21／21 路徑與 Blob 完全相同；新增／變更／遺失 0 | 本輪新增遠端正文讀取 0，沿用已固定原文行號／摘要；原始 Blob 證據與去敏副本仍分開 |
+| 可見 branches | 21 → 21；逐 name／head SHA 增量 0 | 無新可見候選分支；此為 metadata 範圍，不證其他私人空間不存在原件 |
+| all PR metadata | 24 → 24，open 0；逐 number／title／state／merged_at／head／head_ref 增量 0 | 最新仍 PR24 已合併至固定 main；不重讀未變 PR 正文，不以 closed 或 main 一項推導整體 Active／Runtime |
+| 13 點公司治理追溯 | 原 G01–G13 來源映射保留；本輪來源變動影響 0 | 更新同一追溯表的 CB003 增量欄；原 document PASS 只保留已驗範圍，最終新 Head 由本輪必要回歸／獨立覆核另判 |
+| V3 完整已核准原件 | 仍 `NOT_FOUND_IN_OBSERVED_REFS`；U01=`NOT_VERIFIED` | 未取得完整版本、核准及適用效力；APEX v2、歷史摘要、本次 12 項管理方向及 13 點文件 PASS 均不代替 V3 全文一致性證據 |
+
+這是針對原來源的版本感知增量核對，沒有重建組織、平行 Ledger 或第二個營運看板。可見來源未變，故本輪沒有私人正文變更需要公司條款修復；無實際證據的 Work Mode／載體／ACL／Runtime 仍待驗。遇到未提供原件或無權存取時分列缺證，其他已授權文書工作繼續。
+
+`state/bots/README.md` Blob 仍為 `5d7426b19f09c19e0fb8540cf49124970bc18ee3`（L3–5、L28–44）。它是 schema／名冊／狀態投影，17 個 state 標籤不是公司 17 角色的實際 Bot 啟用證據；無法由其推導真 Bot ID、帳號域、工具動作、有效 scope 或備援資格。本輪未讀 state JSON 的 tasks／routines 值，也未將本次 Codex 工具／子代理當作 Grok 載體。
+
+本輪增量收據保存在同一 [私人來源 Ledger](CB002_PRIVATE_GOVERNANCE_SOURCES.json) 的 `incremental_verifications`，13 點實作及本輪判定見 [原治理追溯矩陣](CB002_GOVERNANCE_TRACEABILITY.md)。U01-A 的後續主責為 Alfred／原私人治理權責人提供可核對的完整 V3 原件與核准／效力索引，AI_GOVERNANCE 僅對受影響條款比對；GM 排資源，適格 QA／SECURITY 按實際最終版本覆核。未提供前不重新詢問已核准方向，不補造原件或宣稱上游全文已對齊。

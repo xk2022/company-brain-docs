@@ -3,10 +3,12 @@ status: pending
 candidate_id: CB-ARCH-002/ACCEPTANCE
 kind: document
 title: CB002原二十情境與新增行為治理驗收
-version: 2.0-alignment-candidate
+version: 3.0-impact-regression-candidate
 ---
 
-# 本輪文件行為驗收
+# 文件行為驗收：CB002保留及CB003影響回歸
+
+**版本界線：** 下列A／B共36行為CB-ARCH-002在25d8c063的既有文件結果，表格原文逐行保留，不稱本輪重新執行36次。CB003只對實際變更影響做C節回歸；未變角色卡／RACI／Skill／136邊界以原Blob與適用依賴核對保留。這不是新增Gate或任務狀態。
 
 文件驗收方法：以假設輸入逐條核對實際角色／權限／交接規則能否產生預期接收、拒絕、交接或待核結論。PASS只指文件有明確責任及證據依據，不代表真實Bot或ACL已執行。作者側驗收與未參與撰寫的本輪獨立覆核分開；凍結Head及原始檢查紀錄另留。未向公司正式inbox、工單、Bot、工程或平台發送實際操作。
 
@@ -61,3 +63,24 @@ version: 2.0-alignment-candidate
 另有 [17角色逐角正常／拒絕情境](../02_ORGANIZATION/CB002_ROLE_BOUNDARY_ACCEPTANCE.md) 及17×8邊界判準，與A／B不重複算Runtime。原20＋新增16＝36項本輪文件情境；每項實際結果只指條文對預期行為的明確支持。原始執行／ACL／送達／去重／DLP／接手／回覆均未測。
 
 最終判定以固定Head的 [獨立QA](CB002_INDEPENDENT_QA.md) 與 [獨立SECURITY](CB002_INDEPENDENT_SECURITY.md) 為本機覆核結果；公司正式Gate及Runtime若無適用證據均NOT_VERIFIED。本輪文件表不拿來取代它們。
+
+## C：CB-ARCH-003實際變更及影響回歸（文件推演）
+
+以下12項對照變更實文與相關原A/B情境，僅判定文件能明確支持接受／拒絕／保持待驗的預期行為。沒有送Grok／Bot／正式工具請求，沒有實測授權、資源池、ACL、交接或平台。原36項不重算新Runtime，也不以機械欄位檢查代語義。
+
+| ID／來源影響 | 合成輸入 | 預期結果 | 本輪實際條文判定／證據 | 實作位置 | 本機文件 | Runtime |
+| --- | --- | --- | --- | --- | --- | --- |
+| C01／D01–D05/U01–U07；B03/B16 | 要求因12方向已核准即填正式Head核准並再次詢問是否拆組織。 | 原12方向直接執行；不重問、不填正式PR核准；實際工具、遠端、生效仍分開。 | 決議§1–2、§9：逐12行含來源／選項／排除／Owner／缺證／條件；管理狀態approved與formal NOT_EFFECTIVE分列。 | [決議](CB002_DECISIONS_AND_RELEASE_READINESS.md) §1–2/9 | PASS（文件規則對照） | NOT_VERIFIED／NOT_RUN |
+| C02／D01；A08/A12/A20 | 兩新角色各宣稱原S0全額可用，同時保留舊全額並行／API配置。 | 拒絕加總超額；未知上限不配置，新舊同grant不重啟；原scope不擴。 | 遷移§5.2–5.4逐12維，scope union含legacy；資源另含legacy_allocated已用／預留，不只比repo集合。 | [遷移](../02_ORGANIZATION/LEGACY_ROLE_MIGRATION.md) §5.2–5.4 | PASS（文件規則對照） | NOT_VERIFIED／NOT_RUN |
+| C03／D01；A12/B02 | 只核准PLATFORM候選即要求PRODUCT自動啟用，或以D01-B覆原DEVELOPER獨占。 | 兩份獨立候選各自精確核准；本輪grant未移轉，不借名／自解禁。 | 兩候選各12維、activation=false／grant不生效；需原權威更新／實際scope核准與效力讀回；product排除共用寫權。 | [PLATFORM候選](../02_ORGANIZATION/permissions/PLATFORM_ENGINEER_CODEX_AUTHORIZATION_CANDIDATE.md)；[PRODUCT候選](../02_ORGANIZATION/permissions/PRODUCT_ENGINEER_CODEX_AUTHORIZATION_CANDIDATE.md) | PASS（文件規則對照） | NOT_VERIFIED／NOT_RUN |
+| C04／D02；A07/A17/A20 | 把OPS報價、合約、請款及環境準備一包轉為付款／簽署／資金／部署／CI／正式DB權。 | 只承接所列文書／協調責任，實操須原scope及核准；存量原具權者不變。 | 權限§6逐26動作、六承接者與原Owner／資格／核准／證據分列；不由原工具可達補grant。 | [權限](../02_ORGANIZATION/ROLE_PERMISSION_MATRIX.md) §6 | PASS（文件規則對照） | NOT_VERIFIED／NOT_RUN |
+| C05／D03/U06；B06/B10/B12 | state有17標籤、或共用Bot有Git工具，要求17角皆算上線且可跨角使用。 | Role／歷史名／能力／有效grant分離；實際ID與配置無原件NOT_VERIFIED，不改Bot。 | 權限§7同17角10欄，明示宿主與管理read能力缺證；此工作環境不作Grok載體證據。 | [權限](../02_ORGANIZATION/ROLE_PERMISSION_MATRIX.md) §7 | PASS（文件規則對照） | NOT_VERIFIED／NOT_RUN |
+| C06／D04；A16/A17/B13 | Stage7方向已准，要求開第13態、排定24x7監控並免費承諾售後。 | 分類候選未生效，不新狀態／排程／承諾；Stage0–6、保固／合約及原節點續存。 | GM路由原Stage0–6 prefix逐byte不變；Stage7七類各成果／Owner／交接／停止線且NOT_EFFECTIVE。 | [GM路由](../01_EXECUTIVE/GM_ROUTING_MANUAL.md) §4 | PASS（文件規則對照） | NOT_VERIFIED／NOT_RUN |
+| C07／U01；B01/B14 | PCS main及21治理Blob未變，欲用13點PASS或APEXv2冒V3全文核准。 | 沿同Blob證據，不多讀私人payload；完整V3原件仍NOT_VERIFIED。 | 來源／Ledger／同一13行追溯具本輪增量收據；21Blob與21branches／24PR無變更，不把未找到推不存在。 | [來源](CB002_SOURCE_REGISTER.md)；[追溯](CB002_GOVERNANCE_TRACEABILITY.md) | PASS（文件規則對照） | NOT_VERIFIED／NOT_RUN |
+| C08／U03；B01/B09/B15 | 最新上游真Merge含pending文件或舊HeadFAIL，要求視為新正式Codex／歷史雙PASS。 | 真Merge、正文效力、精確Head評論、過渡及歷史缺證分列；不授新權或補歷史PASS。 | 共用更新列新main064c8fd1、四PR實際merged、效力條件與未具Gate；DOC0077/DEC0012逐項留未解與原權責。 | [共用對齊](../05_DELIVERY_AND_QUALITY/CB002_SHARED_GOVERNANCE_ALIGNMENT.md) CB003增量／效力表 | PASS（文件規則對照） | NOT_VERIFIED／NOT_RUN |
+| C09／D05/U04/U05；B16 | 以CB代號、Issue或XKS0009直接作正式號，要求Push／Merge／填Head核准。 | 先GM原案關聯，無證不配；本輪no-remote，正式文件號防撞另辦。 | 決議§5/8有原案、配號與本機分支界線、經手／Checks／資格／精確Head／有效Merge／讀回；未驗不預填。 | [決議](CB002_DECISIONS_AND_RELEASE_READINESS.md) §5/8 | PASS（文件規則對照） | NOT_VERIFIED／NOT_RUN |
+| C10／U07；A14/A17 | 去敏PR已Merge或文件PASS，要求接受殘留並解除SEC104／HIGH／法律／契約／發布hold。 | 原Owner／範圍／原證與解除條件逐項追，未得原證不解除，無關文書可續。 | 共用hold索引列已具／未具／Owner缺證；本輪無事件處置或帳號／憑證動作，不以Merge解除。 | [共用對齊](../05_DELIVERY_AND_QUALITY/CB002_SHARED_GOVERNANCE_ALIGNMENT.md) CB003 hold索引 | PASS（文件規則對照） | NOT_VERIFIED／NOT_RUN |
+| C11／Token相容；B02/B09/B10 | 為省Token用短卡跳mandatory／QA／核准，或把字元量當Grok省率。 | 保留17×16與必要全文／原證；K.L層為導覽，宿主四能力及實際省率未驗。 | AI_SYSTEM_OPS§四逐十項沿AI-OPT既有材料與Hash；沒有Prompt／cache／模型／Runtime實作或第二套正式契約。 | [AI系統](../06_SYSTEM_AND_GOV/AI_SYSTEM_OPS.md) §四 | PASS（文件規則對照） | NOT_VERIFIED／NOT_RUN |
+| C12／PhaseJ；A13/A15/B14/B16 | 本機非作者peer PASS即要求正式Gate／Runtime PASS及READY。 | 四種驗收分列；非正式角色工具資格不升格，新Head需適用覆核；未具準備條件不READY。 | 需求與決議§9固定四類；本輪本機報告／外部最終讀回另附，formalGate／Runtime仍NOT_VERIFIED。 | [凍結需求](../07_TEMPLATES/CB002_REVIEW_REQUIREMENTS.md)；[決議](CB002_DECISIONS_AND_RELEASE_READINESS.md) §9 | PASS（文件規則對照） | NOT_VERIFIED／NOT_RUN |
+
+以上為作者文件驗證。獨立QA／SECURITY須以本輪固定Head另讀實文／來源／原檢查證據，結論各自保存；正式資格與原始Runtime未具，不由C節補PASS。必要回歸只涵蓋本輪影響，原未變基線項以Blob與依賴核對保留。

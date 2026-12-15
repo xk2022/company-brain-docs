@@ -564,5 +564,251 @@
       "company_applicability_boundary": "不因main有Approved標籤即啟用v2權限、擬議目錄或Gate；Grok送達/去重/角色ACL/回寫/單次回覆技術隔離尚待驗。",
       "cb001_minimal_repair_suggestion": "CB001有分層與全Runtime NOT_VERIFIED；本輪正式獨立環境不符仍NOT_VERIFIED，獨立技術文件PASS不能自授正式Gate。"
     }
+  ],
+  "incremental_verifications": [
+    {
+      "task": "CB-ARCH-003",
+      "observed_at_utc": "2026-12-15 01:07:25 UTC",
+      "company_basis": {
+        "commit": "25d8c063354ef67e2aebc39171a861d0ab3e39fa",
+        "tree": "8043ed7050912e51425d2c465115d3b98d9e88ce"
+      },
+      "current_ref": {
+        "main_commit": "61a9c99f279882eee8c10d3a359fbd47a526294d",
+        "tree": "b89247206b8c23e87aefd57405dd43531865f42a",
+        "tree_truncated": false,
+        "tree_blob_count": 73,
+        "governance_source_count": 21,
+        "branches": 21,
+        "all_prs": 24,
+        "open_prs": 0
+      },
+      "source_comparison": [
+        {
+          "path": "logs/decision-log.md",
+          "before_blob": "1518a6303d4e36c3789c394512abb6d6db0bd7b3",
+          "current_blob": "1518a6303d4e36c3789c394512abb6d6db0bd7b3",
+          "result": "UNCHANGED"
+        },
+        {
+          "path": "external-angel/governance/cross-system-protocol.md",
+          "before_blob": "928f02206cfdad51cbdf8741233369c5197b7d45",
+          "current_blob": "928f02206cfdad51cbdf8741233369c5197b7d45",
+          "result": "UNCHANGED"
+        },
+        {
+          "path": "external-angel/governance/security-and-privacy.md",
+          "before_blob": "d1ea17108eb589a7d2c110453905c1a083a70de6",
+          "current_blob": "d1ea17108eb589a7d2c110453905c1a083a70de6",
+          "result": "UNCHANGED"
+        },
+        {
+          "path": "protocols/communication.md",
+          "before_blob": "a042e7fe61354b5984ce56f090ce537ea8eb7e09",
+          "current_blob": "a042e7fe61354b5984ce56f090ce537ea8eb7e09",
+          "result": "UNCHANGED"
+        },
+        {
+          "path": "external-angel/audits/apex-v2-gate1-acceptance.md",
+          "before_blob": "f796978dc07cf98f6eaf8d9248abba80766721df",
+          "current_blob": "f796978dc07cf98f6eaf8d9248abba80766721df",
+          "result": "UNCHANGED"
+        },
+        {
+          "path": "external-angel/business-interface.md",
+          "before_blob": "4e2fc58aba678a7995e3321ea2e5a416038438ec",
+          "current_blob": "4e2fc58aba678a7995e3321ea2e5a416038438ec",
+          "result": "UNCHANGED"
+        },
+        {
+          "path": "chief-of-staff.md",
+          "before_blob": "03c3dd623a095cff65176201bf97b5cc7ebd99c4",
+          "current_blob": "03c3dd623a095cff65176201bf97b5cc7ebd99c4",
+          "result": "UNCHANGED"
+        },
+        {
+          "path": "protocols/permission-matrix.md",
+          "before_blob": "5cec101e146f830b0eebd41e49a2e66c7bc70b22",
+          "current_blob": "5cec101e146f830b0eebd41e49a2e66c7bc70b22",
+          "result": "UNCHANGED"
+        },
+        {
+          "path": "state/bots/README.md",
+          "before_blob": "5d7426b19f09c19e0fb8540cf49124970bc18ee3",
+          "current_blob": "5d7426b19f09c19e0fb8540cf49124970bc18ee3",
+          "result": "UNCHANGED"
+        },
+        {
+          "path": "TODO_LIST.md",
+          "before_blob": "2b49e5f593daf39149ce84d4a3a72e1b25edfde2",
+          "current_blob": "2b49e5f593daf39149ce84d4a3a72e1b25edfde2",
+          "result": "UNCHANGED"
+        },
+        {
+          "path": "ROUTING.md",
+          "before_blob": "b9319148aba8d8b11a2c5208f4cdf2cf61b16914",
+          "current_blob": "b9319148aba8d8b11a2c5208f4cdf2cf61b16914",
+          "result": "UNCHANGED"
+        },
+        {
+          "path": "protocols/incident-response.md",
+          "before_blob": "977476213104a5c3260b12bbc3a98e13c093997e",
+          "current_blob": "977476213104a5c3260b12bbc3a98e13c093997e",
+          "result": "UNCHANGED"
+        },
+        {
+          "path": "README.md",
+          "before_blob": "d2e8a1e1c67e923aa7d792682f7d2739293f2394",
+          "current_blob": "d2e8a1e1c67e923aa7d792682f7d2739293f2394",
+          "result": "UNCHANGED"
+        },
+        {
+          "path": "external-angel/README.md",
+          "before_blob": "b3e6ebf2f0f9918c07180fcb739b21ed415ac7a1",
+          "current_blob": "b3e6ebf2f0f9918c07180fcb739b21ed415ac7a1",
+          "result": "UNCHANGED"
+        },
+        {
+          "path": "external-angel/governance/responsibility-matrix.md",
+          "before_blob": "2b403280ae8115342693699e556936149af59d9d",
+          "current_blob": "2b403280ae8115342693699e556936149af59d9d",
+          "result": "UNCHANGED"
+        },
+        {
+          "path": "protocols/privacy-and-security.md",
+          "before_blob": "e607c160d0a0b8cffed21bef7b260f4a6ce1fbb1",
+          "current_blob": "e607c160d0a0b8cffed21bef7b260f4a6ce1fbb1",
+          "result": "UNCHANGED"
+        },
+        {
+          "path": "protocols/escalation.md",
+          "before_blob": "c42ea4dce8387e7441d6d8294f753e31b9be739d",
+          "current_blob": "c42ea4dce8387e7441d6d8294f753e31b9be739d",
+          "result": "UNCHANGED"
+        },
+        {
+          "path": "external-angel/protocols/access-control.md",
+          "before_blob": "e03f5d48a625eb378a7b2f733dfe7ceeb3518850",
+          "current_blob": "e03f5d48a625eb378a7b2f733dfe7ceeb3518850",
+          "result": "UNCHANGED"
+        },
+        {
+          "path": "protocols/identity.md",
+          "before_blob": "5bde47e14ce88f491a3af3d1d8ec055a70646b9c",
+          "current_blob": "5bde47e14ce88f491a3af3d1d8ec055a70646b9c",
+          "result": "UNCHANGED"
+        },
+        {
+          "path": "protocols/task-lifecycle.md",
+          "before_blob": "a99b2304dff7d2b7b7f2901f45fffecdb603ea8b",
+          "current_blob": "a99b2304dff7d2b7b7f2901f45fffecdb603ea8b",
+          "result": "UNCHANGED"
+        },
+        {
+          "path": "templates/agent-handoff.md",
+          "before_blob": "18418cbe3a01af5d26d382a3aa898b561093ee18",
+          "current_blob": "18418cbe3a01af5d26d382a3aa898b561093ee18",
+          "result": "UNCHANGED"
+        }
+      ],
+      "metadata_comparison": {
+        "branch_keys": [
+          "name",
+          "sha"
+        ],
+        "branch_deltas": [],
+        "removed_branches": [],
+        "pr_keys": [
+          "number",
+          "title",
+          "state",
+          "merged_at",
+          "head",
+          "head_ref"
+        ],
+        "pr_deltas": [],
+        "removed_prs": [],
+        "comparison_scope": "All current branch and PR rows returned in one <100 item page; current 21/24 equal baseline"
+      },
+      "relevant_prs": [
+        {
+          "number": 24,
+          "state": "closed",
+          "merged_at": "2026-12-14T11:36:22Z",
+          "head": "6e98b79b4f26869477a8230bfa8d0fbe269e7812",
+          "head_ref": "docs/work-record-writeback-20261214"
+        },
+        {
+          "number": 23,
+          "state": "closed",
+          "merged_at": "2026-12-14T10:42:49Z",
+          "head": "98a66ed2e9b40d0f3649caa94b5937fd90b5f427",
+          "head_ref": "docs/private-staff-routing-permissions-20261214"
+        },
+        {
+          "number": 22,
+          "state": "closed",
+          "merged_at": "2026-12-14T03:07:25Z",
+          "head": "368e03d5901b214f03778c41e5ad60ef26b995d5",
+          "head_ref": "docs/governance-phase2-batch1"
+        },
+        {
+          "number": 21,
+          "state": "closed",
+          "merged_at": "2026-12-14T03:06:56Z",
+          "head": "c084881ebf18befa887e612ffbe3ac994d58e0b8",
+          "head_ref": "docs/autonomous-governance"
+        }
+      ],
+      "source_query_urls": {
+        "main": "https://api.github.com/repos/xk2022/personal-chief-of-staff/branches/main",
+        "tree": "https://api.github.com/repos/xk2022/personal-chief-of-staff/git/trees/b89247206b8c23e87aefd57405dd43531865f42a?recursive=1",
+        "branches": "https://api.github.com/repos/xk2022/personal-chief-of-staff/branches?per_page=100",
+        "prs": "https://api.github.com/repos/xk2022/personal-chief-of-staff/pulls?state=all&per_page=100"
+      },
+      "body_read_policy": {
+        "new_remote_governance_bodies_read": 0,
+        "reason": "Main/tree and all 21 relevant original governance blobs unchanged; retained original CB002 source interpretations and fixed section references",
+        "private_task_or_state_payloads_read": 0,
+        "raw_private_source_republished": false
+      },
+      "governance_traceability": {
+        "point_count": 13,
+        "point_ids": [
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G06",
+          "G07",
+          "G08",
+          "G09",
+          "G10",
+          "G11",
+          "G12",
+          "G13"
+        ],
+        "source_delta_impact": "NONE_FROM_OBSERVED_REFS",
+        "document_implementation": "Existing CB002 source mappings retained; final changed candidate requires separate applicable local review",
+        "v3_full_original_alignment": "NOT_VERIFIED",
+        "runtime": "NOT_VERIFIED"
+      },
+      "v3_original": {
+        "status": "NOT_FOUND_IN_OBSERVED_REFS",
+        "U01": "NOT_VERIFIED",
+        "management_direction": "U01-A approved in current user CB-ARCH-003; acquisition route authorized, original not supplied by that decision",
+        "limits": "Unchanged visible main/branches/PR metadata does not prove no approved original in other spaces or later approval discussions; APEX v2, prior summary and 13 document PASS do not substitute"
+      },
+      "carrier_evidence": {
+        "path": "state/bots/README.md",
+        "blob": "5d7426b19f09c19e0fb8540cf49124970bc18ee3",
+        "sections": "L3–5, L28–44",
+        "interpretation": "Schema/roster projection only; 17 state labels do not establish company 17 roles or actual Bot IDs/tool ACL/account domains/activation/backup qualification",
+        "actual_host": "UNKNOWN",
+        "effective_scope": "NOT_VERIFIED"
+      },
+      "status_boundary": "Management direction approved; not V3 original/effectivity evidence, formal Gate or Runtime PASS"
+    }
   ]
 }

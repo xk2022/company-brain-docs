@@ -2,7 +2,10 @@
 title: Company Brain V2.0 舊角色相容與權限遷移候選
 kind: document
 status: pending
-version: "2.0-candidate"
+version: "3.0-management-candidate"
+basis_commit: 25d8c063354ef67e2aebc39171a861d0ab3e39fa
+management_direction: CB-ARCH-003/D01-B-design-approved
+authority_transfer: NOT_APPROVED
 candidate_id: CB-ARCH-001/MIGRATION
 ---
 
@@ -76,25 +79,49 @@ candidate_id: CB-ARCH-001/MIGRATION
 4. 跨角色舊任務：依第二、三節拆成單主責子成果；原任務留總索引。PRD凍結、合約、QA/SECURITY判定、客戶UAT及發布核准逐項保留；不可因換角色減掉Stage必做檔。
 5. 舊案如含家庭/扶青/本業來源，只保留既有合法公司任務之歷史關聯；新需求仍須跨系統資料檢核與GM立案，不因曾有專案同名而讓公司接管私人職責。Little Me、FoodFlow、物流等原專案的合約、IP、UAT/PROD、安全/發布hold各自續存，不被本組織遷移解除。
 
-## 5. 兩工程角色的正式權限遷移提案
+## 5. 兩工程角色的 Codex 權限遷移設計（CB-ARCH-003／D01-B）
 
-以下為可逐條核准的完整候選方案，狀態 **PENDING／未授予／未執行**。董事長的17角色設計核准並非本節Codex授權核准；現行唯一使用者仍為 `DEVELOPER/DEVELOPER_AGENT`，不自動複製、合併或擴張。
+**管理方向 `MANAGEMENT_DIRECTION_APPROVED`；遷移設計完成為本機候選，實際權限移轉 `NOT_APPROVED／NOT_EXECUTED`。** 董事長於 CB-ARCH-003 §03／§05 核准 D01-B 的分階段設計，不是對正式 PR Head、Bot／帳號／工具權或新操作 scope 的核准。原始25d8c063之方案保留於Git歷史；本節只補設計及補證，現行具權主體仍為 `DEVELOPER／DEVELOPER_AGENT`，GM只覆核、不代送。
 
-| 授權要素 | PLATFORM_ENGINEER 擬授範圍 | PRODUCT_ENGINEER 擬授範圍 |
-| :-- | :-- | :-- |
-| 目的 | 共用技術模組工作包的技術拆卡、交底、實作與GATE1 | 產品/客戶工作包的技術拆卡、交底、整合/實作與GATE1 |
-| 工具能力候選 | 既有核准載體中使用`gpt-relay`發送Codex；本地隔離Shell/Git/測試 | 同左能力，獨立任務作用域；不共享對方任務上下文 |
-| Repo/ref允許清單 | 明確被董事長列名的公司共用repo及該task工作分支；本案不包含任何三庫寫入 | 明確被董事長列名的各案repo及該task工作分支；預設排除BASE/UPMS/ADM |
-| 允許動作 | 讀核准技術規格、建立本scope工作分支候選、提交/保存PR及GATE1；送單只限GM既定工作包 | 同左，限產品業務與整合；共用需求只提回饋，不跨庫實作 |
-| 拆卡/交底 | ARCHITECT架構、DESIGNER規格、SECURITY架構安檢及GM派工齊備後對真repo技術拆卡；按現行多PR SOP/XK-DOC-0056 | 同左；PROJECT_MANAGER管理排程依賴，不代技術拆卡；GM監督不代送Codex |
-| 永久排除 | 獨立QA/SECURITY審查、自己PASS、直接推dev/main、正式合併、UAT/PROD發布、帳號/憑證變更、CI/CD恢復、付費、Git歷史重寫 | 同左；另排除自行修改共用repo、跨產品讀寫或將客戶邏輯回灌共用 |
-| 單次送單記錄 | task_id、legacy/new_role、實際代理識別、授權紀錄、repo/ref、base/head SHA、檔案白名單、資料分類、目標/排除、驗收、預算、reviewer及時間 | 相同欄位；不可借另一角色核准或共用帳號省略角色識別 |
-| 資料隔離 | 技術最小必要、無憑證/名單/禁放個資/客戶業務本體；無被禁止的外部AI資料 | 相同；合約/報價/毛利不進產品程式repo或Codex交底包 |
-| 生效界線 | 董事長核准此精確版本並指定角色、工具、repo/ref範圍、生效日與到期/撤回條件；AI_GOVERNANCE登錄、ADMIN留核准索引，GM派工才啟用 | 各自核准，不能用PLATFORM_ENGINEER批准代替；沒有期限或scope不啟用 |
-| 先決驗證 | QA/SECURITY以現行合規載體驗證角色隔離、越界拒絕、送單審計與兩方工程成果相互不越權；未驗即NOT_VERIFIED | 同左；需測試產品工作包無共用寫權且舊DEVELOPER授權不被複製 |
-| 撤回/停止 | 到期、撤回、安全阻擋、越界/資料疑義或無適用核准即停止送單；保留證據、GM升級，帳號撤權由獲權者另案操作 | 同左；失敗不得切換角色名、借舊DEVELOPER或改工具繞過 |
+### 5.1 權威、原有效 scope 與未知證據
 
-遷移可被拆成兩張明確授權紀錄；任一未核准者繼續無Codex。遷移生效後仍保留舊 `DEVELOPER` 授權紀錄及既有任務關聯，是否停止新派舊碼須董事長明示，不可默認撤銷舊授權。本節不新增常駐Bot、API/CLI載體、訂閱、平台scope或憑證；若未來必要，另案候選及核准。
+Codex特定授權依固定正式來源 `DEC-2026-1211-04`（本輪xplore `064c8fd1ff3f28d3da7421dac6d7d4ae57ec8227`、Blob `90464dacb689bd0074f1b545832d8c6403ef848f`；與25d8c063所用d297802來源逐Blob相同，按未變來源重用）及已轉正之DEC0009／適用DOC0046；最新PR105雖已合併，適用AGENTS／DOC0046新候選仍列pending／effective_when，不能由merge推定正式Codex覆核角色解禁；精確效力及本輪增量以[共用治理對齊](../05_DELIVERY_AND_QUALITY/CB002_SHARED_GOVERNANCE_ALIGNMENT.md)及其來源登錄為準。該決議原案追溯為XS-57，只用於舊授權來源，不借作本輪治理任務號。該決議可證工程角色專屬 `/codex` 送單、拆卡及交底責任，**不能單獨證明任何真實Bot ID、帳號ACL、repo/ref白名單、席次／並行／API額度、期限或Runtime隔離已具備**。
+
+令 `S0(t)` 為在時點 t 可用原授權索引與現有配置／核准證據共同證明的 DEVELOPER 有效 scope；每一項至少含 `grant_ref、role/carrier、account_domain、tool_action、repo/ref、data_domain、environment、resource_limit、effective/expiry/revocation、holds`。規範中的「全公司專案」不是平台ACL萬用字元。不能證明的分量標 `NOT_VERIFIED`，不得把 `UNKNOWN` 解讀為不限額、全部repo或無到期。原資格只在原已證有效範圍續作，缺證或hold影響之動作沿原停止／升級路徑處理。集合比較逐維涵蓋工具動作、資產／ref、資料、環境、有效時間、限制及同一grant資源識別；原／新role標籤只按將來明示核准的移轉映射對照，不把帳號、載體或限制任意消去。沒有實際核准的身份映射時，新角色仍無grant。
+
+### 5.2 十二維遷移對照
+
+| 維度 | DEVELOPER 原有效依據／缺證 | PLATFORM_ENGINEER 設計範圍 | PRODUCT_ENGINEER 設計範圍 | 生效前證據／硬限制 |
+| :-- | :-- | :-- | :-- | :-- |
+| 01 原／新角色 | 原 `DEVELOPER／DEVELOPER_AGENT` 依DEC-2026-1211-04專屬；實際grant ID未取得 | 僅共用技術資產工作包之拆卡／交底／實作與GATE1責任 | 僅產品／客戶功能與整合工作包之拆卡／交底／實作與GATE1責任 | 責任分類不移轉工具權；每次單一執行owner |
+| 02 原有效工具授權 | 可證特定 `/codex` 經 `gpt-relay`；現有實際工具／版本配置 `NOT_VERIFIED` | 未來僅取S0內、明確核准之相同動作子集 | 未來僅取S0內、明確核准之相同動作子集 | 兩新角色目前均無本候選產生之Codex grant；不授新API／CLI／Shell能力 |
+| 03 Bot／Agent載體 | 正式來源為按需DEVELOPER，真實載體ID／account binding `NOT_VERIFIED` | 只可指定經核對的既有載體；未指定不啟用 | 各自核對既有載體，不借平台工程資格 | 不新增Bot、不改role assignment；共用載體不合併權限 |
+| 04 Repository／ref | 原實際白名單與ref `NOT_VERIFIED`；不可由公司專案概稱推導寫權 | 僅逐名列核准且屬S0之共用repo／工作ref；BASE／UPMS／ADM未因此開放 | 僅逐名列核准且屬S0之產品repo／工作ref；排除BASE／UPMS／ADM寫入 | 核准包必含repo/ref與檔案／工作包邊界；本輪不改任何共用程式 |
+| 05 工具動作 | 正式責任可證技術拆卡、產出交底、直接送Codex；其他動作依既有適用授權核對 | 只列已證S0內必要開發動作；不把架構責任當實作權 | 只列已證S0內必要產品開發／整合動作 | 直接推dev/main、Merge、UAT/PROD、CI/CD恢復、DB正式異動、帳號／憑證、付款／採購均不隨遷移授予 |
+| 06 資料域 | 正式方案B與公司資料紅線有效；原可讀域實際配置 `NOT_VERIFIED` | 共用最小技術資料；禁止任意納入客戶業務本體 | 被核准產品／客戶任務之最小技術資料；商務／合約資料留原域 | 不帶憑證、個資名單、禁出本業或未獲准外部AI資料；產品資料不回灌平台 |
+| 07 執行環境 | 真實host、工具包裝與DEV/測試scope `NOT_VERIFIED` | 僅原已授權環境與隔離任務上下文 | 僅原已授權環境與隔離任務上下文 | 不把平台可連線當環境操作權；UAT/PROD另按當次人工核准 |
+| 08 並行能力／限制 | 原席次、同時任務上限、API／Token／速率額度 `NOT_VERIFIED` | 只分配原資源池的可證子額度 | 與平台工程共用原總上限，不另加一份額度 | 舊＋新合計不得超原有效上限；未知不填1／2／無限，不加席次／帳號／API額度 |
+| 09 生效／到期／撤回 | 決議角色歸屬有效，不等於每項操作無期限；原grant有效條件 `NOT_VERIFIED` | 需個別精確scope、啟用起訖／撤回條件與核准索引 | 需另一份個別scope與核准索引，不能沿用平台工程核准 | 不以D01-B或制度Merge啟用；到期／撤回／新hold即停止受影響動作 |
+| 10 操作紀錄／審計 | 原單、工作包、交底／PR及核准證據應可追溯；實際完整性 `NOT_VERIFIED` | 原單增量記載角色、carrier、grant、repo/ref、base/head、資源池配置、輸入與交付證據 | 同一欄位，產品任務／資料域獨立，回報原窗口 | 沿原repo／原Issue／現行過渡，不新建看板；權限／scope／owner變動前回查原件 |
+| 11 舊資格續作／停止新派 | 舊owner、歷史grant及已派工作包原值保留；不能自行撤權 | 只接已正式移交且舊新責任已切清的工作包 | 同左，各工作包各自生效，不整案切換 | 舊未移交任務由原具權者續作；停止舊碼新派需實際移轉核准及明確切點，不批改歷史owner |
+| 12 越界拒絕／重複啟用 | 原角色禁令與獨立QA／SECURITY保留；實際拒絕trace `NOT_VERIFIED` | 對非本角色／repo/ref／資料／環境／過期grant拒絕 | 另拒絕產品包對共用repo寫入及借平台scope | 同一grant資源／同一工作包不得舊新同啟；失敗不換角色／工具／帳號繞過，保留停止與交還證據 |
+
+### 5.3 合計 scope 與資源守恆
+
+設 `G_platform(t)`、`G_product(t)` 與 `G_legacy(t)` 分別為在t經核准且仍有效、可實際執行的分量。必要條件為 `G_platform(t) ∪ G_product(t) ∪ G_legacy(t) ⊆ S0(t)`；不是把S0複製給每個新角色。若以同一grant／同一資源槽／同一工作包識別，三者不得重複啟用；各工作包同時只有一個實際owner。
+
+對席次、帳號、可並行任務與API／Token／速率額度等可加總資源，另需逐項證明 `legacy_allocated + platform_allocated + product_allocated ≤ original_effective_limit`；其中legacy_allocated包含原資格仍保留的全部可用配置、已用與已預留容量，不只算當下正在跑的任務；不能保留舊全額再為兩新角色各配額。不能只用repo集合子集證明並行量未增。資源若不可加總，保留原限制語義，不換算成較寬鬆上限。既有使用量、原上限或grant識別不明時，不配置／不啟用新資格。**目前兩新角色之本候選實際新增授權集合均為空，沒有新席次、帳號、API額度、Repository存取或平行能力。**
+
+### 5.4 分階段移交與恢復
+
+1. **設計階段（本輪）**：固定原基準，完成十二維對照及兩份獨立候選；全部操作資格／容量／載體未知項如實列待驗。管理方向已准，無須重問是否拆分組織。
+2. **原資格補證（未執行操作）**：GM關聯原任務，AI_GOVERNANCE整理原grant／scope與資源池、ADMIN保存核准索引；由原有權管理者提供既有去敏配置／scope證據。這不是新增工具或修改帳號授權。
+3. **個別實際移轉核准（尚未取得）**：董事長依各候選精確版本與scope另核准實際移轉，明列舊資格續作／停止新派條件、切換點、期限及撤回路徑；兩份各自核准，任何一份不會帶動另一份。原正式唯一DEVELOPER限制仍有效；必要的原權威授權／規範更新及正式效力讀回須具備，不能由本庫候選、管理方向核准或已合併未生效PR覆寫。
+4. **受控驗證（Runtime未執行）**：在已授權且隔離的合成環境核對越界拒絕、原資源總上限、同grant／工作包重複啟用阻擋與可追溯交還；正式適格且非作者之QA／SECURITY按原規範覆核，沒有資格／原trace即NOT_VERIFIED，不借Codex新授權來補審查資格。
+5. **逐工作包切換（待前述具備）**：沿原task_id追加交接事件，記舊最後操作／新起始操作、唯一owner、grant扣轉與餘額、有效核准及未解hold。原工作紀錄與歷史owner不覆寫。
+6. **停止與恢復**：失效scope、授權撤回／到期、hold、越界或重複啟用即停止相依新操作並留原證據，由GM沿原權責升級。舊資格如仍有效且安全條件具備，可由原具權者在原scope續作；恢復不重做已交付工作、不自動回滾／撤權、不藉舊碼繞過新hold。修改帳號、撤憑證或平台配置仍由原有權者依另案授權辦理。
+
+兩份獨立授權候選為 [PLATFORM_ENGINEER](permissions/PLATFORM_ENGINEER_CODEX_AUTHORIZATION_CANDIDATE.md) 與 [PRODUCT_ENGINEER](permissions/PRODUCT_ENGINEER_CODEX_AUTHORIZATION_CANDIDATE.md)。它們是本節的窄範圍授權審閱材料，不是第二套角色契約；完整角色卡的17×16項仍為唯一角色制度來源。未核實際移轉及適用驗證前，沿原有效操作路徑，不啟用兩新角色Codex。
 
 ## 6. 責任完整性結論與待驗
 

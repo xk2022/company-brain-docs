@@ -2,61 +2,69 @@
 status: pending
 candidate_id: CB-ARCH-002/DELIVERY
 kind: document
-title: Company Brain V2治理對齊與獨立驗收交付
-version: 2.0-alignment-candidate
+title: Company Brain V2管理決議與治理驗收準備交付
+version: 3.0-preparation-candidate
+basis_commit: 25d8c063354ef67e2aebc39171a861d0ab3e39fa
+basis_tree: 8043ed7050912e51425d2c465115d3b98d9e88ce
 ---
 
-# CB-ARCH-002｜本機治理對齊交付
+# CB-ARCH-003｜管理決議落實與本機治理驗收準備
 
-本輪沿指定起點 `62e115833d0cbf47721bc999f78fb201fa827cae`（Tree `3c884711dd06635fc90752c94dbd71f6d061cac9`）完成治理對齊候選及本機驗收準備。17角色、四職能中心、44RACI、15Skill及19歷史角色方案保留；不重設組織、不新增角色。
+從精確起點 `25d8c063354ef67e2aebc39171a861d0ab3e39fa`／Tree `8043ed7050912e51425d2c465115d3b98d9e88ce` 接續，原Commit／歷史分支、102檔ZIP及manifest／patch／原固定Head本機獨立覆核、董事長決策單均恢復並核對，沒有重生原成果。原決策單為核准前歷史快照，不修改其原SHA；本輪12項已核准方向保存於既有 [受控決議紀錄](CB002_DECISIONS_AND_RELEASE_READINESS.md) §1–2。
 
-本輪狀態與完成範圍以本文、固定Head獨立報告及外部最終SHA／Tree證據分列。文件條文完整不代表正式制度生效；本次不標 `READY_FOR_CHAIRMAN_REVIEW`，正式Gate、V3完整原件比對及Runtime仍有缺證，見 [待決與發布準備](CB002_DECISIONS_AND_RELEASE_READINESS.md)。
+本輪只新增後續本機候選Commit，實際Head／Tree／變更／原件Hash／讀回在外部 `CB-ARCH-003-evidence.json`，避免把文件自身Git Hash循環寫入正文。CB001／CB002舊交付及覆核可從原固定25版本同路徑追溯；本文沿既有位置更新本輪交付，不另建相同報告或平行看板。
 
-## 1. 審閱入口
+## 1. 十二項決議及本輪成果
 
-| 本次要求 | 實際交付 | 判定界限 |
+D01–D05均B、U01–U06均A、U07-B，來源為本對話董事長CB-ARCH-003 §03。管理方向 **MANAGEMENT_DIRECTION_APPROVED**；全部方向直接落實，不再請示相同選項。核准不包含實際Codex移轉、Bot配置、正式Gate資格、遠端／發布、精確PR Head或風險接受。
+
+| 交付要求 | 本輪實際成果／唯一位置 | 判定與仍缺原證 |
 | --- | --- | --- |
-| 最新來源與效力 | [來源登錄](CB002_SOURCE_REGISTER.md)、[六庫Ref／PR快照](CB002_REMOTE_SOURCE_REFS.json)、[私人逐條來源Ledger](CB002_PRIVATE_GOVERNANCE_SOURCES.json) | 固定Commit／Blob；正式／已核准未完全生效／候選／未驗分列；V3完整核准候選未取得 |
-| 管家13治理點 | [Governance Traceability Matrix](CB002_GOVERNANCE_TRACEABILITY.md) | 每點來源／SHA／角色／實作位置／驗收；本次交辦補六分法與WorkMode候選，不假冒PCS已正式實作 |
-| 17角色交叉驗收 | [17×8邊界矩陣及17行為負例](../02_ORGANIZATION/CB002_ROLE_BOUNDARY_ACCEPTANCE.md) | 文件責任／拒絕與交接接口；角色ACL、Bot及真正執行未測 |
-| 共用資產8角色 | [共用治理對齊](../05_DELIVERY_AND_QUALITY/CB002_SHARED_GOVERNANCE_ALIGNMENT.md) | 最新main／候選及八角責任核對；未授工程／工具／發布權，hold不解 |
-| 原20＋新行為 | [36項驗收](CB002_ACCEPTANCE_RESULTS.md) | A01–20保留重核，B01–16覆13點，全部只為文件行為；Runtime全NOT_VERIFIED |
-| 獨立品質與安全 | [QA報告](CB002_INDEPENDENT_QA.md)、[SECURITY報告](CB002_INDEPENDENT_SECURITY.md) | 未參與撰寫者按固定Head獨立讀源／實文／log；本輪local_review與formal_company_gate分列 |
-| 完整驗證證據 | [作者原始驗證紀錄](CB002_VALIDATION_LOG.md) | 原17角色核心不變、44RACI／15Skill／19舊碼及原20保留、連結、完整Base差異及來源漂移修正 |
-| 配號、五項決策、Runtime | [待決清冊與發布準備](CB002_DECISIONS_AND_RELEASE_READINESS.md) | 不冒正式號，不遠端操作、不遷權、不宣告生效 |
+| 1 十二決議 | [決議§1–2](CB002_DECISIONS_AND_RELEASE_READINESS.md)：來源／基準／選項／核准與排除／後續Owner／缺證／生效條件12行 | 方向APPROVED；正式Head核准未發生。 |
+| 2 組織／既有治理保留 | 17角色卡、4中心、44RACI、15Skill正文與映射、19歷史碼、136邊界、13追溯、36文件情境；原Blob／表格及依賴檢查見 [原始驗證](CB002_VALIDATION_LOG.md) | 未改17角色卡與RACI/Skill；矩陣未變欄位以原25證據保留，不重算Runtime。 |
+| 3 Codex遷移 | [遷移§5](../02_ORGANIZATION/LEGACY_ROLE_MIGRATION.md)、[PLATFORM個別候選](../02_ORGANIZATION/permissions/PLATFORM_ENGINEER_CODEX_AUTHORIZATION_CANDIDATE.md)、[PRODUCT個別候選](../02_ORGANIZATION/permissions/PRODUCT_ENGINEER_CODEX_AUTHORIZATION_CANDIDATE.md) | 12維與兩份獨立設計齊；合計scope及舊新保留容量不超原值，同grant／工作包不重啟。原真scope/配額未得，實際移轉NOT_APPROVED/NOT_EXECUTED。 |
+| 4 OPS承接 | [權限§6](../02_ORGANIZATION/ROLE_PERMISSION_MATRIX.md)：26逐動作、六角色、文書／協調／操作邊界、原Owner／資格／核准／證據 | 報價不變付款、草擬不變簽署、請款不變資金操作、準備不變部署CI/DB／GM核心write；無移交原證留原具權者。 |
+| 5 Bot／scope | [權限§7](../02_ORGANIZATION/ROLE_PERMISSION_MATRIX.md)：17角10欄，Role/history、真ID、帳號、能力、grant、啟停、備援、原證／未驗 | 17角色路徑可追；實體資格／配置共102格仍NOT_VERIFIED。不是17常駐Bot；未取得宿主配置，不試權限。 |
+| 6 Stage7 | [GM路由§4](../01_EXECUTIVE/GM_ROUTING_MANUAL.md)：維護、保固、售後、產品改善、技術債、共用演進、續約／持續收入七類 | 方向APPROVED、制度NOT_EFFECTIVE；Stage0–6及合約／保固／原30天/9個月節點保留，不新狀態、排程、24x7或免費承諾。 |
+| 7 V3增量對齊 | [來源](CB002_SOURCE_REGISTER.md)、[原13行追溯](CB002_GOVERNANCE_TRACEABILITY.md)、[原來源Ledger](CB002_PRIVATE_GOVERNANCE_SOURCES.json) | PCS main/tree、21來源Blob、21branch及24PR metadata無變；未重讀正文。完整V3核准原件仍未取得，U01 NOT_VERIFIED。 |
+| 8 DOC0077／DEC0012 | [共用治理對齊](../05_DELIVERY_AND_QUALITY/CB002_SHARED_GOVERNANCE_ALIGNMENT.md) CB003增量與效力判斷 | 最新main及真Merge可證；正文pending/effective_when、精確Head覆核／核准與歷史缺證分列，未自授新權或補歷史PASS。逐案過渡／未解衝突仍留原權責。 |
+| 9 原案／配號 | [決議§5/8](CB002_DECISIONS_AND_RELEASE_READINESS.md) 與來源Ref之PhaseG證據 | 有限查證未取得適用原案／XS/XKS；不證不存在、不冒CB/Issue／他案號；全歷史XK-DOC防撞及正式寫單未完成。 |
+| 10 U01–U07 | [決議§6](CB002_DECISIONS_AND_RELEASE_READINESS.md)、共用對齊hold索引 | 各原證／缺證／受影響操作分列；12方向已選不等七項缺證已解除。 |
+| 11 發布準備 | [決議§8](CB002_DECISIONS_AND_RELEASE_READINESS.md)：範圍、分支、PR經手、Checks/保護或有效有限補償、資格、精確Head、董事長核准、當時有效Merge與生效讀回 | 可得準備材料已齊；實際遠端、正式Head、正式Gate、平台未驗證據及生效讀回未執行，不預填PASS。 |
+| 12 Token規劃 | [AI_SYSTEM_OPS§四](../06_SYSTEM_AND_GOV/AI_SYSTEM_OPS.md) 十項相容性及既有AI-OPT材料Hash索引 | 只沿既有規劃，不再造權威角色契約，不改Prompt/Runtime/Cache/模型；mandatory／安全／驗收原證照留。四宿主能力NOT_VERIFIED，實際省率NOT_MEASURED。 |
+| 13 必要回歸／獨立覆核 | [驗收C節](CB002_ACCEPTANCE_RESULTS.md)12項變更影響文件回歸；[QA](CB002_INDEPENDENT_QA.md)／[SECURITY](CB002_INDEPENDENT_SECURITY.md) 固定Head及最終外部讀回 | 作者文件驗證與非作者本機peer分開。原36表／136格保留不當Runtime；正式資格／COMMENT／Runtime缺證仍NOT_VERIFIED。 |
+| 14 Commit／Tree／變更 | 外部CB-ARCH-003 evidence、patch、changed-files與SHA256清單；起點／原件Hash見本輪驗證 | 新本機Commit為原25後代，不amend/rebase/ForcePush。原25 SHA／Tree不變。 |
+| 15 持久化 | 本機Git候選、必要證據包／原件及Hash；外部最終讀回 | **LOCAL_ONLY；REMOTE_NOT_SAVED**。原ZIP不含Git歷史，本輪若附Git bundle須列正式base prerequisite及驗證；不把本機附件稱跨環境遠端已保存。 |
+| 16 再決策 | 本檔§4及決議§8–9 | 本輪無新管理選擇題。先補原證；真正工具移轉、遠端／正式發布或無法澄清的規範裁決等另按原權責／授權處理。 |
 
-## 2. 本輪最小實作差異
+## 2. 最新來源與效力增量
 
-1. `V2_COMMON_CONTRACT.md` §6–9集中三類行為權限、授權內自主不重問、六分法、原窗口單次回報、重要節點原紀錄、證據來源可信度、唯一owner及備援／交還；角色卡只補角色特有備援停止線，不複製共用規則或新建狀態機。
-2. 17卡只在既有§11追加備援／恢復段；刪去該新增段後與起點逐卡位元組相同，16項契約、原Ownership及權限紅線保留。GM備援沿既有有效董事長指定，QA／SECURITY備援須非作者且適格，不因換Bot或改名擴權。
-3. PRIVATE_COMPANY_HANDOFF與GM手冊明訂既核准工作直接推進、原對話不可用時先留原紀錄；WorkMode不取消董事長直接交GM，也不增加Alfred層層轉交Gate。實際Role／Bot映射仍未驗，不改正式Bot。
-4. 五點連動依正式來源分流：已適用DOC0077者原repo及原主Issue記進行中，總部薄索引／主狀態表四里程碑；未過渡舊案原規則續存。GM核心single-writer不接管原作者工程證據、不重抄五份成果；本案不實際搬移／回寫其他repo或Issue。
-5. Stage7仍候選；修正「每次事件另立」可能製造重單的表述，改先去重更新既有適用工單，獨立新成果才關聯拆單，原合約／品質／發布Gate不變。PRODUCT_ENGINEER禁止條文澄清「不向共用庫混入客戶專屬邏輯」，不禁止其本職產品邏輯實作，也不給共用庫寫權。
-6. 新增本輪來源、追溯、角色矩陣、36情境、共用治理、待決與發布準備、獨立覆核及驗證報告。這些是本機審閱證據，不是日常平行看板、正式工單或新的角色必經Gate。
+固定最新可見公司main `3aaa89181347a59e90df83c40074af53b1327930`／Tree `d687fac9b3dd083fdce524ab958453b0819f9028`；PCS仍 `61a9c99f279882eee8c10d3a359fbd47a526294d`／Tree `b89247206b8c23e87aefd57405dd43531865f42a`。BASE／UPMS／ADM main及必要dev/security治理ref未變，沿已核原Blob只做metadata收據。
 
-完整實際變更檔案與逐檔Blob／SHA256在外部交付證據清單，避免把自身SHA循環寫入自身；起點到本輪最終Head的patch可對精確基線重建。CB001報告及獨立覆核保留歷史版本，不以舊Head PASS套本輪。
+xplore最新可見main已前進至 `064c8fd1ff3f28d3da7421dac6d7d4ae57ec8227`／Tree `085681e4fd6b44bd41d2a49565ad11fb94039f0d`。PR103/104/105/106實際已Merge；這不等於所有新正文條件與正式Gate已滿足。新DOC0046 v1.14及AGENTS v1.8仍明列pending／生效條件並保留舊d297802的v1.12/v1.7正式效力；目前不能由新Merge自解鎖Codex覆核資格或抹掉舊精確Head FAIL／歷史雙覆核缺證。DEC-2026-1211-04之Codex Blob90464dac與DOC0077 Blob93c78未變；DEC0012等新增邊界依實文、原案與過渡證據個別處理。
 
-## 3. 管家V3來源與完整對齊結果
+詳 [最新六庫Ref／增量與歷史快照](CB002_REMOTE_SOURCE_REFS.json) 及共用對齊；原CB002來源快照深拷貝保留為歷史，不覆寫成「從來就是最新」。只讀必要治理差異及metadata／首行評論，未擴讀受限業務patch／私人任務payload；去敏索引不證供應商留存或事件已清除。
 
-本輪重新讀PCS main `61a9c99f279882eee8c10d3a359fbd47a526294d`、完整tree、21branches、24all PR及21份必要文件；無open PR。三類權限、自主治理、原窗口、原紀錄、唯一owner、指定備援／恢復、證據判讀及資料交接有可核對的正式來源。
+## 3. 四類驗收與交付狀態
 
-可見來源未找到V3.0／WorkMode完整已核准候選，記 `NOT_FOUND_IN_OBSERVED_REFS`，不宣稱未提供私人空間不存在。完整六分法及WorkMode統一入口按本次13點方向補公司候選；13點文件落點均齊備，但「與未取得V3完整原件完全一致」仍NOT_VERIFIED，不以文件PASS補認該來源或Runtime。
+| 報告欄位 | 本輪判定 | 實際證明界線 |
+| --- | --- | --- |
+| MANAGEMENT_DIRECTION_APPROVED | 已成立 | 本對話12選項及本機文書範圍，非正式Head核准／工具grant。 |
+| LOCAL_PREPARATION | PARTIAL | 可得的治理候選、設計、清冊與準備材料已完成；真配置、完整V3、正式號／資格／平台等原證未全取得。 |
+| UPSTREAM_ALIGNMENT | NOT_VERIFIED | 已觀測來源增量與責任對齊完成；完整V3及條件效力／過渡與歷史缺證未全證。 |
+| 本機文件驗證 | 以原始驗證及C節結果為準 | 結構／原Blob保留與文件拒絕／交接規則，不是實際Grok行為。 |
+| 本機獨立技術覆核 | 以本輪兩份固定Head報告及最終外部讀回為準 | reviewer未撰寫實作；報告加入後的最終Head只對未改核心及報告納入範圍再讀回，不聲稱新Runtime。 |
+| FORMAL_GATE | NOT_VERIFIED | 缺適用正式角色／工具資格、原始輸入隔離與精確Head正式COMMENT，不由本機peer補PASS。 |
+| RUNTIME | NOT_VERIFIED／NOT_RUN | 載體/ACL/拒絕/去重/備援/交還/回覆及A/B均未執行。 |
+| RELEASE_READINESS | NOT_READY_FOR_CHAIRMAN_REVIEW | 適用原件、正式號、平台、正式Gate／精確Head與發布程序仍缺；不將「可讀此候選」冒READY。 |
+| 正式效力 | NOT_EFFECTIVE | Company Brain V2與Stage7制度尚未正式生效，實際Codex移轉未核准／未執行。 |
 
-PCS私人自驗／每週抽查及私人Task ID不移植公司，不改公司獨立QA／SECURITY硬Gate、十二態或XS/XKS程序；私人半天失聯條件不變全公司自動接手。正式／Approved未Active／Draft／Runtime分層，角色卡只引用集中權威。
+這些是交付欄位，不新增正式任務生命週期狀態；四種驗收PASS不可相互代替。本機覆核工具／子代理使用限本輪user已准文件技術範圍，不自授公司永久QA／SECURITY Codex資格。
 
-## 4. 共用治理、漂移與未解衝突
+## 4. 尚需原證、授權或原權責處理的事項
 
-四共用來源庫main固定SHA均與起讀相同。PR104、PR105在獨立覆核期間Head有變；原及新Head、真Tree、時間序列與相同治理Blob已重新讀回。最新觀測104 `ad54cd166ccfbf86b6e40ebe941230531516b12a`、105 `5ddbad416c532513c452b44611a8c1538b537746`，仍open／Draft／未Merge；不依PR body殘留舊Head或舊評論推認新Head已審。
+目前沒有新增組織設計或管理方向取捨，故不另開董事長A/B/C選擇。後續先提供V3完整核准原件、原DEVELOPER實際scope與資源配置、既有Bot/Agent有效授權、GM原案／正式號、有效平台基線及適格覆核證據；未取得前不請空白scope核准或虛構Runtime PASS。
 
-共用來源研究僅讀Tree／Blob metadata及必要治理正文；獨立QA查來源漂移時曾收到compare API含業務patch的回應，隨即停止擴讀，交付的scratch證據已去除業務patch／實值，未帶入公司候選庫。交付去敏不代表原工具回應或來源事件已被清除／結案；本輪不重取該業務payload。SEC104-001、HIGH、法律／契約／分發／發布hold仍在；DEC0012歷史雙覆核缺證、DOC0077殘留metadata及過渡、正式角色工具適用、新XS程序／XK-DOC配號、Bot映射等未解清單均留待原權責及董事長裁定。
+需要另案執行時，再由原權責依具體精確版本處理：實際Codex個別移轉及必要權威更新、正式建單／配號與遠端保存／PR、正式精確Head核准及發布、或經原來源權責補證後仍無法判定的規範衝突。安全、法律、契約及發布hold只由原Owner依原解除流程處理，本案不代接受風險。
 
-本輪本機獨立覆核已獲授權，不再請示同一事項；正式Company Gate不由本機文件模擬取代。不新增Docker、獨立OS或其他現行規範未明文的通用Gate；也不只因共享工具另開對話就宣稱實體ACL隔離或正式工具例外已成立。
-
-## 5. 最終結論與正式發布準備
-
-- 本輪作者文件驗收：17角色×8＝136項邊界、17逐角正常／拒絕情境、原20＋新增16＝36項文件情境，結果見固定版本報告；本機獨立QA／SECURITY另依原始證據判定。
-- 本機工作完成後仍只是完整制度候選；正式QA／SECURITY Gate無適用證據即NOT_VERIFIED，不能把文件模擬、角色卡、舊評論或作者自測改填正式PASS。
-- `READY_FOR_CHAIRMAN_REVIEW`尚未標記；正式發布NOT_READY，具體缺件不是重新設計組織，而是V3原件、GM配號、正式工具／角色覆核、精確Head與平台及後續正式流程證據。
-- 本次無Push、遠端PR、Merge、其他Repository修改、正式Bot／帳號／工具權限異動、Codex遷移、部署／恢復CI/CD或Git歷史改寫。新增現金支出NT$0；既有訂閱實際帳務與總人時UNKNOWN，不捏造零成本。
-
-最終Commit／Tree、全部本輪變更檔案、完整patch及壓縮包Hash另由外部證據檔提供；包含兩份報告後的最終Head由原獨立評閱者再做外部讀回確認，避免報告包含自身SHA的循環。
+本輪新增現金NT$0；既有模型實際帳務UNKNOWN。沒有他庫修改、Push／遠端PR／Merge、Bot／工具／帳號／憑證異動、實際Codex移轉、Runtime、部署／恢復CI、改Git歷史或解除hold。缺證只停止相依操作，無關已授權本機文書已繼續完成。

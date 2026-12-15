@@ -2,29 +2,44 @@
 status: pending
 candidate_id: CB-ARCH-002/VALIDATION
 kind: document
-title: CB002本輪文件驗證原始紀錄
-version: 2.0-alignment-candidate
+title: CB003治理候選必要文件驗證紀錄
+version: 3.0-impact-validation-candidate
+basis_commit: 25d8c063354ef67e2aebc39171a861d0ab3e39fa
 ---
 
-# 本輪驗證原始紀錄
+# CB-ARCH-003｜作者必要文件驗證紀錄
 
-方法：讀當前本機產物、精確基線Git物件與原始遠端讀回，Python結構／位元組／來源Ref與本地連結檢查、完整Base差異檢查。未執行Runtime、工程Build／SCA／E2E、外發、部署、平台ACL操作或他庫寫回。作者自測不是獨立覆核。
+基準Commit `25d8c063354ef67e2aebc39171a861d0ab3e39fa`／Tree `8043ed7050912e51425d2c465115d3b98d9e88ce`。原CB002驗證與固定Head本機獨立報告留在該Git版本及既存外部讀回，未改原候選或原ZIP／evidence／董事長決策單。此檔沿原位置更新本輪log；作者檢查不代獨立覆核、正式Gate或Runtime。
 
-| 檢查 | 實際結果與範圍 |
+## 1. 方法與原始證據
+
+只讀精確基線Git物件、原ZIP／manifest、當前實作檔及必要來源增量；Python使用表格解析、位元組／Git Blob／SHA256與必要路徑檢查。原始腳本 `/workspace/scratch/cb003_validate.py`、輸出 `/workspace/scratch/cb003-author-validation.json`，最終對固定Head再讀回並附外部交付證據。本機URI只作本環境定位，未聲稱遠端持久。
+
+預檢初次腳本只用glob掃03_SKILLS第一層，得到0而AssertionError，未據此宣稱成功；依實際子目錄改為遞迴路徑與完整相對path後重跑通過。此為驗證腳本修正，未改Skill或刪要求。新增文件先stage後檢查完整base差異，最終以實際Commit再核；不只驗工作樹已追蹤差異。
+
+## 2. 已執行結構與保留檢查
+
+| 檢查 | 本輪實際結果與證據界線 |
 | --- | --- |
-| 精確起點 | 62e115833d0cbf47721bc999f78fb201fa827cae／Tree3c884711dd06635fc90752c94dbd71f6d061cac9 |
-| 17角色契約 | 17×16欄順序正確；每卡刪去本輪唯一備援補段後與起點逐位元組相同，未變Ownership／原工具權 |
-| 組織與歷史保留 | ORG_AND_RACI、EMPLOYEE_SKILL_MATRIX、LEGACY_ROLE_MIGRATION、原20驗收報告及15Skill正文均與起點位元組相同 |
-| RACI | 實際44列，A／R單一有效角色，17角色均至少一次R |
-| 角色邊界 | 17列各8維，136個文件判定；17逐角負例另核對原單／備援／停手，不是Runtime |
-| 治理追溯 | G01–G13共13列；來源path／Commit／Blob／適用角色／落點／案例ID具備；V3完整原件仍NOT_FOUND |
-| 文件情境 | A01–20＋B01–16共36；文件PASS，Runtime36/36 NOT_VERIFIED；標記存在檢查只為輔助，實質負例由獨立評閱另驗 |
-| 原始來源 | 本輪21私人原文索引及共用25必要Blob重讀；來源快照去敏不冒原blob位元組；不搬敏感明細 |
-| 來源漂移修正 | 初讀10426c03／10563842→最新ad54／5ddbad；正式來源未變、治理blob未變。初輪Ref JSON淺拷貝覆蓋歷史值由獨立QA發現，已修分離並以4項斷言重驗 |
-| 預檢章序修正 | §8.1曾追加在§9後，獨立QA指出後移回§8內；不改治理含義 |
-| 預檢案例補強 | B16原只指需求，已改COMMON§5–6及待決D05實作來源，避免需求自證；B10將Knowledge泛稱改為未核對Knowledge，避免排除有效正式知識 |
-| 讀取範圍誠實修正 | QA指出交付§4全隊只查metadata過廣：QA曾收compare含業務patch，已停止擴讀且去敏交付，與共用來源研究僅查metadata分開；不宣稱原工具回應或原事件已清除 |
-| 全庫本地連結 | 檢查525筆；缺失0筆；兩份獨立報告已組裝，無待產出連結 |
-| Git差異 | `git diff --check 62e115833d0cbf47721bc999f78fb201fa827cae` 全範圍exit0；凍結前已stage新增文件，提交後再對Base→Head實際物件重驗 |
+| 起點／原件 | 原25 Commit／Tree存在；ZIP CRC及102snapshot檔逐byte與Git相同，原evidence39變更Blob／bytes／SHA256、原三artifact Hash均吻合；不是快照重造Commit。 |
+| 17×16角色 | 17卡集合、連續1–16節、逐byte與25相同；未新增／修改角色制度或操作權。 |
+| 組織／RACI／協作 | ORG_AND_RACI、ROLE_COLLABORATION_MATRIX、EMPLOYEE_SKILL_MATRIX逐byte保留；44列每列單一有效A/R，17角至少一R，四中心不增主管。 |
+| 15Skill／19legacy | 15個子目錄Skill正文與映射不變；遷移§2–4及19歷史碼表逐byte保留，不改歷史工單。 |
+| 136邊界／17負例 | 17×8矩陣與17角色負例原表逐行保留；136舊文件結果未重稱為新Runtime。變更依賴另做影響回歸。 |
+| 原36／本輪12情境 | A01–20/B01–16原36表逐行保留且標CB002歷史界線；C01–12對本輪決議／Codex／OPS／載體／Stage7／來源／配號／hold／Token／驗收分離作實文對照。C表為作者文件規則判定，不是向Bot送合成請求。 |
+| 13追溯／私人原證 | 原G01–G13同一表新增增量欄；Ledger原21sources／13點資料物件保留。私人0正文增量，21Blob/branches/PR收據見來源Ref。V3全文仍未取得。 |
+| Codex候選 | 原／新12維，兩獨立authorization候選各12維；activation=false、實際移轉未准；union含legacy，容量另驗legacy全部已配／已用／預留，不把未知上限填數字或忽略身份／帳號限制。 |
+| OPS／載體 | OPS26唯一ID、六承接角色；操作列只準備／核對；17角色10欄清冊含102實體欄位NOT_VERIFIED。10個OC fixture全NOT_RUN。 |
+| Stage7／Token | Stage0–6整段prefix與25相同；Stage7七分類及原合約停止線；AI_SYSTEM_OPS原§一–三保留，追加10項規劃、既有材料Hash，未執行Prompt/Runtime/cache/模型變更。 |
+| 12已准方向 | D01–D05=B，U01–U06=A，U07=B；每行來源、排除／Owner／原證／生效條件齊，非正式PR Head核准。 |
+| 六庫最新／歷史 | Ref JSON top為本輪6庫；歷史snapshot與25原JSON完全相等，非淺拷貝覆寫。最新xplore064c8fd與明文保留d297正式版本分開，真Merge不補效力。 |
+| JSON／本機連結 | 預凍結118項斷言全部PASS，584本機Markdown路徑可定位／缺失0；只驗路徑，不冒稱瀏覽器anchor／遠端可讀。最終數量另依完整固定Head讀回。 |
+| Git範圍 | 完整base→新候選的diff --check及新增文件納入情況在凍結／最終讀回記錄；原25為新Commit祖先，不amend／rebase／Force Push。 |
 
-本輪初次驗收腳本因scratch路徑變數未宣告exit1；角色矩陣檢查初版用全行PASS字串計數，將「代PASS」也計入而AssertionError，已改為解析8個結果欄位。兩次均未據失敗回報成功，修正後重跑。預檢文件生成中的缺連結不是最終PASS，組裝後重驗。最終本機獨立QA／SECURITY須對固定Head自己取證；正式Gate與Runtime均不能從此作者log補PASS。
+## 3. 語義影響回歸與獨立覆核
+
+C01–12的合成輸入、預期接收／拒絕／待驗與實文出處集中於 [驗收C節](CB002_ACCEPTANCE_RESULTS.md)，不在本log重複一張判定表。核心判準為：管理設計不轉grant；舊新總scope及容量守恆；OPS高風險操作不整包繼承；能力／state不當有效scope；Stage7未提前生效；pending／Merge／精確Head評論分列；原Owner hold不由去敏或文書PASS解除；Token不跳必要原文／驗收／核准；本機peer不升正式Gate。
+
+非作者QA／SECURITY對固定候選Head親自讀實文／源／原檢查證據，實際發現及修正重驗各自記 [QA](CB002_INDEPENDENT_QA.md)、[SECURITY](CB002_INDEPENDENT_SECURITY.md)。本log不代它們預填PASS；正式資格、原執行證據或精確Head正式評論缺證即NOT_VERIFIED。不建立未明文OS／Docker通用Gate。
+
+無Grok／Bot／ACL／送達／去重／備援／DLP／外寄／建單／部署／Token A/B實測，`runtime_runs=0`；未跑工程build/SCA/E2E或碰正式資料庫。本輪必要檢查只對治理文件及受影響規則，沒有降低原工程門檻或把未跑項目當PASS。

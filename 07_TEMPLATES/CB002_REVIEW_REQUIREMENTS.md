@@ -2,21 +2,26 @@
 status: pending
 candidate_id: CB-ARCH-002/REVIEW-REQUIREMENTS
 kind: document
-title: CB002獨立覆核凍結需求
-version: 2.0-alignment-candidate
+title: CB003管理決議與治理驗收凍結需求
+version: 3.0-preparation-candidate
+basis_commit: 25d8c063354ef67e2aebc39171a861d0ab3e39fa
 ---
 
-# 獨立覆核凍結需求
+# CB-ARCH-003獨立覆核輸入
 
-本檔整理本次董事長CB-ARCH-002交辦作文件驗證需求，不是新增正式公司規則，不授權Runtime／工具。使用者訊息為原要求；此檔Git Blob僅固定本次審閱包，不能當私人V3正式來源。
+本檔固定本輪使用者CB-ARCH-003 §01–17的驗收需求，不是新公司規則、正式資格或工具授權。12方向的來源、範圍、排除、Owner、缺證與生效條件以既有 [受控決議紀錄](../00_CHARTER/CB002_DECISIONS_AND_RELEASE_READINESS.md) §1–2為單一記錄，不再選A/B/C。原CB002需求及覆核歷史保留在固定25d8c063 Git版本。
 
-- 起點精確62e115833d0cbf47721bc999f78fb201fa827cae。保留17角色、4職能中心、44RACI、15Skill及19歷史角色相容；不重新設計或新增角色。
-- 重讀私人最新正式及可取得V3核准候選；不可虛構未取得來源。13點逐項追溯來源／SHA／適用角色／位置／驗收，缺漏最小文件修復。
-- G01單一權威；G02三類行為權限；G03既有授權內自主不重複請示；G04單一原對話整合回覆；G05重要節點回原紀錄；G06單一任務唯一執行owner；G07備援接手及原主責恢復；G08證據來源可信度；G09 Role／Skill／Bot／Tool／Knowledge／State分離；G10跨域資料隔離及正式交接；G11 WorkMode統一入口非操作權；G12無重單／平行看板／不必要Gate；G13正式／候選／Runtime狀態分離。
-- 重新唯讀確認xplore、BASE、UPMS、ADM及適用候選。ARCH架構、PLATFORM共用實作、PRODUCT_ENGINEER產品整合、PRODUCT_MANAGER需求、PROJECT_MANAGER協調、DEVOPS環境／發布、QA／SECURITY獨立判定，不擴工程／工具／發布權。
-- 逐角色確認唯一主責、無重責／真空、可直接／須批／非本角、Input／Output／停止／備援／回報、無循環／雙指揮、最小權與獨立性、沿原工單／歷史、正確正式治理來源。
-- 保留原20情境且本輪重新核對，另補新版行為情境；文檔推演不是Grok Runtime實測。
-- 本次已核准本機候選獨立文件品質及安全覆核；reviewer不得為原文件作者。固定完整Head／Tree，以需求、實際產出及原始log為證，不以作者自評為證。無法滿足正式Gate適用條件就NOT_VERIFIED，不用模擬補正式PASS，也不自設未明文OS／Docker要求。
-- 核對GM XS/XKS程序不冒配；董事長待決至少DEVELOPER Codex遷移、OPS拆權、17Role與Bot映射、Stage7、正式PR／Gate／精確Head核准。
-- 只改company-brain本機文件，新增支出NT$0；不改其他repo、不Push/遠端PR/Merge、不增改正式Bot、不變工具／帳號權、不遷Codex、不部署／恢復CI，不降既有品質／安全門檻。
-- 所有適用治理要求通過才READY_FOR_CHAIRMAN_REVIEW；不宣告正式生效。缺證及不在本輪授權內的發布前提分列，不能用「待董事長審閱」字樣掩蓋未通Gate。
+- 基準 `25d8c063354ef67e2aebc39171a861d0ab3e39fa`／Tree `8043ed7050912e51425d2c465115d3b98d9e88ce`：原候選／ZIP／manifest／決策單Hash核驗，不重生成成果、不重寫歷史；新改動另建本機Commit。
+- 保留17角色／4中心／17×16契約／44RACI／15Skill／19legacy／136邊界／13點／36情境及原固定Head本機QA/SECURITY證據；只回歸實際變動與影響範圍，未變項以原Blob保留證據。
+- D01-B：逐12維度與兩份獨立非生效授權候選、總scope／席次／並行／額度／帳號／repo不擴，舊新同授權不重啟；scope未知不得給值或實際移轉。
+- D02-B：OPS六角色逐動作、原Owner／現有資格／核准／原證，文書／協調／操作分列；付款／簽署／資金／部署CI／正式DB／權威寫入不整包繼承，存量保留原具權者。
+- D03-B/U06-A：17角Role／history／真BotID／帳號／能力／grant／狀態／備援／原證／未驗；無原證NOT_VERIFIED，不把Codex工作環境或state名冊當正式Bot。
+- U01-A/U03-A：六庫最新SHA／真Tree／正文Blob與效力／核准分列；沿13點只做增量。V3完整原件未得即NOT_VERIFIED；DOC0077／DEC0012真Merge不補歷史PASS、不自裁衝突、不搬他庫資料。
+- D04-B：Stage7七類方向已准但制度未生效，不新狀態／排程／24x7／免費承諾，保留Stage0–6與有效合約、保固及原有節點義務。
+- D05-B/U04-A/U05-A：先GM原案／正式號，不冒配；本輪只整理正式範圍、分支、PR經手、Checks／保護或有效有限補償、資格、固定Head、董事長精確Head、當時有效Merge策略、生效讀回與持久化狀態。no-remote，不預填正式PASS。
+- U07-B：逐hold原Owner／範圍／依據／處置／解除條件／原證及缺證去敏索引；不解除、降級、接受殘留、撤憑證、清史或將hold擴成無關文書禁令。
+- Token相容性只沿既有AI-OPT規劃：十項按需／原紀錄／結構化交接與A/B等，不建第二正式契約、不省mandatory／驗收／核准／安全原證；宿主能力及省率不假驗，不實作Prompt／Runtime／排程。
+- 非作者、可授權範圍的本機文件／技術peer各自固定Head，親自取需求／實文／原始檢查證據；不得只靠作者宣稱。正式資格／原始執行／精確Head評論缺證即NOT_VERIFIED，不自設OS/Docker等無來源通用Gate。
+- 新增現金NT$0；只改company本機治理候選及必要證據，不改其他Repo、不Push/PR/Merge/ForcePush/重寫歷史、不改Bot/工具/帳號/憑證、不部署/恢復CI或解除hold、不宣告制度生效。
+
+交付欄位須分列MANAGEMENT_DIRECTION_APPROVED、LOCAL_PREPARATION、UPSTREAM_ALIGNMENT、FORMAL_GATE、RUNTIME、RELEASE_READINESS。方向核准不等正式Head核准；文件PASS、本機peerPASS、正式Gate、Runtime各自限定範圍。
