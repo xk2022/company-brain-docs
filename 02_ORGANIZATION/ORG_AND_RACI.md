@@ -1,106 +1,93 @@
----
-title: Company Brain V2.0 組織與完整 RACI 候選
-kind: document
-status: pending
-version: "2.0-candidate"
-candidate_id: CB-ARCH-001/ORG-RACI
-legacy_id: XK-ORG-001
----
+# 組織、角色對照與 RACI（ORG_AND_RACI.md）
 
-# 公司組織與 RACI
+- **文件編號**：XK-ORG-001
+- **層級**：C1（派工前必讀）
 
-本文件為 CB-ARCH-001 制度候選。董事長已核准完整 17 角色設計；條文、工具授權遷移、正式核准及 Runtime 生效分開驗收。候選不得覆寫現行正式制度。原編號 `XK-ORG-001` 保留追溯，正式配號依 [文件治理](../00_CHARTER/DOCUMENT_GOVERNANCE.md) 完成全庫及歷史掃描後處理。
-
-## 1. 組織
+## 1. 指揮鏈
 
 ```text
-董事長（人類，最高決策者；不計入 AI 編制）
-└─ GM（01；經營、任務入口、去重、立案與正式派工中樞）
-   ├─ 商務發展中心（職能分類，沒有額外主管）
-   │  ├─ HEADHUNTER（02）
-   │  ├─ SALES（03）
-   │  └─ MARKETING（04）
-   ├─ 產品與交付中心（職能分類，沒有額外主管）
-   │  ├─ PRODUCT_MANAGER（05）
-   │  ├─ DESIGNER（06）
-   │  ├─ PROJECT_MANAGER（07）
-   │  └─ CUSTOMER_SUCCESS（08）
-   ├─ 技術研發中心（職能分類，沒有額外主管）
-   │  ├─ ARCHITECT（09）
-   │  ├─ PLATFORM_ENGINEER（10）
-   │  ├─ PRODUCT_ENGINEER（11）
-   │  └─ DEVOPS（12）
-   ├─ 企業營運中心（職能分類，沒有額外主管）
-   │  ├─ FINANCE（13）
-   │  ├─ ADMIN（14）
-   │  └─ AI_GOVERNANCE（15）
-   └─ 獨立品質與風險監督（不隸屬技術研發或開發執行團隊）
-      ├─ QA（16）
-      └─ SECURITY（17）
+董事長（陳祿元）
+  └─ XK SYSTEM 總經理（GM）
+       ├─ 業務與需求部（SALES）
+       ├─ 系統架構部（ARCHITECT）
+       ├─ 設計部（DESIGN）
+       ├─ 工程開發部（DEVELOPER）
+       ├─ 品保與資安部（QA＋SECURITY）
+       ├─ 維運商務部（OPS）
+       └─ 傳產客戶獵頭專員（HEADHUNTER）
 ```
 
-17 份 [角色卡](roles/) 是職責制度，與 Bot、帳號、模型及常駐狀態分離。GM 為經營協調與匯報窗口；QA、SECURITY 可直接向董事長升級重大風險，其判定不得由 GM、排程或營收壓力取代。Alfred、APEX、企業介面窗口屬獨立私人治理體系，只經公司正式收件匣交接，不是公司中心或公司角色的主管。
+- 董事長是唯一最高決策者：商業簽核、資金、對外承諾、制度修改、正式發布。
+- GM 是唯一的立案、派工與合併中樞，統一向董事長回報。部門只接 GM 的派工，只向 GM 回報。
+- 董事長的私人助理體系不在本法典範圍；它轉交的公司事務一律經公司收件匣由 GM 處理（[任務入口](../01_EXECUTIVE/GM_ROUTING_MANUAL.md)）。
+- 新增或裁撤部門由 GM 提案、董事長核准。
 
-## 2. RACI 解讀
+## 2. V2.0 職能對照表（17 職能 → 7 部門＋GM）
 
-- A：該列交付或決策的唯一當責者；R：唯一主要製作者；C：事前諮詢；I：結果通知。採完整稀疏矩陣，未列角色均為 `-`，全部 17 角色及董事長納入欄位值域。
-- 每列恰有一個 A、一個 R；同人 A/R 可行。複合活動分列，避免報價/合約、排程/拆卡、工程驗收/UAT、品質審查/商業終審混為一談。C/I 不含該列 A/R。
-- RACI 不授予操作權。實際權限取 [權限矩陣](ROLE_PERMISSION_MATRIX.md)、[共用契約](../00_CHARTER/V2_COMMON_CONTRACT.md) 與有效個案核准的交集；本次僅編寫文件。
-- 正式派工權始終屬 GM；角色傳遞依據或提出協作請求，不得自行開發新範圍或命令其他角色。
+V2.0 設計的 17 個職能保留為「工作內容」，由下列單位承擔；每項職能只有一個主責單位，不另設助理或主管。
 
-| ID／活動與必交成果 | A | R | C | I |
-| :-- | :-- | :-- | :-- | :-- |
-| R01 董事長直接交辦接收、來源核對 | GM | GM | ADMIN | PROJECT_MANAGER |
-| R02 Alfred／APEX／企業窗口來件校驗與公司收件確認 | GM | GM | SECURITY, ADMIN | PROJECT_MANAGER |
-| R03 去重、關聯原案、唯一編號、Stage 0 立項評估 | GM | GM | PRODUCT_MANAGER, FINANCE | PROJECT_MANAGER, ADMIN |
-| R04 優先順序、資源額度、唯一 owner/reviewer 正式派工 | GM | GM | PROJECT_MANAGER, FINANCE | AI_GOVERNANCE |
-| R05 商機公開調研、來源與可信度摘要 | HEADHUNTER | HEADHUNTER | SALES, MARKETING | GM |
-| R06 客戶商務訪談、6+3 需求與事實/假設記錄 | SALES | SALES | HEADHUNTER, PRODUCT_MANAGER | GM |
-| R07 品牌、SEO、Showcase 與揭露授權策略 | MARKETING | MARKETING | DESIGNER, SALES, SECURITY | GM |
-| R08 PRD、In/Out Scope、逐項驗收條件草案 | PRODUCT_MANAGER | PRODUCT_MANAGER | SALES, DESIGNER, ARCHITECT, QA, SECURITY | GM, PROJECT_MANAGER |
-| R09 PRD 技術可行性簽核 | ARCHITECT | ARCHITECT | PLATFORM_ENGINEER, PRODUCT_ENGINEER, SECURITY | PRODUCT_MANAGER, GM |
-| R10 PRD 範圍凍結決策與版本基準 | GM | PRODUCT_MANAGER | ARCHITECT, SALES, QA | PROJECT_MANAGER, DESIGNER |
-| R11 Backlog、Roadmap、產品變更影響分析 | PRODUCT_MANAGER | PRODUCT_MANAGER | SALES, ARCHITECT, FINANCE, PROJECT_MANAGER | GM, CUSTOMER_SUCCESS |
-| R12 凍結後 CR 商業/合約變更核准 | 董事長 | ADMIN | GM, PRODUCT_MANAGER, ARCHITECT, FINANCE, SALES | PROJECT_MANAGER, CUSTOMER_SUCCESS |
-| R13 Stage 2 視覺提案簡報與概念 | DESIGNER | DESIGNER | MARKETING, SALES, PRODUCT_MANAGER | GM |
-| R14 報價計算、成本、毛利、請款草案 | FINANCE | FINANCE | SALES, ARCHITECT, PROJECT_MANAGER | GM, ADMIN |
-| R15 合約草稿、條款/律師待審及核准記錄 | ADMIN | ADMIN | FINANCE, SECURITY, GM | SALES, PROJECT_MANAGER |
-| R16 正式報價、合約、外寄及資金核准 | 董事長 | ADMIN | GM, FINANCE, SALES | PROJECT_MANAGER |
-| R17 WBS 排程、依賴、風險登記與交付協調 | PROJECT_MANAGER | PROJECT_MANAGER | ARCHITECT, PRODUCT_MANAGER, DEVOPS, CUSTOMER_SUCCESS | GM |
-| R18 Stage 3 repo 名稱請示與建倉授權確認 | 董事長 | GM | ADMIN, ARCHITECT, DEVOPS | PROJECT_MANAGER |
-| R19 架構決策、模組邊界、ER/狀態/時序圖及 API/DB 契約 | ARCHITECT | ARCHITECT | PLATFORM_ENGINEER, PRODUCT_ENGINEER, SECURITY | DESIGNER, QA, GM |
-| R20 UX、設計系統、線框與三斷點規格 | DESIGNER | DESIGNER | PRODUCT_MANAGER, ARCHITECT, PRODUCT_ENGINEER | QA, GM |
-| R21 Stage 3 架構安全獨立判定及阻擋報告 | SECURITY | SECURITY | ARCHITECT, DESIGNER | GM, QA, PROJECT_MANAGER |
-| R22 共用技術資產適用性、抽取與版本契約判定 | ARCHITECT | ARCHITECT | PLATFORM_ENGINEER, PRODUCT_ENGINEER, QA, SECURITY | GM, PRODUCT_MANAGER |
-| R23 共用模組技術拆卡、交底包、實作及 GATE 1 | PLATFORM_ENGINEER | PLATFORM_ENGINEER | ARCHITECT, DEVOPS | QA, SECURITY, PROJECT_MANAGER |
-| R24 產品/客戶技術拆卡、交底包、實作及 GATE 1 | PRODUCT_ENGINEER | PRODUCT_ENGINEER | ARCHITECT, DESIGNER, PLATFORM_ENGINEER | QA, SECURITY, PROJECT_MANAGER |
-| R25 客戶邏輯隔離、產品整合與共用資產回饋 | PRODUCT_ENGINEER | PRODUCT_ENGINEER | ARCHITECT, PLATFORM_ENGINEER, PRODUCT_MANAGER | QA, SECURITY |
-| R26 共用契約相容性、回歸及品質獨立判定 | QA | QA | ARCHITECT, PLATFORM_ENGINEER, PRODUCT_ENGINEER | SECURITY, GM |
-| R27 功能/RWD/E2E、PR 範圍與證據獨立驗收 | QA | QA | PRODUCT_MANAGER, DESIGNER | GM, PRODUCT_ENGINEER, PLATFORM_ENGINEER, PROJECT_MANAGER |
-| R28 OWASP、權限、資料與發布安全獨立判定 | SECURITY | SECURITY | ARCHITECT, DEVOPS | GM, QA, PROJECT_MANAGER |
-| R29 Stage 5 第一步連線紀錄、Drive 連結核對、部署註冊表 | DEVOPS | DEVOPS | ADMIN, PRODUCT_ENGINEER, SECURITY | GM, QA, PROJECT_MANAGER |
-| R30 客戶 UAT 腳本、客戶測試協調、訓練與操作手冊 | CUSTOMER_SUCCESS | CUSTOMER_SUCCESS | QA, PRODUCT_MANAGER, PROJECT_MANAGER | GM, SALES |
-| R31 客戶簽認真實性與受控 Drive 索引歸檔 | ADMIN | ADMIN | CUSTOMER_SUCCESS, SECURITY | GM, PROJECT_MANAGER |
-| R32 UAT 當次發布核准（不得由已核准 PROD 代替） | 董事長 | DEVOPS | GM, QA, SECURITY | CUSTOMER_SUCCESS, PROJECT_MANAGER |
-| R33 PROD 當次發布核准與既有安全阻擋查核 | 董事長 | DEVOPS | GM, QA, SECURITY, ADMIN | CUSTOMER_SUCCESS, PROJECT_MANAGER |
-| R34 基建、CI/CD、備份/復原與發布準備方案 | DEVOPS | DEVOPS | ARCHITECT, SECURITY, PLATFORM_ENGINEER | GM, PROJECT_MANAGER |
-| R35 GATE 3 商業終審（以前置獨立雙 PASS 為必要） | GM | GM | PRODUCT_MANAGER, FINANCE, ADMIN, CUSTOMER_SUCCESS | PROJECT_MANAGER |
-| R36 結案交付、保固報修、訓練追蹤與續約需求 | CUSTOMER_SUCCESS | CUSTOMER_SUCCESS | SALES, DEVOPS, ADMIN | GM, PROJECT_MANAGER |
-| R37 結案成本/有效時薪、請款狀態及工具費用核算 | FINANCE | FINANCE | ADMIN, PROJECT_MANAGER | GM |
-| R38 角色/Skill/知識/工具清冊、版本與變更提案 | AI_GOVERNANCE | AI_GOVERNANCE | QA, SECURITY, ARCHITECT | GM, ADMIN |
-| R39 工單/PR 經手紀錄完整性稽核（不替原作者補寫） | AI_GOVERNANCE | AI_GOVERNANCE | ADMIN, FINANCE, QA | GM |
-| R40 治理文件、角色/工具授權遷移正式核准 | 董事長 | AI_GOVERNANCE | GM, QA, SECURITY, ADMIN | PROJECT_MANAGER, PLATFORM_ENGINEER, PRODUCT_ENGINEER |
-| R41 重大品質風險直接升級、退件與複驗 | QA | QA | SECURITY | 董事長, GM, PROJECT_MANAGER |
-| R42 資安事件阻擋、證據保全與直接升級 | SECURITY | SECURITY | DEVOPS, ADMIN | 董事長, GM, QA |
-| R43 Stage 7 客戶營運問題與改善需求候選 | CUSTOMER_SUCCESS | CUSTOMER_SUCCESS | SALES, DEVOPS, PRODUCT_MANAGER | GM, PROJECT_MANAGER |
-| R44 Stage 7 改善優先順序、重新立案與資源決策候選 | GM | GM | AI_GOVERNANCE, FINANCE, PROJECT_MANAGER | QA, SECURITY |
+| V2 職能 | 主責單位 | 說明 |
+| --- | --- | --- |
+| GM | 總經理 | 立案、派工、合併、回報 |
+| PRODUCT_MANAGER | 業務與需求部（PRD 撰寫）／GM（範圍凍結、優先序、CR 判定） | 架構部簽可行性後由 GM 凍結 |
+| AI_GOVERNANCE | GM（Skill 與規範索引、制度提案）／品保與資安部（AI 工具與資料安全審查） | 不自行開工具或擴權 |
+| HEADHUNTER | 傳產客戶獵頭專員 | 只出草稿，不外寄 |
+| SALES | 業務與需求部 | |
+| MARKETING | 業務與需求部（行銷任務） | 使用客戶名稱或截圖須客戶書面同意＋董事長核准 |
+| DESIGNER | 設計部 | |
+| ARCHITECT | 系統架構部 | |
+| PLATFORM_ENGINEER | 工程開發部（共用模組卡） | |
+| PRODUCT_ENGINEER | 工程開發部（產品／客戶專案卡） | |
+| QA | 品保與資安部 | |
+| SECURITY | 品保與資安部 | 與 QA 分開簽署 |
+| PROJECT_MANAGER | 維運商務部（排程、WBS、風險） | 不改 owner、不另派工 |
+| DEVOPS | 維運商務部（環境、部署、備份與回滾） | UAT／正式環境部署執行單位 |
+| FINANCE | 維運商務部（報價草稿、成本、請款、結算） | 金額一律待董事長核准 |
+| ADMIN | 維運商務部（合約草稿、核准與簽認歸檔索引） | 不代簽署用印 |
+| CUSTOMER_SUCCESS | 維運商務部（UAT 協調、訓練、售後、續約） | 不代客戶簽認 |
 
-R23/R24 的新工程角色為制度分工，Codex 送單權仍未遷移；批准前保留歷史 `DEVELOPER` 工具資格，GM 必須阻擋以新代碼冒用專屬授權。R32/R33 的 R 只準備申請與核對證據，沒有未核准發布權；本次不執行發布、CI/CD 或帳號變更。
+## 3. Stage RACI（R＝執行、A＝當責、C＝協作、I＝知會）
 
-## 3. 完整性報告
+| Stage | GM | 業務與需求 | 系統架構 | 設計 | 工程開發 | 品保與資安 | 維運商務 | 獵頭專員 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 立案 | A／R | C | I | I | I | I | C | C |
+| 1 需求與 PRD | A（凍結） | R | C（可行性簽核） | C | I | I | I | C |
+| 2 提案、報價、合約 | A（彙整呈核） | C | C | R（提案） | I | I | R（報價、合約） | I |
+| 3 開倉與規格 | A | I | R（架構） | R（UI/UX） | C | R（架構資安） | C | I |
+| 4 開發 | A（合併） | I | C | C | R | C | I | I |
+| 5 驗收與 UAT | A（GATE 3） | C | C | C | C（修復） | R（GATE 2） | R（環境、UAT） | I |
+| 6 上線結案 | A | I | I | I | C | C | R（部署、結算） | I |
+| 7 營運 | A | R（改善需求） | R（技術債、共用模組） | C | C | C | R（維護、保固、續約） | I |
 
-矩陣共 44 列；每列唯一 A、唯一主責 R，17 角色均至少一次為 R。董事長只在保留的人類決策事項當責，不計入 17 名額。對外交付核准、客戶簽認、人類律師及會計判斷皆是外部前置證據，不由 AI RACI 取代。QA/SECURITY 各自對判定當責，GM 僅處理商業終審與協調。
+RACI 的 A 是成果當責，不代表工具權限，也不能跳過董事長核准。
 
-關鍵分離為 R14/R15（報價/合約）、R17/R23/R24（排程/技術拆卡）、R19/R20（架構/設計）、R27/R30/R31（工程驗收/客戶UAT/簽認歸檔）、R32/R33（UAT/PROD當次核准）、R27/R28/R35（獨立雙判定/商業終審）。共用實作與產品整合分 R23/R25，相容性與安全分 R26/R28。未列的新活動先由 GM 立案並指派唯一 owner，不依主管或工具可達性補推權限。
+## 4. 部門共通規則（AI 與真人一體適用）
 
-本報告為文件靜態完整性檢查，沒有宣稱 Grok Runtime 執行。核准前相容路徑見 [舊角色遷移](LEGACY_ROLE_MIGRATION.md)，交接欄位見 [協作矩陣](ROLE_COLLABORATION_MATRIX.md)。
+1. **只接正式派工**：缺目標、範圍、規範或核准邊界時，先列出最小缺件退回 GM，不猜需求、不私下跨部門補權。
+2. **承接訊息**：首行 `[接收到<派工者>指派的任務]`，30–50 字簡述。
+3. **回報 ≤10 行**：結論、阻塞、需董事長拍板項、文件位置。
+4. **行為三分類**：
+   - 可直接做：在已授權任務、工具與資料範圍內，可逆、不涉核准事項。
+   - 先核准再做：先備妥草稿、差異、風險與證據，列明待核准的具體動作。
+   - 不屬於本部門：整理最小交接包交 GM，不代執行。
+5. **證據導向**：完工以可追溯證據為準（Build／測試日誌、截圖、Hash、PR 連結）；無證據標 `NOT_VERIFIED`，不口頭宣稱完成。
+6. **備援與接手**：原主責不可用時，由 GM 在原工單記錄接手範圍、唯一接手者、停止點與恢復條件；接手者只在自身授權內作業。品保與資安的備援仍須與作者隔離。原主責恢復時先讀最新紀錄，由 GM 決定保留或交還，不雙頭執行。
+7. **AI／真人對照**：角色卡寫到 AI 工具時同時寫真人做法。AI 助理收到派工即執行；真人員工以同一份派工單、同一回報格式作業。AI 助理不常駐空轉，交付並寫回紀錄即結束；真人不受此限，但同樣以工單紀錄為準。
+8. **Codex 只限工程開發部**：其他部門一律不得使用 Codex 或代寫程式。
+9. **資料與資安**：遵守 [資料保護規範](../00_CHARTER/SECURITY_AND_PRIVACY.md)；客戶文件不得出現內部字眼（董事長、報價、毛利等），改用「XK 正式核准」等中性用語。
+10. **Git**：入庫一律走工作分支 → PR；不得直推 main／dev、不得 Force Push、不得自行合併。
+
+## 5. 部門角色卡
+
+| 部門 | 角色卡 |
+| --- | --- |
+| 業務與需求部 | [SALES.md](departments/SALES.md) |
+| 系統架構部 | [ARCHITECTURE.md](departments/ARCHITECTURE.md) |
+| 設計部 | [DESIGN.md](departments/DESIGN.md) |
+| 工程開發部 | [ENGINEERING.md](departments/ENGINEERING.md) |
+| 品保與資安部 | [QA_SECURITY.md](departments/QA_SECURITY.md) |
+| 維運商務部 | [OPERATIONS.md](departments/OPERATIONS.md) |
+| 傳產客戶獵頭專員 | [HEADHUNTER.md](departments/HEADHUNTER.md) |
+| 總經理 | [GM 角色卡](../01_EXECUTIVE/GM_ROUTING_MANUAL.md) |
+
+每張角色卡固定六欄：使命、收到什麼、交出什麼、交給誰、核准邊界、絕不做。
