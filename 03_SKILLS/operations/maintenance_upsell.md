@@ -1,9 +1,11 @@
 ---
-status: 待核准
+status: 已生效
+approved_on: "2026-12-16"
+approval_evidence: "董事長 2026-12-16 17:30（Asia/Taipei）逐份核准裁示，登記於 company-brain-docs 文件狀態核准 PR（doc/cb-status-ratify-20261216）"
 ---
 # 技能切片：售後保固維運與 9 個月續約追加銷售 (maintenance_upsell.md)
 
-> **狀態：待核准**【待董事長核准後執行】｜尚無董事長核准證據；待董事長確認或補登核准證據。
+> **狀態：已生效**｜核准日：2026-12-16｜證據：董事長 2026-12-16 17:30（Asia/Taipei）逐份核准裁示，登記於 company-brain-docs 文件狀態核准 PR（doc/cb-status-ratify-20261216）
 
 - **適用角色**：`OPS_AGENT`｜**商業目標**：將一次性建置客戶轉化為長期年度訂閱營收（MRR）
 
