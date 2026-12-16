@@ -1,4 +1,11 @@
+---
+status: 已生效
+approved_on: "2026-12-11"
+approval_evidence: "[PR #17 CHAIRMAN-APPROVED 28ee09d](https://github.com/xk2022/company-brain-docs/pull/17#issuecomment-7624654452)"
+---
 # 技能切片：獨立功能驗收、RWD 與 Code Review (functional_rwd_qa.md)
+
+> **狀態：已生效**｜核准日：2026-12-11｜證據：[PR #17 CHAIRMAN-APPROVED 28ee09d](https://github.com/xk2022/company-brain-docs/pull/17#issuecomment-7624654452)
 
 - **適用角色**：`QA_AGENT`｜**執行關卡**：Quality Gate L2（獨立審查）
 

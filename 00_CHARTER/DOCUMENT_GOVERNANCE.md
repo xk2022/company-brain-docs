@@ -1,4 +1,11 @@
+---
+status: 已生效
+approved_on: "2026-12-16"
+approval_evidence: "[PR #34 CHAIRMAN-APPROVED c88314c](https://github.com/xk2022/company-brain-docs/pull/34#issuecomment-7760534232)（總經理依董事長 2026-12-16 13:23 授權轉錄）"
+---
 # 文件層級優先順序與版本治理規範 (DOCUMENT_GOVERNANCE.md)
+
+> **狀態：已生效**｜核准日：2026-12-16｜證據：[PR #34 CHAIRMAN-APPROVED c88314c](https://github.com/xk2022/company-brain-docs/pull/34#issuecomment-7760534232)（總經理依董事長 2026-12-16 13:23 授權轉錄）
 
 - **文件編號**：XK-CHARTER-004
 - **層級**：C0（啟動必讀最高法典）
@@ -21,7 +28,7 @@
 
 ## 2. Git 分支管理與 Pull Request 修改規範 (XK-DOC-0046 v1.12／XK-DEC-0009)
 
-本倉庫（`company-brain-docs`）為純法典與規則庫，預設分支為 `main`，任何修改必須嚴格遵守以下流程：
+本倉庫（`company-brain-docs`）為組織運作手冊，預設分支為 `main`，任何修改必須嚴格遵守以下流程：
 
 1. **工作分支鐵律**：
    - 必須從最新 `main` 切出獨立工作分支，**嚴禁直接推送（Push）至 `main` 或 `dev`，嚴禁執行 `Force Push`**。
@@ -30,7 +37,7 @@
    - 每個 Pull Request 的本文（Description）最前面，**必須附上標準經手紀錄片段**（見 `07_TEMPLATES/HANDLING_RECORD_AND_PR.md`）。
    - **硬性門檻**：缺少經手紀錄片段的 PR，總經理不得驗收，也不得呈報董事長核准。
 3. **獨立覆核與合併**：
-   - 涉及技術或制度變更的 PR，必須經過獨立角色覆核（撰寫者不得覆核自己的 PR）。**單帳號（`xk2022`）下，獨立覆核以固定首行 PR COMMENT 為依據：`Reviewer: ROLE｜Head SHA｜PASS/FAIL｜GATE2 隔離`，不以 GitHub Approved 綠勾為依據；Head SHA 變動即須重新覆核**（`XK-DOC-0046 v1.12` §1.3）。最終由**董事長核准後，由總經理合併進 `main`**（全公司所有分支含純文件分支 `doc/*` 一律採**標準 Merge Commit（`--merge`）**合併進 `main`，保留完整分支合併軌跡，禁用 Squash Merge／Rebase；其他部門與助理一律不得合併；**董事長核准以 PR COMMENT `CHAIRMAN-APPROVED <SHA>` 記錄，`<SHA>` 須等於合併時的 PR Head SHA**）。
+   - 涉及技術或制度變更的 PR，必須經過獨立角色覆核（撰寫者不得覆核自己的 PR）。**單帳號（`xk2022`）下，獨立覆核以固定首行 PR COMMENT 為依據：`Reviewer: ROLE｜Head SHA｜PASS/FAIL｜GATE2 隔離`，不以 GitHub Approved 綠勾為依據；Head SHA 變動即須重新覆核**（`XK-DOC-0046 v1.12` §1.3）。最終由**董事長核准後，由總經理合併進 `main`**（全公司所有分支含純文件分支 `doc/*` 一律採**標準 Merge Commit（`--merge`）**合併進 `main`，保留完整分支合併軌跡，禁用 Squash Merge／Rebase；合併權依總部庫 [development-workflow.md §2.1](https://github.com/xk2022/xplore-kaleidoscope/blob/main/06_engineering/development-workflow.md)；**董事長核准以 PR COMMENT `CHAIRMAN-APPROVED <SHA>` 記錄，`<SHA>` 須等於合併時的 PR Head SHA**）。
 4. **三級寫入矩陣（`XK-DOC-0046 v1.12` §1.2，2026-12-11 董事長拍板）**：
    - **A 級**：`xplore-kaleidoscope/20_memory/**` 動態記憶區，授權 GM 直推 `main`（僅限 `20_memory/**`，不得夾帶 B 級檔案；既有凍結範圍如 `02_TASKS/legacy/` 非董事長另行裁示不得修改）。
    - **B 級**：`xplore-kaleidoscope` 內 `status: confirmed` 規範與 `10_decisions/`、本倉庫（`company-brain-docs`）全庫，一律 `doc/<XS或XKS編號>-<slug>` 分支 → PR → `main`，依上列第 3 點覆核與核准，**不再有直推例外**（2026-12-11 當日 9 筆 B 級直推（含 `ad6dfa6`、`0c486cf`、`ace7d98`）已由董事長追認，見 `XK-DEC-0009`）。
@@ -46,5 +53,5 @@
 
 1. **兩庫與專案倉分工 (`XK-DOC-0070 v1.1`)**：AI 部門派工與日常文件以 `company-brain-docs` 為準；開發準則與公司規範以 `xplore-kaleidoscope`（`status: confirmed`）為準；各案程式碼與客戶資料留在各自獨立專案 Repo。兩庫衝突時以 `xplore-kaleidoscope` 之 `confirmed` 文件為準，無法判定時標註「待確認」並請示董事長。
 2. **文件編號前綴規則 (`XK-DOC-0020`)**：所有正式文件之 `id` 必須符合正則 `^XK-(DOC|DEC|SVC|PRJ)-\d{4}$`，並與 `kind` 對應：`XK-DOC-` ＝ `document`（治理規範、SOP、技術與品牌指引）、`XK-DEC-` ＝ `decision`（正式決議紀錄）、`XK-SVC-` ＝ `service`（服務項目定義）、`XK-PRJ-` ＝ `project`（專案總覽）。配號前須掃描全庫（含歸檔與 Git 歷史）確認最大流水號，嚴禁重複使用；檔案搬移或更名時必須保留原 `id`。
-3. **YAML 標頭必填欄位 (`XK-DOC-0020` / `XK-DOC-0021`)**：新增或修訂之正式 Markdown 文件，檔首須有 YAML front matter，其中 **`id`** 與 **`status`** 為必填；`status` 僅限 `reference`、`pending`、`confirmed`（現行有效）及 `superseded`、`deprecated`、`archived`（排除檢索）。另依 `XK-DOC-0021`：`title`、`kind` 必填，`version` 於新正式文件必填，`status: confirmed` 時 `source` 必填。
+3. **YAML 標頭必填欄位 (`XK-DOC-0020` / `XK-DOC-0021`)**：新增或修訂之正式 Markdown 文件，檔首須有 YAML front matter，其中 **`id`** 與 **`status`** 為必填；`status` 僅限 `已生效`、`待核准`、`已封存`，並附 `approved_on`（核准日）與 `approval_evidence`（證據連結），寫法依總部庫 [metadata-schema.md §4](https://github.com/xk2022/xplore-kaleidoscope/blob/main/00_governance/metadata-schema.md)（董事長 2026-12-16 核定）。另依 `XK-DOC-0021`：`title`、`kind` 必填，`version` 於新正式文件必填，`status: confirmed` 時 `source` 必填。
 4. **現況註記【待董事長核准後執行】**：本倉庫現有文件仍沿用 `XK-CHARTER-NNN`、`XK-EXEC-NNN`、`XK-BIZ-NNN`、`XK-DEL-NNN` 等歷史編號，且尚無 YAML 標頭，與上列規則不符；是否統一改號並補標頭，待董事長確認後另案處理，本 PR 不變更既有文件編號。

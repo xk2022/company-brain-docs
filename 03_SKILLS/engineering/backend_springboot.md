@@ -1,4 +1,13 @@
+---
+status: 已生效
+approved_on: "2026-12-12"
+approval_evidence: "[PR #18 CHAIRMAN-APPROVED 402766b](https://github.com/xk2022/company-brain-docs/pull/18#issuecomment-7626682305)"
+---
 # 技能切片：Spring Boot 4.2.x 後端 API 與資料存取開發 (backend_springboot.md)
+
+> **狀態：已生效**｜核准日：2026-12-12｜證據：[PR #18 CHAIRMAN-APPROVED 402766b](https://github.com/xk2022/company-brain-docs/pull/18#issuecomment-7626682305)
+
+> **指標**：技術選型、技術公版與前端政策以總部庫 [architecture.md](https://github.com/xk2022/xplore-kaleidoscope/blob/main/06_engineering/architecture.md)（XK-DOC-0045）為準；本切片只寫做法。
 
 - **適用角色**：`DEVELOPER_AGENT`｜**配合架構**：Java 21 + Spring Boot 4.2.x
 

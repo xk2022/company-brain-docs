@@ -1,4 +1,11 @@
+---
+status: 已生效
+approved_on: "2026-12-12"
+approval_evidence: "[PR #21 CHAIRMAN-APPROVED 01c3bf5](https://github.com/xk2022/company-brain-docs/pull/21#issuecomment-7630401278)"
+---
 # 技能切片：OWASP 資安審查與敏感資料掃描 (owasp_security_audit.md)
+
+> **狀態：已生效**｜核准日：2026-12-12｜證據：[PR #21 CHAIRMAN-APPROVED 01c3bf5](https://github.com/xk2022/company-brain-docs/pull/21#issuecomment-7630401278)
 
 - **適用角色**：`SECURITY_AGENT`｜**執行關卡**：**Stage 3 架構安檢（必須製作）**、Quality Gate L2 & 上線前安檢
 - **Stage 3 必做標準模板**：`xk2022/xplore-kaleidoscope` `11_templates/stage3-security-mandatory-arch-audit-template.md`（實作檔依 R2 落於專案倉 `docs/`）

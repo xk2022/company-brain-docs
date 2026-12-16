@@ -1,4 +1,11 @@
+---
+status: 已生效
+approved_on: "2026-12-16"
+approval_evidence: "[PR #34 CHAIRMAN-APPROVED c88314c](https://github.com/xk2022/company-brain-docs/pull/34#issuecomment-7760534232)（總經理依董事長 2026-12-16 13:23 授權轉錄）"
+---
 # 任務派工與交接範本（TASK_HANDOFF.md）
+
+> **狀態：已生效**｜核准日：2026-12-16｜證據：[PR #34 CHAIRMAN-APPROVED c88314c](https://github.com/xk2022/company-brain-docs/pull/34#issuecomment-7760534232)（總經理依董事長 2026-12-16 13:23 授權轉錄）
 
 - **用途**：GM 派工給部門、部門之間經 GM 交接時使用。AI 助理與真人員工同一格式。
 - 正式工單 YAML 仍用 [TASK_AND_WORK_ORDER.yaml](TASK_AND_WORK_ORDER.yaml)；本頁是派工訊息與交接包的最小欄位。
@@ -17,6 +24,8 @@
 ```
 
 ## 2. 承接訊息（部門 → 自己的視窗或原派工管道）
+
+> **指標**：承接訊息格式屬全體 Bot 通用協作協定，以 PCS [protocols/communication.md](https://github.com/xk2022/personal-chief-of-staff/blob/main/protocols/communication.md) 為準；以下為範例，衝突時依 PCS。
 
 ```text
 [接收到<派工者>指派的任務]

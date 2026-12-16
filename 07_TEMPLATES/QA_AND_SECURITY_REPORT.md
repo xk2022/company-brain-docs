@@ -1,4 +1,11 @@
+---
+status: 已生效
+approved_on: "2026-12-12"
+approval_evidence: "[PR #22 CHAIRMAN-APPROVED 9d4c572](https://github.com/xk2022/company-brain-docs/pull/22#issuecomment-7642270895)"
+---
 # 獨立品質保證與資安審查報告 (QA_AND_SECURITY_REPORT.md)
+
+> **狀態：已生效**｜核准日：2026-12-12｜證據：[PR #22 CHAIRMAN-APPROVED 9d4c572](https://github.com/xk2022/company-brain-docs/pull/22#issuecomment-7642270895)
 
 - **審查工單編號**：XKS-2026-XXXX
 - **受審分支 / PR**：`feat/XKS-2026-XXXX-feature-name` (PR #XX)
