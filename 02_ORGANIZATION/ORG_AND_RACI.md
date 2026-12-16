@@ -1,4 +1,13 @@
+---
+status: 已生效
+approved_on: "2026-12-16"
+approval_evidence: "[PR #34 CHAIRMAN-APPROVED c88314c](https://github.com/xk2022/company-brain-docs/pull/34#issuecomment-7760534232)（總經理依董事長 2026-12-16 13:23 授權轉錄）"
+topic_authority: true
+authority_for: ["組織／指揮鏈與權責"]
+---
 # 組織、角色對照與 RACI（ORG_AND_RACI.md）
+
+> **狀態：已生效**｜核准日：2026-12-16｜證據：[PR #34 CHAIRMAN-APPROVED c88314c](https://github.com/xk2022/company-brain-docs/pull/34#issuecomment-7760534232)（總經理依董事長 2026-12-16 13:23 授權轉錄）
 
 - **文件編號**：XK-ORG-001
 - **層級**：C1（派工前必讀）
@@ -18,8 +27,8 @@
 ```
 
 - 董事長是唯一最高決策者：商業簽核、資金、對外承諾、制度修改、正式發布。
-- GM 是唯一的立案、派工與合併中樞，統一向董事長回報。部門只接 GM 的派工，只向 GM 回報。
-- 董事長的私人助理體系不在本法典範圍；它轉交的公司事務一律經公司收件匣由 GM 處理（[任務入口](../01_EXECUTIVE/GM_ROUTING_MANUAL.md)）。
+- GM 是唯一的立案與派工中樞，統一向董事長回報。合併權依總部庫 [development-workflow.md §2.1](https://github.com/xk2022/xplore-kaleidoscope/blob/main/06_engineering/development-workflow.md)。部門只接 GM 的派工，只向 GM 回報。
+- 董事長的私人助理體系不在本手冊範圍；它轉交的公司事務一律經公司收件匣由 GM 處理（[任務入口](../01_EXECUTIVE/GM_ROUTING_MANUAL.md)）。
 - 新增或裁撤部門由 GM 提案、董事長核准。
 
 ## 2. V2.0 職能對照表（17 職能 → 7 部門＋GM）
@@ -64,8 +73,8 @@ RACI 的 A 是成果當責，不代表工具權限，也不能跳過董事長核
 ## 4. 部門共通規則（AI 與真人一體適用）
 
 1. **只接正式派工**：缺目標、範圍、規範或核准邊界時，先列出最小缺件退回 GM，不猜需求、不私下跨部門補權。
-2. **承接訊息**：首行 `[接收到<派工者>指派的任務]`，30–50 字簡述。
-3. **回報 ≤10 行**：結論、阻塞、需董事長拍板項、文件位置。
+2. **承接訊息**：格式依 PCS [protocols/communication.md](https://github.com/xk2022/personal-chief-of-staff/blob/main/protocols/communication.md)。
+3. **回報 ≤10 行**：結論、阻塞、需董事長拍板項、文件位置（公司管理規則見 [GM 派工路由 §3](../01_EXECUTIVE/GM_ROUTING_MANUAL.md)）。
 4. **行為三分類**：
    - 可直接做：在已授權任務、工具與資料範圍內，可逆、不涉核准事項。
    - 先核准再做：先備妥草稿、差異、風險與證據，列明待核准的具體動作。
@@ -75,7 +84,7 @@ RACI 的 A 是成果當責，不代表工具權限，也不能跳過董事長核
 7. **AI／真人對照**：角色卡寫到 AI 工具時同時寫真人做法。AI 助理收到派工即執行；真人員工以同一份派工單、同一回報格式作業。AI 助理不常駐空轉，交付並寫回紀錄即結束；真人不受此限，但同樣以工單紀錄為準。
 8. **Codex 只限工程開發部**：其他部門一律不得使用 Codex 或代寫程式。
 9. **資料與資安**：遵守 [資料保護規範](../00_CHARTER/SECURITY_AND_PRIVACY.md)；客戶文件不得出現內部字眼（董事長、報價、毛利等），改用「XK 正式核准」等中性用語。
-10. **Git**：入庫一律走工作分支 → PR；不得直推 main／dev、不得 Force Push、不得自行合併。
+10. **Git**：入庫一律走工作分支 → PR；不得直推 main／dev、不得 Force Push。合併只由該目標分支的授權合併者執行，合併權依總部庫 [development-workflow.md §2.1](https://github.com/xk2022/xplore-kaleidoscope/blob/main/06_engineering/development-workflow.md)。
 
 ## 5. 部門角色卡
 

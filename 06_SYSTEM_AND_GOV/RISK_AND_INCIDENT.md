@@ -1,4 +1,11 @@
+---
+status: 已生效
+approved_on: "2026-12-16"
+approval_evidence: "[PR #34 CHAIRMAN-APPROVED c88314c](https://github.com/xk2022/company-brain-docs/pull/34#issuecomment-7760534232)（總經理依董事長 2026-12-16 13:23 授權轉錄）"
+---
 # 風險管理、異常應變與持續改善制度 (RISK_AND_INCIDENT.md)
+
+> **狀態：已生效**｜核准日：2026-12-16｜證據：[PR #34 CHAIRMAN-APPROVED c88314c](https://github.com/xk2022/company-brain-docs/pull/34#issuecomment-7760534232)（總經理依董事長 2026-12-16 13:23 授權轉錄）
 
 - **文件編號**：XK-GOV-001
 - **層級**：L4（系統異常、資安事件與經驗沉澱規範）

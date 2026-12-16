@@ -1,4 +1,11 @@
+---
+status: 已生效
+approved_on: "2026-12-16"
+approval_evidence: "[PR #34 CHAIRMAN-APPROVED c88314c](https://github.com/xk2022/company-brain-docs/pull/34#issuecomment-7760534232)（總經理依董事長 2026-12-16 13:23 授權轉錄）"
+---
 # AI 員工四維度績效評估與調優制度 (WORKFORCE_PERFORMANCE.md)
+
+> **狀態：已生效**｜核准日：2026-12-16｜證據：[PR #34 CHAIRMAN-APPROVED c88314c](https://github.com/xk2022/company-brain-docs/pull/34#issuecomment-7760534232)（總經理依董事長 2026-12-16 13:23 授權轉錄）
 
 - **文件編號**：XK-ORG-003
 - **層級**：L2（C 型總經理團隊管理與 Prompt 持續進化依據）
@@ -25,7 +32,7 @@
 
 ## 三、 總經理主動調優機制 (Prompt & Skill Refactoring)
 
-當某位 AI 員工在週期覆盤中出現「異常判定」時，GROK GM 必須主動執行以下改善動作：
+當某位 AI 員工在週期覆盤中出現「異常判定」時，總經理（策衡 Marcus｜XK SYSTEM 總經理）必須主動執行以下改善動作：
 
 1. **根因診斷**：區分問題是源於「角色骨架邊界不清（部門角色卡 `departments/`）」還是「具體操作步驟缺失（`03_SKILLS/`）」。
 2. **微技能切片重構**：針對高頻錯誤（例如 Next.js 特定版本路由寫錯，或報價單漏列稅務提醒），起草 PR 增補對應 `03_SKILLS/` 檔案的防呆檢查點，經董事長核准合併後生效。

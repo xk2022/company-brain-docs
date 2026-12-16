@@ -1,4 +1,13 @@
+---
+status: 已生效
+approved_on: "2026-12-12"
+approval_evidence: "[PR #21 CHAIRMAN-APPROVED 01c3bf5](https://github.com/xk2022/company-brain-docs/pull/21#issuecomment-7630401278)"
+---
 # 技能切片：系統架構設計與技術棧自動選型 (system_and_db_arch.md)
+
+> **狀態：已生效**｜核准日：2026-12-12｜證據：[PR #21 CHAIRMAN-APPROVED 01c3bf5](https://github.com/xk2022/company-brain-docs/pull/21#issuecomment-7630401278)
+
+> **指標**：技術選型、技術公版與前端政策以總部庫 [architecture.md](https://github.com/xk2022/xplore-kaleidoscope/blob/main/06_engineering/architecture.md)（XK-DOC-0045）為準；本切片只寫做法。
 
 - **適用角色**：`ARCHITECT_AGENT`｜**階段定位**：**Stage 3 必須製作（必做產出檔案）**
 - **標準模板**：`xk2022/xplore-kaleidoscope` `11_templates/stage3-architect-mandatory-architecture-template.md`（實作檔依 R2 落於專案倉 `docs/`）

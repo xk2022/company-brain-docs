@@ -1,4 +1,11 @@
+---
+status: 已生效
+approved_on: "2026-12-12"
+approval_evidence: "[PR #26 CHAIRMAN-APPROVED a173118](https://github.com/xk2022/company-brain-docs/pull/26#issuecomment-7643801149)"
+---
 # 合約審閱紅線、個資合規與售後維運制度 (CONTRACT_AND_SUPPORT.md)
+
+> **狀態：已生效**｜核准日：2026-12-12｜證據：[PR #26 CHAIRMAN-APPROVED a173118](https://github.com/xk2022/company-brain-docs/pull/26#issuecomment-7643801149)
 
 - **文件編號**：XK-BIZ-003
 - **層級**：L3（法務風控與長期客戶經營）

@@ -1,8 +1,17 @@
+---
+status: 已生效
+approved_on: "2026-12-16"
+approval_evidence: "[PR #34 CHAIRMAN-APPROVED c88314c](https://github.com/xk2022/company-brain-docs/pull/34#issuecomment-7760534232)（總經理依董事長 2026-12-16 13:23 授權轉錄）"
+---
 # 資安紅線與資料保護規範 (SECURITY_AND_PRIVACY.md)
+
+> **狀態：已生效**｜核准日：2026-12-16｜證據：[PR #34 CHAIRMAN-APPROVED c88314c](https://github.com/xk2022/company-brain-docs/pull/34#issuecomment-7760534232)（總經理依董事長 2026-12-16 13:23 授權轉錄）
 
 - **文件編號**：XK-CHARTER-003
 - **層級**：C0（啟動必讀最高法典）
 - **依據決議**：XK-DOC-0070 v1.1 第 4 節、XK-DOC-0023 方案 B（資料保護）、董事長 DEC-01（憑證不入庫）與 DEC-11（高機密客戶外部 AI 禁令）；歷次修訂見第 3 節。
+
+> **指標**：資安主題正文為總部庫 [security-policy.md](https://github.com/xk2022/xplore-kaleidoscope/blob/main/00_governance/security-policy.md)（XK-DOC-0023）；本頁只保留本庫與各庫操作時的注意事項，與正文抵觸時以正文為準。
 
 ---
 

@@ -1,4 +1,11 @@
+---
+status: 已生效
+approved_on: "2026-12-12"
+approval_evidence: "[PR #18 CHAIRMAN-APPROVED 402766b](https://github.com/xk2022/company-brain-docs/pull/18#issuecomment-7626682305)"
+---
 # XKSYSTEM 微模組技能庫總索引 (03_SKILLS/README.md)
+
+> **狀態：已生效**｜核准日：2026-12-12｜證據：[PR #18 CHAIRMAN-APPROVED 402766b](https://github.com/xk2022/company-brain-docs/pull/18#issuecomment-7626682305)
 
 - **文件編號**：XK-SKILL-000
 - **層級**：C2（按需懶載入 — 每次派工僅允許載入 1～2 份切片）

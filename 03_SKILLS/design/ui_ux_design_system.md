@@ -1,4 +1,11 @@
+---
+status: 已生效
+approved_on: "2026-12-12"
+approval_evidence: "[PR #21 CHAIRMAN-APPROVED 01c3bf5](https://github.com/xk2022/company-brain-docs/pull/21#issuecomment-7630401278)"
+---
 # 技能切片：UI/UX 視覺設計系統與 RWD 線框規範 (ui_ux_design_system.md)
+
+> **狀態：已生效**｜核准日：2026-12-12｜證據：[PR #21 CHAIRMAN-APPROVED 01c3bf5](https://github.com/xk2022/company-brain-docs/pull/21#issuecomment-7630401278)
 
 - **適用角色**：`DESIGN_AGENT`｜**階段定位**：**Stage 3 必須製作（必做產出檔案）**
 - **標準模板**：`xk2022/xplore-kaleidoscope` `11_templates/stage3-design-mandatory-uiux-template.md`（實作檔依 R2 落於專案倉 `docs/`）

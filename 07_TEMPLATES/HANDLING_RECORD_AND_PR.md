@@ -1,4 +1,11 @@
+---
+status: 已生效
+approved_on: "2026-12-16"
+approval_evidence: "[PR #34 CHAIRMAN-APPROVED c88314c](https://github.com/xk2022/company-brain-docs/pull/34#issuecomment-7760534232)（總經理依董事長 2026-12-16 13:23 授權轉錄）"
+---
 # 經手紀錄標準格式、PR 必附片段與結案毛利結算 (HANDLING_RECORD_AND_PR.md)
+
+> **狀態：已生效**｜核准日：2026-12-16｜證據：[PR #34 CHAIRMAN-APPROVED c88314c](https://github.com/xk2022/company-brain-docs/pull/34#issuecomment-7760534232)（總經理依董事長 2026-12-16 13:23 授權轉錄）
 
 - **依據規範**：`ops-dept/handling-record-format.md`（升級 v1.0 正式版）、`SECURITY_AND_PRIVACY.md`（嚴禁寫入報價底價）。
 
@@ -15,7 +22,7 @@
 - **關聯專案 (Project)**：`PROJ-2026-XXX`（〔專案名稱〕）
 - **任務主責 (Owner)**：`DEVELOPER_AGENT`（載入技能：〔技能切片檔名，例：`backend_springboot.md`〕）
 - **獨立覆核 (Reviewer)**：`QA_AGENT` / `SECURITY_AGENT`（審查結論：`PASS`；另以 PR COMMENT 固定首行 `Reviewer: ROLE｜Head SHA｜PASS/FAIL｜GATE2 隔離` 留存，`XK-DEC-0009` R3）
-- **董事長核准**：PR COMMENT `CHAIRMAN-APPROVED <SHA>`（`<SHA>` ＝ 合併時 PR Head SHA；合併一律 `--merge`）；適用 `uat`、`release/uat`、`main`、`release/prod` 合併，`dev`／`release/dev`／`sit`／`release/sit` 由 GM 直接合併免此項
+- **董事長核准**：PR COMMENT `CHAIRMAN-APPROVED <SHA>`（`<SHA>` ＝ 合併時 PR Head SHA；合併一律 `--merge`）；適用 `uat`、`release/uat`、`main`、`release/prod` 合併，其餘分支的合併權與合併前紀錄依總部庫 [development-workflow.md §2.1](https://github.com/xk2022/xplore-kaleidoscope/blob/main/06_engineering/development-workflow.md) 與 [branch-protection-substitute-record.md](https://github.com/xk2022/xplore-kaleidoscope/blob/main/06_engineering/branch-protection-substitute-record.md)
 - **累計 AI 成本 / 返工次數**：`$0.45 USD` / `0 次返工`
 - **硬證據索引 (Evidence)**：`Build Log Passed` ｜ `Unit Tests 18/18 Passed` ｜ `RWD Screenshots Verified`
 - **資安自檢聲明**：已確認本次變更未包含正式與 UAT 環境之帳密／憑證／Token（環境資訊僅引用專案夾 `env-links.md` 之 Google Drive 權限連結）、銀行帳號、統編、客戶個資（姓名以外）及公司報價底價，且未包含華威／遠雄相關專案之任何資料、規格或程式碼進入外部 AI 或未授權空間。

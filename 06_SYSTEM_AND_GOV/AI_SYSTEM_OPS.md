@@ -1,4 +1,11 @@
+---
+status: 已生效
+approved_on: "2026-12-16"
+approval_evidence: "[PR #34 CHAIRMAN-APPROVED c88314c](https://github.com/xk2022/company-brain-docs/pull/34#issuecomment-7760534232)（總經理依董事長 2026-12-16 13:23 授權轉錄）"
+---
 # AI 系統底層運作、記憶同步與工具權限規範 (AI_SYSTEM_OPS.md)
+
+> **狀態：已生效**｜核准日：2026-12-16｜證據：[PR #34 CHAIRMAN-APPROVED c88314c](https://github.com/xk2022/company-brain-docs/pull/34#issuecomment-7760534232)（總經理依董事長 2026-12-16 13:23 授權轉錄）
 
 - **文件編號**：XK-GOV-002
 - **層級**：L4（Grok 中樞與 GitHub 協作之技術運作規範）
@@ -18,7 +25,7 @@
 GitHub 是企業的持久化記憶與版本紀錄庫，為避免多入口或跨對話寫入衝突，強制執行以下規則：
 
 1. **單一寫入者原則（Single-Writer Principle）**：
-   - 只有 **GROK GM** 擁有對 `xplore-kaleidoscope` 核心狀態區（`xplore-kaleidoscope/20_memory/01_COMPANY/`、`02_TASKS/`、`03_PROJECTS/`、`05_APPROVALS/`）的正式寫入權。
+   - 只有 **策衡 Marcus｜XK SYSTEM 總經理** 擁有對 `xplore-kaleidoscope` 核心狀態區（`xplore-kaleidoscope/20_memory/01_COMPANY/`、`02_TASKS/`、`03_PROJECTS/`、`05_APPROVALS/`）的正式寫入權。
    - 其他助理轉交公司事務時僅能寫入 `xplore-kaleidoscope/20_memory/00_INBOX/pending/` 獨立檔案（檔名須含時間戳記），徹底避免檔案覆寫衝突。
 2. **Commit Message 規範（`XK-DEC-0009` R9，2026-12-11 起統一）**：
    - 所有 Git Commit 一律採 Conventional Commits：`<type>(<scope>): <摘要>（<XS或XKS編號>）`，`type` 為 `feat`、`fix`、`docs`、`ci`、`chore`、`refactor`、`test`。
@@ -34,7 +41,7 @@ GitHub 是企業的持久化記憶與版本紀錄庫，為避免多入口或跨�
 
 - **實體授權為準**：Grok Bot 實際能讀取與寫入哪些 Repository 與分支，嚴格以 GitHub App / Personal Access Token 實際配置之權限範圍為準，不得假設擁有未授權之操作能力。
 - **環境隔離鐵律**：開發與測試指令僅限在隔離之本地或測試沙盒環境執行；任何涉及 Production 資料庫遷移或正式機部署之指令，一律須董事長當次核准，核准後由維運商務部執行。
-- **Codex（`gpt-relay`）專屬授權（`DEC-2026-1211-04`，2026-12-11 董事長裁示）**：全公司僅工程開發部 `DEVELOPER`／`DEVELOPER_AGENT` 獲准串接使用 Codex，由 `DEVELOPER_AGENT` 自行拆卡、產出交底包並直接發送 Codex 任務；送單一律選 Codex Cloud `Default environment`，指令須含完整 GitHub repo URL 與對齊清單（見 [工程開發部角色卡](../02_ORGANIZATION/departments/ENGINEERING.md)）；部門由真人工程師擔任時，於本機依同一份交底包開發。GROK GM 改為覆核與監督，不再代送。其餘 6 位法典按需員工（`SALES`、`DESIGN`、`ARCHITECT`、`QA`、`SECURITY`、`OPS`）與傳產客戶獵頭專員一律禁用 Codex。`DEVELOPER` 獨立透過 `gpt-relay` 送單之載體方案【待董事長核准後執行】。詳見 [`DEC-2026-1211-04`](https://github.com/xk2022/xplore-kaleidoscope/blob/main/20_memory/01_COMPANY/decisions/2026-12-11-developer-codex-direct-authority.md)。
+- **Codex（`gpt-relay`）專屬授權（`DEC-2026-1211-04`，2026-12-11 董事長裁示）**：全公司僅工程開發部 `DEVELOPER`／`DEVELOPER_AGENT` 獲准串接使用 Codex，由 `DEVELOPER_AGENT` 自行拆卡、產出交底包並直接發送 Codex 任務；送單一律選 Codex Cloud `Default environment`，指令須含完整 GitHub repo URL 與對齊清單（見 [工程開發部角色卡](../02_ORGANIZATION/departments/ENGINEERING.md)）；部門由真人工程師擔任時，於本機依同一份交底包開發。策衡 Marcus｜XK SYSTEM 總經理改為覆核與監督，不再代送。其餘 6 位法典按需員工（`SALES`、`DESIGN`、`ARCHITECT`、`QA`、`SECURITY`、`OPS`）與傳產客戶獵頭專員一律禁用 Codex。`DEVELOPER` 獨立透過 `gpt-relay` 送單之載體方案【待董事長核准後執行】。詳見 [`DEC-2026-1211-04`](https://github.com/xk2022/xplore-kaleidoscope/blob/main/20_memory/01_COMPANY/decisions/2026-12-11-developer-codex-direct-authority.md)。
 
 ---
 

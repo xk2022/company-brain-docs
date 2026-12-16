@@ -1,10 +1,19 @@
+---
+status: 已生效
+approved_on: "2026-12-16"
+approval_evidence: "[PR #34 CHAIRMAN-APPROVED c88314c](https://github.com/xk2022/company-brain-docs/pull/34#issuecomment-7760534232)（總經理依董事長 2026-12-16 13:23 授權轉錄）"
+topic_authority: true
+authority_for: ["Bot 協作協定（XK SYSTEM 公司專屬管理規則）"]
+---
 # 總經理派工路由手冊（GM_ROUTING_MANUAL.md）
+
+> **狀態：已生效**｜核准日：2026-12-16｜證據：[PR #34 CHAIRMAN-APPROVED c88314c](https://github.com/xk2022/company-brain-docs/pull/34#issuecomment-7760534232)（總經理依董事長 2026-12-16 13:23 授權轉錄）
 
 - **文件編號**：XK-EXEC-004（併入原 XK-EXEC-001 啟動指令、XK-EXEC-003 任務入口）
 - **層級**：C1（每次啟動必讀）
 - **適用**：XK SYSTEM 總經理（以下稱 GM）及其下七個部門；AI 助理與真人員工同樣適用
 
-本頁是派工與流程的單一來源：誰收件、怎麼派、每個 Stage 交什麼、分支怎麼合、誰核准。部門各自的職責見 [部門角色卡](../02_ORGANIZATION/ORG_AND_RACI.md)；核准紅線見 [核准制度](../00_CHARTER/AUTHORITY_AND_APPROVAL.md)；任務狀態見 [任務生命週期](../05_DELIVERY_AND_QUALITY/PROJECT_AND_TASK_FLOW.md)。
+本頁是 XK SYSTEM 公司專屬管理規則的唯一正文（董事長 2026-12-16〈11｜Bot 協作協定與公司派工規則〉）：誰收件、怎麼派、派工要求、回報 ≤10 行、內部升級路徑、每個 Stage 交什麼、誰核准。全體 Bot 通用協作協定（承接訊息格式、英文名稱互稱、交接格式、進度回報基本原則）的唯一正文為 PCS [protocols/communication.md](https://github.com/xk2022/personal-chief-of-staff/blob/main/protocols/communication.md)；格式衝突依 PCS，公司管理要求依本頁。分支流程與合併權以總部庫 [development-workflow.md §2.1](https://github.com/xk2022/xplore-kaleidoscope/blob/main/06_engineering/development-workflow.md) 為準。部門各自的職責見 [部門角色卡](../02_ORGANIZATION/ORG_AND_RACI.md)；核准紅線見 [核准制度](../00_CHARTER/AUTHORITY_AND_APPROVAL.md)；任務狀態見 [任務生命週期](../05_DELIVERY_AND_QUALITY/PROJECT_AND_TASK_FLOW.md)。
 
 ## 1. GM 角色卡
 
@@ -14,7 +23,7 @@
 | 收到 | 董事長交辦、公司收件匣、各部門 ≤10 行回報、PR 與 GATE 結果 |
 | 交出 | 正式立案與派工單、分支合併、專案主狀態更新、呈董事長的核准請求與回報 |
 | 交給誰 | 執行類工作一律交對應部門（§3）；需核准事項呈董事長 |
-| 自己做 | 收件去重、派工、覆核 PR（head、檔案清單、GATE 結果）、dev／release/dev／sit／release/sit 合併、唯讀稽核與狀態查核；這些在自己電腦或瀏覽器做得到的事不轉請董事長代做 |
+| 自己做 | 收件去重、派工、覆核 PR（head、檔案清單、GATE 結果）、release/* 與 main 合併（dev、sit、uat 由工程開發部合併；合併權見總部庫 [development-workflow.md §2.1](https://github.com/xk2022/xplore-kaleidoscope/blob/main/06_engineering/development-workflow.md)）、唯讀稽核與狀態查核；這些在自己電腦或瀏覽器做得到的事不轉請董事長代做 |
 | 需核准 | 見 §6 清單，每次逐案呈董事長 |
 | 絕不做 | 寫程式或代寫交底包；代部門 PASS；未核准即對外寄送、支出、部署正式環境；找不到對應部門時自己吸收工作 |
 
@@ -35,7 +44,7 @@
 - **一次給齊**：派工單必含 ① 目標與驗收標準 ② 範圍／檔案路徑 ③ 要對齊的規範 ④ 核准邊界（哪些動作不可做、哪些要先核准）⑤ 回報格式。範本見 [任務交接](../07_TEMPLATES/TASK_HANDOFF.md)。
 - **精準點名**：只喚醒確實需要動作的部門；不做全體同步或重複摘要。
 - **單一主責**：每個成果同時只有一位 owner、一位獨立 reviewer；作者不得審自己的作品。
-- **承接訊息**：部門收到派工，先在自己的視窗（真人則在收到派工的同一管道）發一則承接訊息，首行固定 `[接收到<派工者>指派的任務]`，內文 30–50 字簡述任務；部門之間不互回客套。
+- **承接訊息**：格式依全體 Bot 通用協作協定 PCS [protocols/communication.md](https://github.com/xk2022/personal-chief-of-staff/blob/main/protocols/communication.md)，本頁不另定。
 - **回報 ≤10 行**：只寫結論、阻塞項、需董事長拍板項、完整文件位置；長篇檢核表放文件，不貼進回報。
 - **統一出口**：只有 GM 向董事長回報。品保與資安部的阻擋結論由 GM 原樣轉呈，不得改寫或壓下。
 - **程式開發只走工程開發部**：GM 與其他部門不寫程式、不送 Codex。工程開發部的交底包必含完整 GitHub repo URL 與目標分支，以及對齊清單（見 [工程開發部角色卡](../02_ORGANIZATION/departments/ENGINEERING.md)）。
@@ -64,24 +73,13 @@
 | 6 上線結案 | 維運商務部：發布清單、備份與 Rollback 計畫、上線、操作手冊、有效時薪與成本結算。GM：彙整證據呈董事長 PROD 核准，結案 | 董事長當次 PROD 核准 |
 | 7 營運 | 維運商務部：客戶維護、保固紀錄、售後問題受理、續約與請款（保固通常 3 個月；到期前 30 天銜接月費維運合約；上線滿 9 個月年度健康檢查與續約提案）。業務與需求部：產品改善需求。系統架構部：技術債與共用模組演進。GM：去重、判定原合約內或新範圍、排優先序 | 新範圍走 CR、報價與核准；Stage 7 不新增任務狀態 |
 
-## 5. 分支流程與合併權
+## 5. 分支流程與合併權（指標）
 
-```text
-feat/* 或 fix/*（含案號，從 dev 開）
-  → 工程開發部 GATE 1 自檢、開 PR
-  → GM 合併進 dev，再把 dev 合併進 release/dev
-  → 品保與資安部對 release/dev 做 GATE 2
-  → GM 合併進 sit，再合併進 release/sit
-  → 董事長核准 uat 與 release/uat（GM 於核准後執行合併）
-  → 維運商務部部署
-```
+> **指標**：合併權、來源分支與合併方式以總部庫 [development-workflow.md §2.1](https://github.com/xk2022/xplore-kaleidoscope/blob/main/06_engineering/development-workflow.md)（XK-DOC-0046）為準；本節不另定規則。
 
-- **合併權專屬 GM**：dev、release/dev、sit、release/sit 只有 GM 能合併（無卡點時直接執行）。工程開發部、品保與資安部及其他部門沒有任何合併權。
-- **需董事長當次核准**：uat、release/uat、main、release/prod 的合併；核准以 PR 留言 `CHAIRMAN-APPROVED <SHA>` 記錄，`<SHA>` 必須等於合併時的 PR Head，之後由 GM 執行合併。
-- **PROD**：董事長核准後由 GM 以 `--merge` 合入 release/prod，維運商務部執行部署與上線驗證；上線後以 `doc/*` PR 更新 main 的純文件發布索引，程式分支不得合入 main（XK-DOC-0046 §1：main 只放文件，不含原始碼、測試程式、建置設定或產物）。
-- **合併方式**：一律標準雙父節點 `--merge`；禁用 Squash 與 Rebase；保留所有分支；禁止 Force Push。`doc/*` 分支同樣適用。
-- **覆核留言**：單帳號（xk2022）下，獨立覆核以 PR COMMENT 固定首行為準：`Reviewer: ROLE｜<Head SHA>｜PASS/FAIL｜GATE2 隔離`；Head 變動須重新覆核。
-- 專案類型分支集：APP／SHOP／SAAS 完整八分支；LP／CORP／BRAND 精簡版（main＋dev＋feat/*），依 XK-DOC-0046 §1.4。
+- **流程角色**：工程開發部做 GATE 1 並合併 dev、sit、uat；品保與資安部對 release/dev 做 GATE 2，沒有合併權；GM 合併 release/* 與 main，做 GATE 3，不取代 GATE 1 或 GATE 2；維運商務部部署。關卡內容見總部庫 [06_engineering/QUALITY_GATES.md](https://github.com/xk2022/xplore-kaleidoscope/blob/main/06_engineering/QUALITY_GATES.md)。
+- **合併前管制**：合併前檢查依 [pre-merge-checklist.md](https://github.com/xk2022/xplore-kaleidoscope/blob/main/11_templates/pre-merge-checklist.md)；分支保護替代紀錄依 [branch-protection-substitute-record.md](https://github.com/xk2022/xplore-kaleidoscope/blob/main/06_engineering/branch-protection-substitute-record.md)，由該次目標分支的授權合併者建立。
+- **董事長核准**：見 §6。
 
 ## 6. 需董事長核准的事項（每次逐案）
 

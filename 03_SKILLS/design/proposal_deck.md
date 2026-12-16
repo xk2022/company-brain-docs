@@ -1,4 +1,11 @@
+---
+status: 已生效
+approved_on: "2026-12-12"
+approval_evidence: "[PR #19 CHAIRMAN-APPROVED 27e44ec](https://github.com/xk2022/company-brain-docs/pull/19#issuecomment-7629540181)"
+---
 # 技能切片：客戶提案簡報結構與 AI 生圖規範 (proposal_deck.md)
+
+> **狀態：已生效**｜核准日：2026-12-12｜證據：[PR #19 CHAIRMAN-APPROVED 27e44ec](https://github.com/xk2022/company-brain-docs/pull/19#issuecomment-7629540181)
 
 - **適用角色**：`DESIGN_AGENT`｜**階段定位**：**Stage 2 必須製作（必做產出檔案）**
 - **標準模板**：`xk2022/xplore-kaleidoscope` `11_templates/stage2-design-mandatory-proposal-deck-template.md`

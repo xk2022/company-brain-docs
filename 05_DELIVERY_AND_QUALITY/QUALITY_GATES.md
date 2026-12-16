@@ -1,48 +1,14 @@
-# 三層品質驗證制度與硬證據鐵律 (QUALITY_GATES.md)
+---
+status: 已封存
+points_to: "xk2022/xplore-kaleidoscope 06_engineering/QUALITY_GATES.md"
+---
+# 品質關卡指標頁（QUALITY_GATES.md）
 
 - **文件編號**：XK-DEL-003
-- **層級**：L3（全公司品質保證與驗收最高標準）
 
----
+> **狀態：已封存**｜僅供溯源，不作現行規範。
+> **指標頁**：品保 GATE 與檢查清單的正文為總部庫 [06_engineering/QUALITY_GATES.md](https://github.com/xk2022/xplore-kaleidoscope/blob/main/06_engineering/QUALITY_GATES.md)（董事長 2026-12-16 核定整理方案第 2 題方案 B）。本頁原 GATE 1–3 定義、分支對應與 GATE 2 必查項已整合至該檔，不再於此維護。
 
-## 一、 核心品保鐵律 (Zero-Hallucination QA Rule)
-
-1. **獨立驗收原則**：**執行者（開發者/設計者）嚴禁擔任自己作品的唯一驗收者**。所有進入生產環境或交付客戶的產出，必須經過獨立角色覆核。
-2. **硬證據鐵律**：**沒有可追溯的物理硬證據（Hard Evidence），嚴禁將任務狀態標記為 `ACCEPTED`**。單純由 AI 在對話中口頭宣稱「已完成並測試通過」一律視為無效交付。
-
----
-
-## 二、 三層品質關卡定義 (Three-Tier Quality Gates)
-
-| 關卡層級                                                 | 執行角色                             | 驗證核心內容                                                                                        | 強制附帶之「硬證據」清單                                                                                                                                                | 未通過之流向                                                                 |
-| :------------------------------------------------------- | :----------------------------------- | :-------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------- |
-| **GATE 1：執行者自測**<br>_(Self-Verification)_          | 原執行者<br>(`DEVELOPER` / `DESIGN`) | 程式碼可正常編譯、無 Lint 錯誤、基本業務邏輯可運行、無遺漏需求項目。                                | 1. 終端機執行 `ng build` / `./mvnw test` 之**完整原始輸出 Log**。<br>2. 本地啟動畫面截圖或 API 測試回傳 JSON 紀錄。                                                     | 留在本機修正，**禁止提交至 `REVIEW` 狀態**。                                 |
-| **GATE 2：獨立技術與資安審查**<br>_(Independent Review)_ | `QA_AGENT` ＋<br>`SECURITY_AGENT`    | 功能逐條對照 PRD、邊界異常條件測試、RWD 跨裝置相容性、OWASP 資安與敏感資料掃描、PR 經手紀錄格式。   | 1. 獨立撰寫之 **《QA 與資安覆核報告》**（含具體測試案例與異常測試結果）。<br>2. 驗證過之 Build Log Hash 與 `375px/768px/1440px` 截圖路徑。<br>3. 明確簽署 `PASS` 結論。 | 退回 `REWORK` 狀態，附帶《缺陷清單》強制原執行者修正（`rework_count + 1`）。 |
-| **GATE 3：總經理商業終審**<br>_(GM Final Acceptance)_    | `GROK GM`                            | 商業需求完整性（是否符合客戶目標與合約範圍）、Token 成本與毛利率是否達標（≥ 75%）、交付文件齊備度。 | 1. **PRD 需求逐條核對確認**。<br>2. UAT 預覽環境可訪問連結與操作手冊確認。<br>3. GM 於工單簽署 `ACCEPTED`，並更新營運記憶庫。                                           | 退回 `REWORK`（需求偏離）或轉 `BLOCKED`（範圍爭議呈報董事長）。              |
-
----
-
-## 三、 獨立審查隔離規則 (Context Isolation for Reviewers)
-
-為避免 `QA_AGENT` 與 `SECURITY_AGENT` 受到開發者解釋的誘導而放水，總經理派發 `GATE 2` 審查任務時：
-
-- **只傳遞三樣資料**：`凍結版 PRD 規格` ＋ `實際產出之程式碼/部署預覽` ＋ `編譯測試日誌`。
-- **不傳遞開發者的主觀辯解**，要求審查者以「尋找潛在問題（Red-Team Mindset）」的角度冷靜執行驗證。
-
----
-
-## 四、 GATE 與分支流程對應（2026-12-12／12-14 董事長裁示）
-
-| 節點 | 執行 | 通過後 |
-| --- | --- | --- |
-| GATE 1 | 工程開發部對每張卡自檢，附原始日誌開 PR | GM 覆核並合併進 `dev`，再合併 `dev` → `release/dev` |
-| GATE 2 | 品保與資安部審查 `release/dev`（QA、SECURITY 各自留固定首行評論） | GM 合併進 `sit`，再合併進 `release/sit` |
-| GATE 3 | GM 商業終審 | 呈董事長核准 `uat`／`release/uat`，核准後 GM 合併、維運商務部部署 |
-
-只有 GM 能合併；一律標準雙父節點 `--merge`，禁 Squash／Rebase，保留分支。完整流程見 [GM 派工路由 §5](../01_EXECUTIVE/GM_ROUTING_MANUAL.md)。
-
-## 五、 GATE 2 常駐必查項
-
-1. 頁尾含「Website design by XK SYSTEM」品牌簽名與外連網址（目標網址待董事長確認）。
-2. 後端 Spring Boot 4.2.x（Java 21）、PostgreSQL 17.x、DB TLS（`sslmode=verify-full`、`channelBinding=require`、憑證限 RSA／ECDSA，禁用 Ed25519）。
-3. 零憑證、零個資、零華威／遠雄資料、零客戶簽名檔入庫（`XK-DOC-0023` 方案 B）。
+- 合併前執行表單：總部庫 [11_templates/pre-merge-checklist.md](https://github.com/xk2022/xplore-kaleidoscope/blob/main/11_templates/pre-merge-checklist.md)。
+- 分支保護替代紀錄：總部庫 [06_engineering/branch-protection-substitute-record.md](https://github.com/xk2022/xplore-kaleidoscope/blob/main/06_engineering/branch-protection-substitute-record.md)。
+- 品保與資安部的流程角色見 [QA_SECURITY.md 角色卡](../02_ORGANIZATION/departments/QA_SECURITY.md)。

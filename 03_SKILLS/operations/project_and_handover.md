@@ -1,4 +1,11 @@
+---
+status: 已生效
+approved_on: "2026-12-12"
+approval_evidence: "[PR #23 CHAIRMAN-APPROVED 120800a](https://github.com/xk2022/company-brain-docs/pull/23#issuecomment-7643794712)"
+---
 # 技能切片：專案排程、報價草擬與合約檢核 (project_and_handover.md)
+
+> **狀態：已生效**｜核准日：2026-12-12｜證據：[PR #23 CHAIRMAN-APPROVED 120800a](https://github.com/xk2022/company-brain-docs/pull/23#issuecomment-7643794712)
 
 - **適用角色**：`OPS_AGENT`｜**依據規範**：`XK-DOC-0031`、`XK-DOC-0023` 方案 B、`XK-BIZ-003`
 - **Stage 2 必做檔案清單（並列，必須製作）**：

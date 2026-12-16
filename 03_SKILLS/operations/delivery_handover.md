@@ -1,4 +1,11 @@
+---
+status: 已生效
+approved_on: "2026-12-12"
+approval_evidence: "[PR #27 CHAIRMAN-APPROVED 462fa65](https://github.com/xk2022/company-brain-docs/pull/27#issuecomment-7643807798)"
+---
 # 技能切片：正式上線交付、Rollback 與結案毛利結算 (delivery_handover.md)
+
+> **狀態：已生效**｜核准日：2026-12-12｜證據：[PR #27 CHAIRMAN-APPROVED 462fa65](https://github.com/xk2022/company-brain-docs/pull/27#issuecomment-7643807798)
 
 - **適用角色**：`OPS_AGENT`｜**執行階段**：Stage 6（正式上線與結案）
 
@@ -22,6 +29,7 @@
 
 ## 2. 客戶交付包與結案毛利結算
 
+- **交付與驗收**：以總部庫 [testing-and-release.md](https://github.com/xk2022/xplore-kaleidoscope/blob/main/06_engineering/testing-and-release.md)（XK-DOC-0047）為準。
 - **交付物清單**：產出《網站後台操作手冊》（含圖文步驟）、UAT/正式環境驗收確認書，並提醒客戶妥善保管管理員帳密。
 - **Stage 5 第三步（客戶 UAT 驗收與交接）客戶簽認檔存放規範**：客戶書面簽認之 `RELEASE_READY` 驗收檔（含客戶簽名／用印）**必須存放於 `system.xk2022` 受控 Google Drive 對應專案資料夾**；專案倉 `docs/` 目錄**只保留 Drive 存取連結作為索引**，**嚴禁將簽名檔本身（PDF／掃描圖檔／簽名圖）放入版本控制庫**。比照 `XK-DOC-0023` 方案 B 敏感資料存放規範。取得客戶書面簽認後始得標記 `RELEASE_READY`，其後正式發布仍須呈董事長核准；合併僅限標準兩親 `--merge`（嚴禁 Squash／Rebase、保留原分支），**不擅自部署、不產生費用**。
 - **AI 專案實際毛利率結算**：彙整本案累計 Token/API 成本、雲端工具與直接監督成本，計算最終毛利率寫入 `xplore-kaleidoscope`（**嚴禁寫入報價底價參數**），若低於 75% 立即標記紅燈預警呈報 GM。

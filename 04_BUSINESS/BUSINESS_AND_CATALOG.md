@@ -1,4 +1,11 @@
+---
+status: 已生效
+approved_on: "2026-12-12"
+approval_evidence: "[PR #18 CHAIRMAN-APPROVED 402766b](https://github.com/xk2022/company-brain-docs/pull/18#issuecomment-7626682305)"
+---
 # 商業模式、目標客群與服務目錄 (BUSINESS_AND_CATALOG.md)
+
+> **狀態：已生效**｜核准日：2026-12-12｜證據：[PR #18 CHAIRMAN-APPROVED 402766b](https://github.com/xk2022/company-brain-docs/pull/18#issuecomment-7626682305)
 
 - **文件編號**：XK-BIZ-001
 - **層級**：L3（商業定位與業務開發基準）

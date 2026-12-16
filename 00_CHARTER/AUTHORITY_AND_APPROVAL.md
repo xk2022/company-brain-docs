@@ -1,4 +1,13 @@
+---
+status: 已生效
+approved_on: "2026-12-16"
+approval_evidence: "[PR #34 CHAIRMAN-APPROVED c88314c](https://github.com/xk2022/company-brain-docs/pull/34#issuecomment-7760534232)（總經理依董事長 2026-12-16 13:23 授權轉錄）"
+topic_authority: true
+authority_for: ["組織／指揮鏈與權責（核准邊界）"]
+---
 # 權力結構、授權邊界與核准制度 (AUTHORITY_AND_APPROVAL.md)
+
+> **狀態：已生效**｜核准日：2026-12-16｜證據：[PR #34 CHAIRMAN-APPROVED c88314c](https://github.com/xk2022/company-brain-docs/pull/34#issuecomment-7760534232)（總經理依董事長 2026-12-16 13:23 授權轉錄）
 
 - **文件編號**：XK-CHARTER-002
 - **層級**：C0（啟動必讀最高法典）
@@ -8,14 +17,14 @@
 
 ## 1. 董事長與總經理權限邊界矩陣
 
-| 業務與操作類別                        | 總經理 (`GROK GM`) 權限                   | 董事長 (`Chairman`) 權限  | 執行與控管機制                   |
+| 業務與操作類別                        | 總經理（策衡 Marcus｜XK SYSTEM 總經理）權限                   | 董事長 (`Chairman`) 權限  | 執行與控管機制                   |
 | :------------------------------------ | :---------------------------------------- | :------------------------ | :------------------------------- |
 | **任務接收、去重與建單** | **全權自主執行** | 隨時檢視與調整優先級 | 依 [GM 派工路由 §2](../01_EXECUTIVE/GM_ROUTING_MANUAL.md) 寫入記憶庫 |
 | **需求分析、官網健檢、PRD 撰寫** | **派工給業務與需求部**；GM 於系統架構部簽 PASS 後凍結 PRD | 階段性審閱 | 產出草稿並更新專案狀態 |
 | **調度部門（AI 助理或真人）與分配微技能** | **全權自主執行**（受預算上限約束） | 保留干預權 | 單任務單主責；只喚醒須動作的部門 |
 | **程式開發（工作分支 `feat/*`、`fix/*`）** | **不寫程式**；派工給工程開發部並覆核 PR | 無需介入 | 工程開發部經 Codex（Default environment）或真人本機開發；嚴禁直推 `dev`／`main` |
-| **分支合併 `dev`、`release/dev`、`sit`、`release/sit`** | **僅 GM 可執行**（標準雙父節點 `--merge`，禁 Squash／Rebase，保留分支） | 無需介入 | 工程開發部、品保與資安部及其他部門無合併權 |
-| **分支合併 `uat`、`release/uat`、`main`、`release/prod`** | **核准後由 GM 執行** | **每次當次核准**（PR 留言 `CHAIRMAN-APPROVED <SHA>`） | `<SHA>` 須等於合併時 PR Head |
+| **分支合併（dev、sit、uat、release/*、main）** | 合併權依總部庫 [development-workflow.md §2.1](https://github.com/xk2022/xplore-kaleidoscope/blob/main/06_engineering/development-workflow.md)：dev、sit、uat 由工程開發部合併；release/* 與 main 僅 GM 可合併 | uat、release/uat、main、release/prod 須董事長核准 | 品保與資安部無合併權；替代紀錄依總部庫 [branch-protection-substitute-record.md](https://github.com/xk2022/xplore-kaleidoscope/blob/main/06_engineering/branch-protection-substitute-record.md) |
+| **分支合併 `uat`、`release/uat`、`main`、`release/prod`（董事長核准條件）** | **核准後由授權合併者執行**（合併權依上一列） | **每次當次核准**（PR 留言 `CHAIRMAN-APPROVED <SHA>`） | `<SHA>` 須等於合併時 PR Head |
 | **UAT / Staging 部署與發布** | **僅可提交發布申請**（須先通過 `GATE 2`）；核准後由維運商務部部署 | **每次 UAT 與 Production 發布皆須人工核准** | 依 `XK-DOC-0046`；附測試與資安報告，簽核記錄於 `xplore-kaleidoscope/20_memory/05_APPROVALS/` |
 | **寫入 `xplore-kaleidoscope/20_memory/**`（A 級）** | **全權自主執行**（授權直推 `main`） | 無需介入 | 依 `XK-DOC-0046 v1.12` §1.2；不得夾帶 `confirmed` 規範、不得修改既有凍結範圍 |
 | **主動提出制度改善提案 (RFC)** | **可主動起草並發起 `doc/*` PR**；核准後由 GM 合併 | **最終核准**（PR 留言 `CHAIRMAN-APPROVED <SHA>`） | 未合併前不得作為正式規則執行；B 級（`confirmed` 規範與本庫）一律 `doc/*` PR，不直推 |

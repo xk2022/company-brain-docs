@@ -1,4 +1,11 @@
+---
+status: 待核准
+---
 # 技能切片：Next.js 前端工程與 SEO/RWD 開發 (frontend_nextjs.md)
+
+> **狀態：待核准**【待董事長核准後執行】｜尚無董事長核准證據；待董事長確認或補登核准證據。
+
+> **指標**：技術選型、技術公版與前端政策以總部庫 [architecture.md](https://github.com/xk2022/xplore-kaleidoscope/blob/main/06_engineering/architecture.md)（XK-DOC-0045）為準；本切片只寫做法。
 
 - **適用角色**：`DEVELOPER_AGENT`｜**定位**：**【公司官網預設標準技術棧 (`XK-DOC-0045`)】**
 

@@ -1,7 +1,14 @@
+---
+status: 待核准
+---
 # 技能切片：Angular 前端工程與 SEO/RWD 開發 (frontend_angular.md)
 
+> **狀態：待核准**【待董事長核准後執行】｜尚無董事長核准證據；待董事長確認或補登核准證據。
+
+> **指標**：技術選型、技術公版與前端政策以總部庫 [architecture.md](https://github.com/xk2022/xplore-kaleidoscope/blob/main/06_engineering/architecture.md)（XK-DOC-0045）為準；本切片只寫做法。
+
 - **適用角色**：`DEVELOPER_AGENT`｜**配合架構**：Angular + TypeScript
-- **適用範圍**：**客戶指定技術棧專用切片**（非公司預設標準；公司預設為官網 Next.js、APP React + Vite，見 `05_DELIVERY_AND_QUALITY/ENGINEERING_STANDARDS.md`，僅在客戶明確指定 Angular 時載入）。
+- **適用範圍**：**客戶指定技術棧專用切片**（非公司預設標準；公司預設為官網 Next.js、APP React + Vite，選型以總部庫 [architecture.md](https://github.com/xk2022/xplore-kaleidoscope/blob/main/06_engineering/architecture.md) 為準，僅在客戶明確指定 Angular 時載入）。
 
 ## 1. 開發實作鐵律
 
