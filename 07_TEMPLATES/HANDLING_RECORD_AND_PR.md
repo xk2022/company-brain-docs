@@ -15,7 +15,7 @@
 - **關聯專案 (Project)**：`PROJ-2026-XXX`（〔專案名稱〕）
 - **任務主責 (Owner)**：`DEVELOPER_AGENT`（載入技能：〔技能切片檔名，例：`backend_springboot.md`〕）
 - **獨立覆核 (Reviewer)**：`QA_AGENT` / `SECURITY_AGENT`（審查結論：`PASS`；另以 PR COMMENT 固定首行 `Reviewer: ROLE｜Head SHA｜PASS/FAIL｜GATE2 隔離` 留存，`XK-DEC-0009` R3）
-- **董事長核准**：PR COMMENT `CHAIRMAN-APPROVED <SHA>`（`<SHA>` ＝ 合併時 PR Head SHA；合併一律 `--merge`）
+- **董事長核准**：PR COMMENT `CHAIRMAN-APPROVED <SHA>`（`<SHA>` ＝ 合併時 PR Head SHA；合併一律 `--merge`）；適用 `uat`、`release/uat`、`main`、`release/prod` 合併，`dev`／`release/dev`／`sit`／`release/sit` 由 GM 直接合併免此項
 - **累計 AI 成本 / 返工次數**：`$0.45 USD` / `0 次返工`
 - **硬證據索引 (Evidence)**：`Build Log Passed` ｜ `Unit Tests 18/18 Passed` ｜ `RWD Screenshots Verified`
 - **資安自檢聲明**：已確認本次變更未包含正式與 UAT 環境之帳密／憑證／Token（環境資訊僅引用專案夾 `env-links.md` 之 Google Drive 權限連結）、銀行帳號、統編、客戶個資（姓名以外）及公司報價底價，且未包含華威／遠雄相關專案之任何資料、規格或程式碼進入外部 AI 或未授權空間。

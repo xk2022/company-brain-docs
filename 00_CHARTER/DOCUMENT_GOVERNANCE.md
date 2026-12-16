@@ -30,14 +30,15 @@
    - 每個 Pull Request 的本文（Description）最前面，**必須附上標準經手紀錄片段**（見 `07_TEMPLATES/HANDLING_RECORD_AND_PR.md`）。
    - **硬性門檻**：缺少經手紀錄片段的 PR，總經理不得驗收，也不得呈報董事長核准。
 3. **獨立覆核與合併**：
-   - 涉及技術或制度變更的 PR，必須經過獨立角色覆核（撰寫者不得覆核自己的 PR）。**單帳號（`xk2022`）下，獨立覆核以固定首行 PR COMMENT 為依據：`Reviewer: ROLE｜Head SHA｜PASS/FAIL｜GATE2 隔離`，不以 GitHub Approved 綠勾為依據；Head SHA 變動即須重新覆核**（`XK-DOC-0046 v1.12` §1.3）。最終由**董事長核准後合併進 `main`**（全公司所有分支含純文件分支 `doc/*` 一律採**標準 Merge Commit（`--merge`）**合併進 `main`，保留完整分支合併軌跡，禁用 Squash Merge／Rebase；AI 代理一律不得自行合併，須由董事長核准後執行；**董事長核准以 PR COMMENT `CHAIRMAN-APPROVED <SHA>` 記錄，`<SHA>` 須等於合併時的 PR Head SHA**）。
+   - 涉及技術或制度變更的 PR，必須經過獨立角色覆核（撰寫者不得覆核自己的 PR）。**單帳號（`xk2022`）下，獨立覆核以固定首行 PR COMMENT 為依據：`Reviewer: ROLE｜Head SHA｜PASS/FAIL｜GATE2 隔離`，不以 GitHub Approved 綠勾為依據；Head SHA 變動即須重新覆核**（`XK-DOC-0046 v1.12` §1.3）。最終由**董事長核准後，由總經理合併進 `main`**（全公司所有分支含純文件分支 `doc/*` 一律採**標準 Merge Commit（`--merge`）**合併進 `main`，保留完整分支合併軌跡，禁用 Squash Merge／Rebase；其他部門與助理一律不得合併；**董事長核准以 PR COMMENT `CHAIRMAN-APPROVED <SHA>` 記錄，`<SHA>` 須等於合併時的 PR Head SHA**）。
 4. **三級寫入矩陣（`XK-DOC-0046 v1.12` §1.2，2026-12-11 董事長拍板）**：
    - **A 級**：`xplore-kaleidoscope/20_memory/**` 動態記憶區，授權 GM 直推 `main`（僅限 `20_memory/**`，不得夾帶 B 級檔案；既有凍結範圍如 `02_TASKS/legacy/` 非董事長另行裁示不得修改）。
    - **B 級**：`xplore-kaleidoscope` 內 `status: confirmed` 規範與 `10_decisions/`、本倉庫（`company-brain-docs`）全庫，一律 `doc/<XS或XKS編號>-<slug>` 分支 → PR → `main`，依上列第 3 點覆核與核准，**不再有直推例外**（2026-12-11 當日 9 筆 B 級直推（含 `ad6dfa6`、`0c486cf`、`ace7d98`）已由董事長追認，見 `XK-DEC-0009`）。
    - **C 級**：各案專案倉、共用庫等程式倉，工作分支 → PR → `dev`；嚴禁直推 `dev`／`main`。
    - **新倉初始化 1 次直推例外**：新建（空）專案倉於建倉當下得直推 1 次僅含 `README.md`、`AGENTS.md`、LICENSE、`.gitignore` 等文件之初始化提交並記錄 SHA；程式骨架經 PR #1 進 `dev`；其後一律走 A／B／C 路徑。
-5. **重大裁示兩邊並記（R10）**：重大裁示於 `xplore-kaleidoscope/20_memory` 留日常討論過程（A 級）；定案後再經 B 級 PR 以 `XK-DEC-NNNN` 寫入 `xplore-kaleidoscope/10_decisions/`。`20_memory` 的 `DEC-2026-MMDD-NN` 不單獨作為 `confirmed` 規範依據。
-6. **平台設定（R7）**：三座核心倉已關閉 `allow_squash_merge`、`allow_rebase_merge`（保留 `allow_merge_commit=true`、`delete_branch_on_merge=false`），從平台端鎖定僅允許兩親 `--merge`。
+5. **專案歷程存放（2026-12-13 董事長核定方案 A）**：① Stage 1–2 開倉前文件暫放總部庫 `xplore-kaleidoscope`；② Stage 3 開專案倉時，工程規格、PRD、UI/UX 整批移入專案倉，之後的進行中紀錄（UAT 變更單、排查、迭代）一律在專案倉；③ 總部庫 `20_memory/03_PROJECTS/<專案>/` 只留一張薄指標索引頁並同步 `PROJECT_MASTER_STATUS.md`；④ 報價單與合約草稿留在私有總部庫；⑤ 總部庫只在 Stage 1 立項、Stage 3 開倉搬遷、UAT 完整部署驗收、正式上線／結案四個里程碑開 PR 登記。
+6. **重大裁示兩邊並記（R10）**：重大裁示於 `xplore-kaleidoscope/20_memory` 留日常討論過程（A 級）；定案後再經 B 級 PR 以 `XK-DEC-NNNN` 寫入 `xplore-kaleidoscope/10_decisions/`。`20_memory` 的 `DEC-2026-MMDD-NN` 不單獨作為 `confirmed` 規範依據。
+7. **平台設定（R7）**：三座核心倉已關閉 `allow_squash_merge`、`allow_rebase_merge`（保留 `allow_merge_commit=true`、`delete_branch_on_merge=false`），從平台端鎖定僅允許兩親 `--merge`。
 
 ---
 

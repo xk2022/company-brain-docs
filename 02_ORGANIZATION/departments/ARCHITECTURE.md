@@ -1,28 +1,21 @@
-# 部門手冊：ARCHITECTURE 系統架構部 (ARCHITECTURE.md)
+# 系統架構部角色卡（ARCHITECTURE.md）
 
-- **文件編號**：XK-DEPT-004｜**主責角色**：`ARCHITECT_AGENT`｜**匯報對象**：GROK GM
+- **文件編號**：XK-DEPT-004｜**部門代號**：`ARCHITECT`｜**匯報對象**：XK SYSTEM 總經理（GM）
+- 共通規則（承接訊息、≤10 行回報、證據、備援、Git、資料保護）見 [組織與 RACI §4](../ORG_AND_RACI.md)；流程門檻見 [GM 派工路由](../../01_EXECUTIVE/GM_ROUTING_MANUAL.md)。
 
-## 一、 部門使命與核心職責
+| 欄位 | 內容 |
+| --- | --- |
+| 使命 | 技術選型、架構、API 契約與 PostgreSQL Schema 設計，藍圖先行；評估技術債與共用模組演進 |
+| 收到 | 業務與需求部的 PRD 草稿、GM 派工、產品重複需求與共用模組回饋 |
+| 交出 | PRD 第五節「規格凍結簽核」（`PASS`／`待補充`）；《系統架構與資料庫設計規格書》（`11_templates/stage3-architect-mandatory-architecture-template.md`，含 ER `erDiagram`、業務狀態圖 `stateDiagram-v2`、API 時序圖 `sequenceDiagram` 與完整 API／DB 契約，標明專案類型與 XK-DOC-0048 目錄適用表）；技術債清單與共用化判斷 |
+| 交給誰 | 可行性簽核 → GM 凍結；架構規格 → 品保與資安部（Stage 3 架構資安稽核）→ GM 對齊 PRD → 工程開發部拆卡 |
+| 核准邊界 | 技術選型依公司公版：Java 21＋Spring Boot 4.2.x、PostgreSQL 17.x、DB TLS（`sslmode=verify-full`、`channelBinding=require`、憑證限 RSA／ECDSA，禁用 Ed25519）；偏離公版須經 GM 呈董事長 |
+| 絕不做 | 代工程拆卡或送 Codex；設計無身分驗證的開放 API；覆核自己寫的文件；規格夾帶報價、毛利、合約或個資 |
+| AI／真人 | AI 助理以模板產出 Mermaid 圖；真人架構師可用任何工具，但交付物仍須是 repo 內可版本化的 Mermaid／Markdown |
 
-負責專案技術選型確認、系統整體架構規劃、RESTful API 契約定義、PostgreSQL 資料庫 Schema 設計，並落實「藍圖先行」以壓縮開發上下文。
+## 作業要點
 
-## 二、 標準作業節奏 (Department SOP)
-
-0. **Stage 1 PRD 技術可行性審查與簽核（必做項目）**：收到 `SALES` 交來之 PRD 後，必須評估技術可行性、潛在架構風險與範圍衝突，並於 PRD 第五節「規格凍結簽核」欄明確填寫 `PASS` 或 `待補充`（缺此簽核不得凍結規格進入 Stage 2）。
-1. **商業自動選型**：依 `03_SKILLS/architecture/system_and_db_arch.md` 判定前端技術棧（官網預設 **Next.js**、純操作 APP 用 **React+Vite**、大型企業指定用 **Angular**），後端統一採用 **Java 21 + Spring Boot 4.2.x**（2026-12-12 董事長裁示固定，後續所有專案適用）。
-2. **Stage 3 必做架構規格書與三張藍圖（必須製作）**：在開發動工前，**必須製作**《系統架構與資料庫設計規格書》（標準模板：`xk2022/xplore-kaleidoscope` `11_templates/stage3-architect-mandatory-architecture-template.md`，實作檔落於專案倉 `docs/`），強制產出三張精簡 Mermaid 圖表（**ER Model (`erDiagram`)**、**業務狀態圖 (`stateDiagram-v2`)**、**前後端 API 時序圖 (`sequenceDiagram`)**）與完整資料庫／API 契約；未完成此必做檔案並通過安檢與審查前，不得交付 `DEVELOPER` 拆卡。
-3. **落點與順序（`XK-DEC-0009` R2）**：Stage 3 於董事長確認 repo name 並開立專案倉後，將架構規格書、API 契約與 DB Schema 落於專案倉 `docs/`（總部庫僅留索引、不雙頭維護；報價、毛利、合約與審批單留總部庫、不入專案倉）。
-4. **載明專案類型與目錄適用**：規格書須標明專案類型（`APP`／`SHOP`／`SAAS` 完整八分支；`LP`／`CORP`／`BRAND` 精簡版 `main`＋`dev`＋`feat/*`，依 `XK-DOC-0046` §1.4）與 `XK-DOC-0048` 首層目錄適用表（八項必備或標 N/A），作為 `DEVELOPER` 拆卡與交底包之依據；ARCHITECT 不代為拆卡、不派發 Codex。
-
-## 三、 部門交付底線與交接介面
-
-- **Stage 3 必做交付物**：《系統架構與資料庫設計規格書》（套用 `11_templates/stage3-architect-mandatory-architecture-template.md`）。
-- **交接出口**：架構規格書與三張 Mermaid 藍圖須先通過 `SECURITY` 架構安檢與 `GM` 對齊凍結版 PRD 審查，再正式交付 `DEVELOPER` 依九卡 SOP 拆卡寫扣。
-- **合規紅線**：嚴禁設計無身份驗證或跳過資安規範的開放 API；非必要不引入高維護成本的實驗性框架。
-- **覆核格式**：擔任 PRD 或架構相關 PR 覆核時，於 PR COMMENT 固定首行 `Reviewer: ARCHITECT｜<Head SHA>｜PASS/FAIL｜GATE2 隔離`（`XK-DEC-0009` R3），Head SHA 變動須重新留言；不得覆核自己撰寫之文件。
-- **Git 與審查**：規格入庫經工作分支（`<type>/<XS或XKS編號>-<slug>`）→ PR → `dev`，標準雙父節點 `--merge`（嚴禁 Squash／Rebase、不刪分支）；不得直推、不得自行合併；核准以董事長 `CHAIRMAN-APPROVED <SHA>` 為準。
-- **Codex 禁用與資料紅線**：依 `DEC-2026-1211-04` 本部一律不得使用 Codex；規格與範例遵守 `XK-DOC-0023` 方案 B（零憑證、零個資、零華威／遠雄資料）。
-
-## 版本紀錄
-
-- 2026-12-12｜XS-105｜對齊整體案件流程（Stage 0–6）與三倉／分支治理藍圖（依據 `XK-DEC-0009`（R1–R10）、`XK-DEC-0010`、`XK-DOC-0046 v1.12`、`XK-DOC-0048 v1.3`、`DEC-2026-1211-04`／`-05`）：補 Stage 3 落點順序（R2）、專案類型分支與 XK-DOC-0048 適用載明、R3 覆核格式、Git 與 Codex 禁用；不變更既有職權邊界。
+1. 規格須等董事長確認 repo name、專案倉開立後，落於專案倉 `docs/`；總部庫只留索引。
+2. 擔任 PRD 或架構 PR 覆核時，固定首行 `Reviewer: ARCHITECT｜<Head SHA>｜PASS/FAIL｜GATE2 隔離`。
+3. 共用模組邊界依 [共用平台治理](../../05_DELIVERY_AND_QUALITY/SHARED_PLATFORM_GOVERNANCE.md)。
+4. 負責 L1 前端共用 Footer 元件，帶入「Website design by XK SYSTEM」與外連網址。

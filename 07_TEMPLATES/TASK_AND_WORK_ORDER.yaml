@@ -4,14 +4,14 @@
 # 資安：本工單嚴禁寫入任何正式／UAT 環境帳密、憑證或 Token；環境資訊僅引用專案夾 env-links.md（Google Drive 權限連結）。
 # ==============================================================================
 
-task_id: "XKS-2026-0001" # 由 TASK_INTAKE_GATE 依 MAX+1 產生之唯一編號
+task_id: "XKS-2026-0001" # 由 GM 任務入口（GM_ROUTING_MANUAL §2）依 MAX+1 產生之唯一編號
 project_id: "PROJ-2026-001" # 關聯專案編號（若為獨立單次任務可填 N/A）
 created_at: "2026-12-11T15:30:00+08:00"
 updated_at: "2026-12-11T15:30:00+08:00"
 
 # 1. 任務來源與雙入口追蹤
 source:
-  channel: "direct" # 僅限: direct (董事長直達) | secretary (私人管家轉發) | gm_proactive (CEO主動巡檢)
+  channel: "direct" # 僅限: direct (董事長直達) | secretary (經公司收件匣轉交) | gm_proactive (CEO主動巡檢)
   requester: "chairman"
   inbox_ref: "" # 若來自秘書轉發，填寫原 pending 檔名以供稽核
 

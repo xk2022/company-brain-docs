@@ -28,3 +28,21 @@
 
 - **只傳遞三樣資料**：`凍結版 PRD 規格` ＋ `實際產出之程式碼/部署預覽` ＋ `編譯測試日誌`。
 - **不傳遞開發者的主觀辯解**，要求審查者以「尋找潛在問題（Red-Team Mindset）」的角度冷靜執行驗證。
+
+---
+
+## 四、 GATE 與分支流程對應（2026-12-12／12-14 董事長裁示）
+
+| 節點 | 執行 | 通過後 |
+| --- | --- | --- |
+| GATE 1 | 工程開發部對每張卡自檢，附原始日誌開 PR | GM 覆核並合併進 `dev`，再合併 `dev` → `release/dev` |
+| GATE 2 | 品保與資安部審查 `release/dev`（QA、SECURITY 各自留固定首行評論） | GM 合併進 `sit`，再合併進 `release/sit` |
+| GATE 3 | GM 商業終審 | 呈董事長核准 `uat`／`release/uat`，核准後 GM 合併、維運商務部部署 |
+
+只有 GM 能合併；一律標準雙父節點 `--merge`，禁 Squash／Rebase，保留分支。完整流程見 [GM 派工路由 §5](../01_EXECUTIVE/GM_ROUTING_MANUAL.md)。
+
+## 五、 GATE 2 常駐必查項
+
+1. 頁尾含「Website design by XK SYSTEM」品牌簽名與外連網址（目標網址待董事長確認）。
+2. 後端 Spring Boot 4.2.x（Java 21）、PostgreSQL 17.x、DB TLS（`sslmode=verify-full`、`channelBinding=require`、憑證限 RSA／ECDSA，禁用 Ed25519）。
+3. 零憑證、零個資、零華威／遠雄資料、零客戶簽名檔入庫（`XK-DOC-0023` 方案 B）。
