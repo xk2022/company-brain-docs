@@ -1,9 +1,11 @@
 ---
-status: 待核准
+status: 已生效
+approved_on: "2026-12-16"
+approval_evidence: "董事長 2026-12-16 17:31（Asia/Taipei）逐份核准裁示，登記於 company-brain-docs 文件狀態核准 PR（doc/cb-status-ratify-20261216）"
 ---
 # 技能切片：客戶需求訪談與 PRD 規格凍結 (discovery_and_prd.md)
 
-> **狀態：待核准**【待董事長核准後執行】｜尚無董事長核准證據；待董事長確認或補登核准證據。
+> **狀態：已生效**｜核准日：2026-12-16｜證據：董事長 2026-12-16 17:31（Asia/Taipei）逐份核准裁示，登記於 company-brain-docs 文件狀態核准 PR（doc/cb-status-ratify-20261216）
 
 - **適用角色**：`SALES_AGENT`｜**產出物**：《專案功能規格書 (PRD)》
 

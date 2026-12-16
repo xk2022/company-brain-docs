@@ -1,9 +1,11 @@
 ---
-status: 待核准
+status: 已生效
+approved_on: "2026-12-16"
+approval_evidence: "董事長 2026-12-16 17:32（Asia/Taipei）逐份核准裁示，登記於 company-brain-docs 文件狀態核准 PR（doc/cb-status-ratify-20261216）"
 ---
 # 技能切片：Angular 前端工程與 SEO/RWD 開發 (frontend_angular.md)
 
-> **狀態：待核准**【待董事長核准後執行】｜尚無董事長核准證據；待董事長確認或補登核准證據。
+> **狀態：已生效**｜核准日：2026-12-16｜證據：董事長 2026-12-16 17:32（Asia/Taipei）逐份核准裁示，登記於 company-brain-docs 文件狀態核准 PR（doc/cb-status-ratify-20261216）
 
 > **指標**：技術選型、技術公版與前端政策以總部庫 [architecture.md](https://github.com/xk2022/xplore-kaleidoscope/blob/main/06_engineering/architecture.md)（XK-DOC-0045）為準；本切片只寫做法。
 
@@ -17,7 +19,7 @@ status: 待核准
 3. **響應式設計（RWD）**：嚴格驗證 `375px`（手機）、`768px`（平板）與 `1440px`（桌面）三種斷點，確保無水平捲軸破版。
 4. **表單與環境變數**：所有客戶詢價表單須實作 Reactive Forms 前端驗證與防重複提交鎖定；API Base URL 一律讀取 `environment.ts`，嚴禁寫死硬編碼網址或金鑰。
 
-## 2. 提交審查前自測清單 (Quality Gate L1)
+## 2. 提交審查前自測清單 (GATE 1)
 
 - 執行 `ng lint` 零 Error、零 Warning。
 - 執行 `ng build --configuration production` 成功編譯無報錯，並將完整終端機輸出 Log 附於交付回執。

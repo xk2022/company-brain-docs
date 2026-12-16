@@ -1,9 +1,11 @@
 ---
-status: 待核准
+status: 已生效
+approved_on: "2026-12-16"
+approval_evidence: "董事長 2026-12-16 17:33（Asia/Taipei）逐份核准裁示，登記於 company-brain-docs 文件狀態核准 PR（doc/cb-status-ratify-20261216）"
 ---
 # 技能切片：問題根因診斷與自動化測試補強 (debugging_and_testing.md)
 
-> **狀態：待核准**【待董事長核准後執行】｜尚無董事長核准證據；待董事長確認或補登核准證據。
+> **狀態：已生效**｜核准日：2026-12-16｜證據：董事長 2026-12-16 17:33（Asia/Taipei）逐份核准裁示，登記於 company-brain-docs 文件狀態核准 PR（doc/cb-status-ratify-20261216）
 
 - **適用角色**：`DEVELOPER_AGENT`｜**適用場景**：`REWORK` 缺陷修復與測試覆蓋率補強
 
@@ -15,4 +17,4 @@ status: 待核准
 
 ## 2. `GATE 1` 硬證據打包規範
 
-- 提交重新審查（`REVIEW`）前，必須重新執行完整建置與測試指令（`npm run build` / `./mvnw test`），擷取最新輸出 Log 並更新 `xplore-kaleidoscope/20_memory/02_TASKS/` 工單中的 `hard_evidence` 欄位。
+- 提交重新審查（`REVIEW`）前，必須重新執行完整建置與測試指令（`npm run build` / `./mvnw test`），擷取最新輸出 Log 並更新該專案倉庫工單中的 `hard_evidence` 欄位（依專案歷程記錄規範，開倉後修復與迭代紀錄一律存放於專案倉庫，總部庫僅留索引）。

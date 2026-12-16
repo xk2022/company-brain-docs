@@ -1,11 +1,13 @@
 ---
-status: 待核准
+status: 已生效
+approved_on: "2026-12-16"
+approval_evidence: "董事長 2026-12-16 17:32（Asia/Taipei）逐份核准裁示，登記於 company-brain-docs 文件狀態核准 PR（doc/cb-status-ratify-20261216）"
 ---
 # 技能切片：傳產客戶開發、開發信與 LINE 追蹤 (lead_gen_and_followup.md)
 
-> **狀態：待核准**【待董事長核准後執行】｜尚無董事長核准證據；待董事長確認或補登核准證據。
+> **狀態：已生效**｜核准日：2026-12-16｜證據：董事長 2026-12-16 17:32（Asia/Taipei）逐份核准裁示，登記於 company-brain-docs 文件狀態核准 PR（doc/cb-status-ratify-20261216）
 
-- **適用角色**：`SALES_AGENT`｜**參考規範**：`XK-DOC-0023` 方案 B（嚴禁名單本體與個資入庫）
+- **適用角色**：`SALES_AGENT`、傳產客戶獵頭專員｜**參考規範**：`XK-DOC-0023` 方案 B（嚴禁名單本體與個資入庫）
 
 ## 1. 傳產目標客戶篩選與評分
 
