@@ -42,3 +42,4 @@
 3. **型別與輸入安全**：前端 TypeScript 嚴禁濫用 `any`；Spring Boot 外部輸入須經 DTO Validation。
 4. **環境組態分離**：嚴禁寫死網域、Port、API Key 或資料庫帳密；一律以環境變數注入，正式與 UAT 憑證依 `SECURITY_AND_PRIVACY.md` 不入庫，僅留 `env-links.md` Google Drive 連結。
 5. **發布核准**：UAT 與 Production 之每次發布皆須呈報董事長人工核准（見 `AUTHORITY_AND_APPROVAL.md`）。
+6. **頁尾品牌簽名（2026-12-13 董事長裁示）**：XK SYSTEM 交付的每一套系統（含既有專案補齊與所有新專案）網頁底部須加入「Website design by XK SYSTEM」與外連網址（目標網址待董事長確認）。設計部納入設計系統公版、系統架構部納入 L1 前端共用 Footer 元件、工程開發部套用、品保與資安部於 GATE 2 必查。

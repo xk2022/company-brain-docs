@@ -11,7 +11,7 @@
 
 ### 正常流轉狀態（9 態）
 
-1. **`RECEIVED`**：GM 透過 `TASK_INTAKE_GATE` 接收任務，完成去重與唯一編號立案。
+1. **`RECEIVED`**：GM 依 [GM 派工路由 §2](../01_EXECUTIVE/GM_ROUTING_MANUAL.md) 接收任務，完成去重與唯一編號立案。
 2. **`ANALYZING`**：GM 或 `SALES`/`ARCHITECT` 正在分析需求、評估風險、Token 預算與驗收標準。
 3. **`APPROVAL_PENDING`**：觸及董事長核准紅線（報價、合約、文件 PR 合併 `main`、正式上線〔PROD 發布標準兩親 `--merge` 入 `release/prod`，禁止程式分支 Merge 到 `main`〕、熔斷升級），等待董事長批示。
 4. **`ASSIGNED`**：GM 已指派唯一執行者（`owner`）、獨立覆核人（`reviewer`）與微技能切片，等待開工。

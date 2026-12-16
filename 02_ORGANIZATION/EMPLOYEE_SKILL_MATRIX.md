@@ -2,7 +2,7 @@
 
 - **文件編號**：XK-ORG-002
 - **層級**：L2（GM 點將與 Context 切片路由核心依據）
-- **設計原則**：員工身份固定（`prompts/`）、微技能獨立（`03_SKILLS/`）、按任務精準載入 1～2 份切片，杜絕技能混雜與越權。
+- **設計原則**：員工身份固定（`departments/` 部門角色卡）、微技能獨立（`03_SKILLS/`）、按任務精準載入 1～2 份切片，杜絕技能混雜與越權。
 
 ---
 
@@ -16,12 +16,13 @@
 | **`DEVELOPER_AGENT`** | • `engineering/frontend_nextjs.md`<br>• `engineering/backend_springboot.md`<br>• `engineering/debugging_and_testing.md`          | 單元測試撰寫、本地 Build 驗證               | 1. **嚴禁擔任自己作品的唯一驗收者**。<br>2. 嚴禁直接推送 `dev` 或 `main` 分支。<br>3. 嚴禁在程式碼寫死任何憑證或金鑰。<br>4. 後端一律固定 **Spring Boot 4.2.x（Java 21）**，不得回退 3.x（2026-12-12 董事長裁示）。 | `QA_AGENT` ＋ `SECURITY_AGENT`              |
 | **`QA_AGENT`**        | • `qa_security/functional_rwd_qa.md`                                                                                             | 邊界條件測試、PR 經手紀錄格式查核           | 1. **禁止直接修改開發者程式碼**（僅產出缺陷清單退回 `REWORK`）。<br>2. **沒有測試日誌或截圖硬證據，嚴禁給予 `PASS`**。 | `GM`（執行 L3 商業終審）                    |
 | **`SECURITY_AGENT`**  | • `qa_security/owasp_security_audit.md`                                                                                          | Git 敏感資訊掃描、部署前安全檢核            | 1. 禁止自行批准高風險資安例外（須升級董事長裁決）。<br>2. 禁止覆核自己參與設計的模組。                                 | `GM`（正式環境上線須董事長放行）            |
-| **`OPS_AGENT`**       | • `operations/project_and_handover.md`<br>• `operations/maintenance_and_upsell.md`                                               | 報價單草擬、合約檢核、毛利與 Token 成本結算 | 1. 禁止未經董事長核准對外寄送報價或合約。<br>2. 禁止將公司「報價底價」寫入經手紀錄。<br>3. 禁止自行修改工程驗收結果。  | `GM`（報價、合約與正式上線須董事長核准）    |
+| **`OPS_AGENT`**       | • `operations/project_and_handover.md`<br>• `operations/maintenance_upsell.md`                                               | 報價單草擬、合約檢核、毛利與 Token 成本結算 | 1. 禁止未經董事長核准對外寄送報價或合約。<br>2. 禁止將公司「報價底價」寫入經手紀錄。<br>3. 禁止自行修改工程驗收結果。  | `GM`（報價、合約與正式上線須董事長核准）    |
+| **`HEADHUNTER`**（傳產客戶獵頭專員） | • `sales_marketing/lead_gen_and_followup.md`<br>• `sales_marketing/website_audit.md` | 商機來源調研、官網初檢、去識別化交接表 | 開發信只出草稿，不外寄 | 開發信只出草稿，不外寄 |
 
 ---
 
 ## 二、 員工啟用與釋放鐵律 (Activation & Release Policy)
 
 1. **按需喚醒**：僅在 `GM` 確立 `WORK_ORDER` 後喚醒對應角色，不常駐、不空轉。
-2. **上下文最小化**：每次喚醒僅允許注入 `1 份 prompts/{ROLE}_AGENT.md` ＋ `1～2 份 03_SKILLS/` 切片 ＋ 該任務之輸入文件路徑。
+2. **上下文最小化**：每次喚醒僅允許注入 `1 份部門角色卡` ＋ `1～2 份 03_SKILLS/` 切片 ＋ 該任務之輸入文件路徑。
 3. **用完即走**：任務產出寫回 `xplore-kaleidoscope` 或 `xksystem-projects` 並完成 Git Commit 後，立即結束該角色對話上下文。
