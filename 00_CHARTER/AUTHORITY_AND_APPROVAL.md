@@ -1,5 +1,3 @@
-> **CB-ARCH-001｜制度候選，尚未生效。** 現行核准紅線保留。V2角色職責分解見 [角色權限矩陣](../02_ORGANIZATION/ROLE_PERMISSION_MATRIX.md)；表中GM自主權指在既有權限內立案與正式調度，不授予GM代其他角色操作、代QA／SECURITY PASS或代DEVELOPER送Codex。
-
 # 權力結構、授權邊界與核准制度 (AUTHORITY_AND_APPROVAL.md)
 
 - **文件編號**：XK-CHARTER-002

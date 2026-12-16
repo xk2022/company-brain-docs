@@ -1,5 +1,3 @@
-> **CB-ARCH-001｜制度候選，尚未生效。** V2職責候選依 [商務交接契約](V2_COMMERCIAL_HANDOFF.md) 分由SALES需求、FINANCE計算／請款、ADMIN合約／核准紀錄、CUSTOMER_SUCCESS UAT／售後、GM協調。既有合約、價格與人工核准義務不變。
-
 # 商業模式、目標客群與服務目錄 (BUSINESS_AND_CATALOG.md)
 
 - **文件編號**：XK-BIZ-001

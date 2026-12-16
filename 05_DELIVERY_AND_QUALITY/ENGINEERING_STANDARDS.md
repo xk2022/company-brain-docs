@@ -1,5 +1,3 @@
-> **CB-ARCH-001｜制度候選，尚未生效。** 現行工程權威不變；V2僅補 [共用平台責任](SHARED_PLATFORM_GOVERNANCE.md) 指標。另案PR32仍是未合併候選，不在本案套用或覆寫其工程規劃；Skill索引的既有缺口敘述應以實際檔案核對，不據此推定技術能力已驗收。
-
 # 工程開發指引指標頁 (ENGINEERING_STANDARDS.md)
 
 - **文件編號**：XK-DEL-002

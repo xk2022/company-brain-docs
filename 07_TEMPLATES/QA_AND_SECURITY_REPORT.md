@@ -1,5 +1,3 @@
-> **CB-ARCH-001｜制度候選，尚未生效。** V2審查報告需另列technical_review與formal_gate、工具適用依據、固定完整Head／Tree、作者與reviewer隔離、未驗事項；未取得正式授權及證據不可複製範例PASS。QA與SECURITY分別判定，GM無代簽權。
-
 # 獨立品質保證與資安審查報告 (QA_AND_SECURITY_REPORT.md)
 
 - **審查工單編號**：XKS-2026-XXXX

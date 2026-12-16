@@ -1,5 +1,3 @@
-> **CB-ARCH-001｜制度候選，尚未生效。** 下列範例數字／PASS非本案結果。V2使用 [任務交接範本](V2_TASK_HANDOFF.md)，據實記UNKNOWN／待驗；獨立工具授權未具不得填正式PASS；原模板經手欄位及禁止底價要求保留。
-
 # 經手紀錄標準格式、PR 必附片段與結案毛利結算 (HANDLING_RECORD_AND_PR.md)
 
 - **依據規範**：`ops-dept/handling-record-format.md`（升級 v1.0 正式版）、`SECURITY_AND_PRIVACY.md`（嚴禁寫入報價底價）。
