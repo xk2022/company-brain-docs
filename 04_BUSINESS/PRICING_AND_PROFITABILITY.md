@@ -58,7 +58,7 @@ $$\text{專案建議報價 } (P) = \left( B_{\text{base}} + \sum F_i \times W_i 
 
 ---
 
-## 四、 XK SYSTEM 價目表 V1.1（XK Order）同步【草稿待董事長核准後執行】
+## 四、 XK SYSTEM 價目表 V1.1（XK Order）同步
 
 > 狀態：已生效。內部商務文件草稿，僅供內部使用。完整價目以總部庫 `03_services/price-list-v1.1.md`（XK-DOC-0085，已生效）為準。金額一律**暫定**。
 
