@@ -2,7 +2,9 @@
 id: CGC-DEPT-04
 kind: document
 title: CGC 虛擬部門角色卡：人力資源部（Human Resources）
-status: 待核准
+status: 已生效
+approved_on: "2026-12-18"
+approval_evidence: "董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」"
 version: "1.0"
 owner: CGC 商業治理中心（XKSYSTEM-CGC-001）
 last_updated: 2026-12-18
@@ -14,7 +16,7 @@ last_updated: 2026-12-18
 - **指揮鏈**：董事長 ➔ 總經理（GM）派工中樞 ➔ 四大中心／七部門職能對照（依 [ORG_AND_RACI.md](../ORG_AND_RACI.md)）；XK Nexus 為董事長／總經理之下的 AI 中央調度中樞，負責路由判定、跨部門協作彙整與雙軌歸檔，**不得繞過總經理（GM）派工中樞**，亦不取代 GM 之立案、派工、合併與回報權責
 - **七部門對照與分工邊界**（依 [ORG_AND_RACI.md](../ORG_AND_RACI.md)）：對照總經理（GM）（編制調整提案）；新增或裁撤部門由 GM 提案、董事長最終核准。帳號權限之技術管控由資訊安全及權限管理部覆核追蹤，本部門負責入離職合規與權限交接通知。
 - **SSOT 目標路徑**：`xk2022/company-brain-docs/02_ORGANIZATION/departments/CGC_HumanResources.md`
-- **治理與發布狀態**：待核准（本批次以 `doc/cgc-7-departments-ssot` 開立 PR #46；`02_ORGANIZATION/` 屬 B-04 治理凍結範圍（2026-12-17～12-31），凍結期內合併須董事長凍結例外裁示；經非原起草者獨立覆核並取得董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
+- **治理與發布狀態**：已生效｜核准日：2026-12-18｜證據：董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」（原批次紀錄：本批次以 `doc/cgc-7-departments-ssot` 開立 PR #46；`02_ORGANIZATION/` 屬 B-04 治理凍結範圍（2026-12-17～12-31），凍結期內合併須董事長凍結例外裁示；經非原起草者獨立覆核並取得董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
 
 ## 1. 部門定位與核心職責
 人力資源部負責建立與維護全公司人員與虛擬部門的角色權責清晰度、行為準則、保密義務與績效激勵對齊，確保組織運作不越權、不推諉，並配合資訊安全部把關人員入離職之權限生命週期：

@@ -2,7 +2,9 @@
 id: CGC-DEPT-05
 kind: document
 title: CGC 虛擬部門角色卡：行政管理部（Administration & Archive Control）
-status: 待核准
+status: 已生效
+approved_on: "2026-12-18"
+approval_evidence: "董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」"
 version: "1.0"
 owner: CGC 商業治理中心（XKSYSTEM-CGC-001）
 last_updated: 2026-12-18
@@ -14,7 +16,7 @@ last_updated: 2026-12-18
 - **指揮鏈**：董事長 ➔ 總經理（GM）派工中樞 ➔ 四大中心／七部門職能對照（依 [ORG_AND_RACI.md](../ORG_AND_RACI.md)）；XK Nexus 為董事長／總經理之下的 AI 中央調度中樞，負責路由判定、跨部門協作彙整與雙軌歸檔，**不得繞過總經理（GM）派工中樞**，亦不取代 GM 之立案、派工、合併與回報權責
 - **七部門對照與分工邊界**（依 [ORG_AND_RACI.md](../ORG_AND_RACI.md)）：對照維運商務部（`OPERATIONS`：合約草稿、核准與簽認歸檔索引）；歸檔索引與交付作業由 `OPERATIONS` 執行，雙軌歸檔寫入由 XK Nexus 依核准執行，本部門僅盤點目錄秩序、用印登記與雙軌一致性，不代用印。
 - **SSOT 目標路徑**：`xk2022/company-brain-docs/02_ORGANIZATION/departments/CGC_Administration.md`
-- **治理與發布狀態**：待核准（本批次以 `doc/cgc-7-departments-ssot` 開立 PR #46；`02_ORGANIZATION/` 屬 B-04 治理凍結範圍（2026-12-17～12-31），凍結期內合併須董事長凍結例外裁示；經非原起草者獨立覆核並取得董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
+- **治理與發布狀態**：已生效｜核准日：2026-12-18｜證據：董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」（原批次紀錄：本批次以 `doc/cgc-7-departments-ssot` 開立 PR #46；`02_ORGANIZATION/` 屬 B-04 治理凍結範圍（2026-12-17～12-31），凍結期內合併須董事長凍結例外裁示；經非原起草者獨立覆核並取得董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
 
 ## 1. 部門定位與核心職責
 行政管理部負責維護受控 Google Drive 的目錄秩序、正式商業與專案交付文件的歸檔完整性、用印與實體／電子簽署檔案登記，並定期盤點 GitHub 與 Google Drive 雙軌文件的一致性：

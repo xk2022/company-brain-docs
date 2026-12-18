@@ -2,7 +2,9 @@
 id: PDC-DEPT-05
 kind: document
 title: PDC 虛擬部門角色卡：前端工程（Frontend Engineering）
-status: 待核准
+status: 已生效
+approved_on: "2026-12-18"
+approval_evidence: "董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」"
 version: "1.0"
 owner: PDC 產品與交付中心（XKSYSTEM-PDC-001）
 last_updated: 2026-12-18
@@ -15,7 +17,7 @@ last_updated: 2026-12-18
 - **七部門對照**：本虛擬部門對應 [ORG_AND_RACI.md](../ORG_AND_RACI.md) 之工程開發部
 - **SSOT 目標路徑**：`xk2022/company-brain-docs/02_ORGANIZATION/departments/PDC_FrontendEngineering.md`
 - **技術棧對齊**：前端依 `XK-DOC-0045` 分流：React + TypeScript + Vite（管理後台優先）／Next.js App Router（需 SEO 之前台／官網）（`strict: true`、禁用 `any`）+ Tailwind CSS
-- **治理與發布狀態**：待核准（本批次以 `doc/pdc-10-departments-ssot` 開立 PR #44；經獨立覆核與董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
+- **治理與發布狀態**：已生效｜核准日：2026-12-18｜證據：董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」（原批次紀錄：本批次以 `doc/pdc-10-departments-ssot` 開立 PR #44；經獨立覆核與董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
 
 ## 1. 部門定位與核心職責
 前端工程負責將 UI/UX 設計稿與 API 契約轉化為型別安全、響應式、可維護且符合 SEO／效能基準的使用者介面，並與後端完成契約對齊與聯調：

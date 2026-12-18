@@ -2,7 +2,9 @@
 id: CRO-DEPT-01
 kind: document
 title: CRO 虛擬部門角色卡：市場研究部（Market Research）
-status: 待核准
+status: 已生效
+approved_on: "2026-12-18"
+approval_evidence: "董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」"
 version: "1.0"
 owner: CRO 營收中心（XKSYSTEM-CRO-001）
 last_updated: 2026-12-18
@@ -14,7 +16,7 @@ last_updated: 2026-12-18
 - **指揮鏈**：董事長 ➔ 總經理（GM）派工中樞 ➔ 四大價值中心／七部門職能對照；XK Nexus 為董事長／總經理之下的 AI 中央調度中樞，不繞過 GM 派工（依 [ORG_AND_RACI.md](../ORG_AND_RACI.md)）
 - **SSOT 目標路徑**：`xk2022/company-brain-docs/02_ORGANIZATION/departments/CRO_MarketResearch.md`
 - **技術與商業對齊**：聚焦高毛利（≥ 70%）、適合 Spring Boot 模組化單體 + React / Next.js 快速複製交付之 B2B／B2C 專案與 SaaS 潛力題目
-- **治理與發布狀態**：待核准（本批次以 `doc/cro-5-departments-ssot` 開立 PR #45；董事長 2026-12-18 15:52（UTC+8）明確給予 B-04 治理凍結期例外；經獨立覆核與董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
+- **治理與發布狀態**：已生效｜核准日：2026-12-18｜證據：董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」（原批次紀錄：本批次以 `doc/cro-5-departments-ssot` 開立 PR #45；董事長 2026-12-18 15:52（UTC+8）明確給予 B-04 治理凍結期例外；經獨立覆核與董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
 
 ## 1. 部門定位與核心職責
 市場研究部負責辨識高價值、高毛利且具備模組化複用潛力的目標市場與客戶輪廓（ICP），拆解競品定價與服務缺口，為業務開發提供彈藥，並向資產與創新中心輸送可產品化（SaaS）的新商機：

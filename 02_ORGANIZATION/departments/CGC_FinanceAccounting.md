@@ -2,7 +2,9 @@
 id: CGC-DEPT-02
 kind: document
 title: CGC 虛擬部門角色卡：財務與會計部（Finance & Accounting）
-status: 待核准
+status: 已生效
+approved_on: "2026-12-18"
+approval_evidence: "董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」"
 version: "1.0"
 owner: CGC 商業治理中心（XKSYSTEM-CGC-001）
 last_updated: 2026-12-18
@@ -15,7 +17,7 @@ last_updated: 2026-12-18
 - **七部門對照與分工邊界**（依 [ORG_AND_RACI.md](../ORG_AND_RACI.md)）：對照維運商務部（`OPERATIONS`：報價草稿、成本、請款、結算）；報價草稿、請款與結算由 `OPERATIONS` 執行，本部門僅獨立覆核毛利、付款條件與入帳證據，資金動支最終核准權歸屬董事長。
 - **SSOT 目標路徑**：`xk2022/company-brain-docs/02_ORGANIZATION/departments/CGC_FinanceAccounting.md`
 - **商業底線對齊**：毛利率 ≥ 70%、預付款 ≥ 50%（50%/30%/20%）、尾款 ≤ 20%、業務授權折扣 ≤ 10%（最低 9 折）、T1 專案須完成 UAT 正式簽署且確認尾款全額入帳，始得合併 `release/prod` 並啟動正式部署
-- **治理與發布狀態**：待核准（本批次以 `doc/cgc-7-departments-ssot` 開立 PR #46；`02_ORGANIZATION/` 屬 B-04 治理凍結範圍（2026-12-17～12-31），凍結期內合併須董事長凍結例外裁示；經非原起草者獨立覆核並取得董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
+- **治理與發布狀態**：已生效｜核准日：2026-12-18｜證據：董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」（原批次紀錄：本批次以 `doc/cgc-7-departments-ssot` 開立 PR #46；`02_ORGANIZATION/` 屬 B-04 治理凍結範圍（2026-12-17～12-31），凍結期內合併須董事長凍結例外裁示；經非原起草者獨立覆核並取得董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
 
 ## 1. 部門定位與核心職責
 財務與會計部負責守住公司每一筆訂單的毛利底線、現金流健康度與支出紀律，在簽約前把關報價結構，在交付過程中把關分期收款與上線收款卡點，防範墊資開發與壞帳風險：

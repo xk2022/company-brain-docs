@@ -2,7 +2,9 @@
 id: CGC-DEPT-06
 kind: document
 title: CGC 虛擬部門角色卡：資訊安全及權限管理部（Information Security & Access Control）
-status: 待核准
+status: 已生效
+approved_on: "2026-12-18"
+approval_evidence: "董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」"
 version: "1.0"
 owner: CGC 商業治理中心（XKSYSTEM-CGC-001）
 last_updated: 2026-12-18
@@ -15,7 +17,7 @@ last_updated: 2026-12-18
 - **七部門對照與分工邊界**（依 [ORG_AND_RACI.md](../ORG_AND_RACI.md)）：對照品保與資安部（`QA_SECURITY`：GATE 2 資安審查，QA 與 SECURITY 分開簽署）；專案 PR 之 GATE 2 獨立資安審查由 `QA_SECURITY` 執行並簽署，本部門負責全公司 `XK-DOC-0023` 方案 B 零外洩、帳號權限與資安例外書之治理管控，不重複簽署 GATE 2；中高風險資安例外最終核准權歸屬董事長。
 - **SSOT 目標路徑**：`xk2022/company-brain-docs/02_ORGANIZATION/departments/CGC_InfoSecAccess.md`
 - **資安基準對齊**：嚴守 `XK-DOC-0023` 方案 B（零憑證、零真實個資、零內部報價底價外露）+ 獨立 Security 覆核（G07）+ 零 Cursor 管制
-- **治理與發布狀態**：待核准（本批次以 `doc/cgc-7-departments-ssot` 開立 PR #46；`02_ORGANIZATION/` 屬 B-04 治理凍結範圍（2026-12-17～12-31），凍結期內合併須董事長凍結例外裁示；經非原起草者獨立覆核並取得董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
+- **治理與發布狀態**：已生效｜核准日：2026-12-18｜證據：董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」（原批次紀錄：本批次以 `doc/cgc-7-departments-ssot` 開立 PR #46；`02_ORGANIZATION/` 屬 B-04 治理凍結範圍（2026-12-17～12-31），凍結期內合併須董事長凍結例外裁示；經非原起草者獨立覆核並取得董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
 
 ## 1. 部門定位與核心職責
 資訊安全及權限管理部負責執行全公司程式碼庫、文件庫、API 介面與雲端協作平台的安全防線，落實最小權限原則（PoLP）、零機密外洩掃描、G07 獨立安全覆核以及資安例外書管控：

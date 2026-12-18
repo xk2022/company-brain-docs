@@ -2,7 +2,9 @@
 id: CGC-DEPT-03
 kind: document
 title: CGC 虛擬部門角色卡：法務與合約管理部（Legal & Contract Management）
-status: 待核准
+status: 已生效
+approved_on: "2026-12-18"
+approval_evidence: "董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」"
 version: "1.0"
 owner: CGC 商業治理中心（XKSYSTEM-CGC-001）
 last_updated: 2026-12-18
@@ -15,7 +17,7 @@ last_updated: 2026-12-18
 - **七部門對照與分工邊界**（依 [ORG_AND_RACI.md](../ORG_AND_RACI.md)）：對照維運商務部（`OPERATIONS`：合約草稿、核准與簽認歸檔索引）；合約草稿由 `OPERATIONS` 起草，本部門僅審查條款風險並提出修訂建議草稿，合約簽署與用印最終核准權歸屬董事長，`OPERATIONS` 不代簽署用印。
 - **SSOT 目標路徑**：`xk2022/company-brain-docs/02_ORGANIZATION/departments/CGC_LegalContract.md`
 - **商業與風險對齊**：鎖定驗收條款、CR 4 小時微調上限、保固邊界、背景智財保留與違約賠償上限
-- **治理與發布狀態**：待核准（本批次以 `doc/cgc-7-departments-ssot` 開立 PR #46；`02_ORGANIZATION/` 屬 B-04 治理凍結範圍（2026-12-17～12-31），凍結期內合併須董事長凍結例外裁示；經非原起草者獨立覆核並取得董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
+- **治理與發布狀態**：已生效｜核准日：2026-12-18｜證據：董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」（原批次紀錄：本批次以 `doc/cgc-7-departments-ssot` 開立 PR #46；`02_ORGANIZATION/` 屬 B-04 治理凍結範圍（2026-12-17～12-31），凍結期內合併須董事長凍結例外裁示；經非原起草者獨立覆核並取得董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
 
 ## 1. 部門定位與核心職責
 法務與合約管理部負責審查對外專案合約、保密協議（NDA）、合作夥伴協議及採購條款，識別潛在商務與履約風險，確保公司交付邊界、智慧財產權與責任上限獲得充分保護：

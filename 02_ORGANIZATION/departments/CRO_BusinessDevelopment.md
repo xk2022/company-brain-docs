@@ -2,7 +2,9 @@
 id: CRO-DEPT-03
 kind: document
 title: CRO 虛擬部門角色卡：業務開發部（Business Development）
-status: 待核准
+status: 已生效
+approved_on: "2026-12-18"
+approval_evidence: "董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」"
 version: "1.0"
 owner: CRO 營收中心（XKSYSTEM-CRO-001）
 last_updated: 2026-12-18
@@ -14,7 +16,7 @@ last_updated: 2026-12-18
 - **指揮鏈**：董事長 ➔ 總經理（GM）派工中樞 ➔ 四大價值中心／七部門職能對照；XK Nexus 為董事長／總經理之下的 AI 中央調度中樞，不繞過 GM 派工（依 [ORG_AND_RACI.md](../ORG_AND_RACI.md)）
 - **SSOT 目標路徑**：`xk2022/company-brain-docs/02_ORGANIZATION/departments/CRO_BusinessDevelopment.md`
 - **商業底線對齊**：毛利率 ≥ 70%、預付款 ≥ 50%（50%/30%/20%）、尾款 ≤ 20%、業務授權折扣 ≤ 10%（最低 9 折）
-- **治理與發布狀態**：待核准（本批次以 `doc/cro-5-departments-ssot` 開立 PR #45；董事長 2026-12-18 15:52（UTC+8）明確給予 B-04 治理凍結期例外；經獨立覆核與董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
+- **治理與發布狀態**：已生效｜核准日：2026-12-18｜證據：董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」（原批次紀錄：本批次以 `doc/cro-5-departments-ssot` 開立 PR #45；董事長 2026-12-18 15:52（UTC+8）明確給予 B-04 治理凍結期例外；經獨立覆核與董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
 
 ## 1. 部門定位與核心職責
 業務開發部負責將潛在線索轉化為高毛利、條款安全且交付可控的正式合約訂單，並在報價階段即與產品與交付中心（PDC）及商業治理中心（CGC）緊密對齊：
