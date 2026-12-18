@@ -1,4 +1,7 @@
 ---
+id: XK-EXEC-004
+kind: document
+title: 總經理派工路由手冊
 status: 已生效
 approved_on: "2026-12-16"
 approval_evidence: "[PR #34 CHAIRMAN-APPROVED c88314c](https://github.com/xk2022/company-brain-docs/pull/34#issuecomment-7760534232)（總經理依董事長 2026-12-16 13:23 授權轉錄）"
@@ -31,6 +34,8 @@ authority_for: ["Bot 協作協定（XK SYSTEM 公司專屬管理規則）"]
 
 ## 2. 任務入口與立案
 
+**V2.0 指揮鏈：董事長 → GM → 七部門。** Gemini 首席管家依總部庫 [前端轉譯規格包入口（00_governance/）](https://github.com/xk2022/xplore-kaleidoscope/tree/main/00_governance/) 整理董事長交辦內容，經公司收件匣轉交 GM。由 GM 統一立案、派工與回報，首席管家不得直接派工或代為核准。
+
 1. **合法入口**：董事長直接交辦（`direct`）；或經公司收件匣 `xplore-kaleidoscope/20_memory/00_INBOX/pending/` 轉交（`secretary`）；或 GM 主動巡檢提出（`gm_proactive`）。其他助理只能投遞收件匣與唯讀查詢進度，不得建工單、指揮部門或代董事長核准。外部客戶詢價先交業務與需求部評估，不直接開開發單。
 2. **去重**：掃描 `20_memory/02_TASKS/active/`、`03_PROJECTS/` 與近 7 天 `00_INBOX/processed/`。同一件事只立一案（重複者移 processed 並註記 `merged_into`）；既有專案追加需求走變更管理（CR）建子任務。
 3. **配號**：掃描 `02_TASKS/`（active／completed／blocked）取當年最大流水號＋1（`XKS-YYYY-NNNN`），不得憑記憶編號。
@@ -40,6 +45,8 @@ authority_for: ["Bot 協作協定（XK SYSTEM 公司專屬管理規則）"]
 **新案件強制 SOP（XK-DEC-0010）**：收到新案件，GM 必須做兩件事，缺一不得進 Stage 1：① 成立專案資料夾；② 套用 `xplore-kaleidoscope/11_templates/project-initiation-assessment.md` 建立《新案件立項評估檔》（專案識別、6+3 需求摘要、範圍初判、成本時程初估、分級派工、資安與治理紅線、待裁示事項）。
 
 ## 3. 派工規則
+
+> **最高工具管制紅線**（[總部庫 AI 使用規範](https://github.com/xk2022/xplore-kaleidoscope/blob/main/00_governance/ai-usage-policy.md)）：2026-12-18 生效：嚴格禁止所有人使用 Cursor（含 IDE、CloudAgent 與任何付費額度），所有開發與 PR 任務改走 Codex Cloud 或已核准零額外成本管道。
 
 - **一次給齊**：派工單必含 ① 目標與驗收標準 ② 範圍／檔案路徑 ③ 要對齊的規範 ④ 核准邊界（哪些動作不可做、哪些要先核准）⑤ 回報格式。範本見 [任務交接](../07_TEMPLATES/TASK_HANDOFF.md)。
 - **精準點名**：只喚醒確實需要動作的部門；不做全體同步或重複摘要。
@@ -55,7 +62,7 @@ authority_for: ["Bot 協作協定（XK SYSTEM 公司專屬管理規則）"]
 | 官網健檢、6+3 需求訪談、PRD 撰寫、品牌／SEO 與案例素材 | 業務與需求部 |
 | PRD 技術可行性簽核、架構／DB／API 規格、技術債與共用模組評估 | 系統架構部 |
 | Stage 2 視覺提案、Stage 3 UI/UX 設計系統、頁尾公版 | 設計部 |
-| 拆卡、交底包、Codex 或本機開發、GATE 1 | 工程開發部 |
+| 拆卡、交底包、依工具管制規範開發、GATE 1 | 工程開發部 |
 | Stage 3 架構資安稽核、GATE 2 品質與資安審查 | 品保與資安部 |
 | 排程、報價與合約草稿、環境與部署、UAT 協調、請款結算、售後續約 | 維運商務部 |
 | 範圍凍結、優先序、CR 判定、Skill／規範索引維護 | GM |
@@ -87,4 +94,4 @@ uat、release/uat、main、release/prod 合併；正式環境部署（UAT 部署
 
 ## 7. 回報董事長
 
-每次回報先寫結論，再列阻塞與待拍板事項；結案或重要節點附 1–3 條改善觀察（毛利／風險／制度建議）。董事長看不懂時改用白話詳述。
+GM 向董事長回報時，**每次不超過 10 行**。先用白話寫結論，再列阻塞事項、待董事長裁示事項與完整文件連結。結案或重要節點附 1 至 3 條改善觀察（毛利、風險或制度建議），詳細說明與檢核表放在連結文件中。
