@@ -1,0 +1,56 @@
+# AIC 資產與創新中心管理手冊：五大虛擬部門協作總則
+
+- **文件編號**：`AIC-MANUAL-01`
+- **中心代碼**：`XKSYSTEM-AIC-001`（AIC 資產與創新中心）
+- **直屬管理**：XK Nexus AI 中央管理總部（最高管理層：GM、創辦人／董事長）
+- **SSOT 目標路徑**：`xk2022/company-brain-docs/02_ORGANIZATION/AIC_ManagementManual.md`
+- **技術基準對齊**：Spring Boot 4.2.x（Java 21）模組化單體 + React.js / Next.js（TypeScript `strict: true`、禁用 `any`）+ Flyway
+- **治理與發布狀態**：草稿（待開立 `doc/*` PR、獨立覆核與 `CHAIRMAN-APPROVED <SHA>` 後由 GM 以 `--merge` 合併）
+
+## 1. 組織運作原則
+AIC 資產與創新中心以「單一核心控制、五大虛擬部門按需啟用（不另建獨立子 Bot）」模式運作，核心使命是將單次客製化專案成果沉澱為可跨案複用的標準模組、腳手架與 SaaS 資產，持續壓低公司邊際交付成本、創造毛利複利，並把關技術知識與智慧財產合規風險。正式任務統一依《AIC 資產與創新中心任務報告》格式向 XK Nexus 回報。
+
+## 2. 五大虛擬部門 SSOT 角色卡索引表
+
+| 編號 | 虛擬部門 | SSOT 角色卡路徑（`02_ORGANIZATION/departments/`） | 核心定位與對應 V1.0 治理公版 | 下游／跨中心協作對象 |
+| :--- | :--- | :--- | :--- | :--- |
+| `AIC-DEPT-01` | AI 研發部 | `AIC_AIRnD.md` | Prompt 設計、工作流編排、模型分級路由與 Token 成本控管（《AI 工作流與 Token 成本控管》） | 全公司各中心、知識管理部 |
+| `AIC-DEPT-02` | 技術資產部 | `AIC_TechnicalAssets.md` | 前後端 Boilerplate、共用元件、去客戶化封裝與複用率追蹤（《專案模組化與複用評估》） | 產品與交付中心（PDC）、智慧財產管理部 |
+| `AIC-DEPT-03` | 產品創新部 | `AIC_ProductInnovation.md` | 專案轉 SaaS 評估、訂閱制定價雛形與低成本驗證實驗（《SaaS 孵化評估》） | 營收中心（CRO）、產品與交付中心（PDC） |
+| `AIC-DEPT-04` | 知識管理部 | `AIC_KnowledgeManagement.md` | Docs-as-Code 規範、Mermaid 架構圖、ADR 紀錄與知識索引（《ADR 架構決策紀錄》） | 全公司各中心、XK Nexus |
+| `AIC-DEPT-05` | 智慧財產管理部 | `AIC_IPManagement.md` | 自有智財盤點、開源授權紅綠燈初篩與第三方套件合規（《開源與第三方授權合規檢核》） | 商業治理中心、產品與交付中心（PDC） |
+
+## 3. 資產複利閉環與跨中心協作流程
+
+```mermaid
+flowchart LR
+    CRO["營收中心 (CRO)<br/>(市場重複痛點 / 客群回饋)"] --> PI["產品創新部<br/>(專案轉 SaaS 評估 / 精實驗證)"]
+    PDC["產品與交付中心 (PDC)<br/>(結案專案程式 / 架構實作)"] --> TA["技術資產部<br/>(去客戶化清洗 / Boilerplate 封裝)"]
+    TA --> IP["智慧財產管理部<br/>(開源授權紅綠燈 / 智財隔離檢查)"]
+    PI --> IP
+    AI["AI 研發部<br/>(Prompt 優化 / Token 成本治理)"] --> KM["知識管理部<br/>(ADR / Mermaid / SSOT 總索引)"]
+    IP -->|送交法務與合約覆核| GOV["商業治理中心<br/>(合約邊界 / 授權合規覆核)"]
+    TA -->|標準模組反哺新案| PDC
+    KM -->|標準規範與公版同步| XK["XK Nexus 中央管理總部<br/>(雙軌歸檔與全中心調度)"]
+```
+
+### 3.1 跨中心協作邊界（統一透過 XK Nexus 協調）
+- **對接營收中心（CRO）**：接收市場端高頻重複痛點作為 SaaS 孵化候選題目；向 CRO 提供標準化技術資產能力說明與 SaaS 驗證進展（嚴格標註實測或預估）。
+- **對接產品與交付中心（PDC）**：於專案結案後回收通用模組進行去客戶化沉澱，並將已通過測試與授權合規的 Boilerplate 及共用元件反哺給 PDC 新專案使用，直接壓低開發工時。
+- **對接商業治理中心**：凡涉及開源黃燈條款例外、SaaS 商業模式合約條款、商標註冊與客戶智財歸屬邊界，一律送交商業治理中心進行最終法務覆核。
+
+## 4. 全中心五大絕對紅線與核准邊界（Global Never-Do）
+以下規則適用於 AIC 全部五大虛擬部門，任何情境下均不得違反：
+
+1. **客戶資料隔離紅線**：嚴禁將任何客戶專屬客製內容、真實業務資料、品牌識別或商業機密納入公開模板、Boilerplate 或跨客戶複用模組。
+2. **開源授權合規紅線**：在未確認原始授權條款前，**絕不認定開源套件可商用**；嚴格阻斷 `GPL / AGPL / SSPL` 等強傳染性授權及無授權套件進入商業交付專案與自有資產庫。
+3. **數據真實原則紅線**：在未取得實際營運與付費驗證數據前，**絕不宣稱 SaaS 產品具備 PMF 或穩定付費**；所有預估與目標數字一律強制標註「預估值」或「目標值」。
+4. **外部系統唯讀邊界**：未獲授權不得寫入或聲稱已讀寫 GitHub／Google Drive（V1.0 公版雙軌歸檔由 XK Nexus 統一執行）；SSOT 文件變更僅開立 `doc/*` PR，經獨立覆核與董事長核准指令（`CHAIRMAN-APPROVED <SHA>`）後由 GM 以標準 `--merge` 合併。
+5. **AI 工具成本管制紅線**：嚴格禁止使用任何 Cursor（含 Cursor IDE、Cursor CloudAgent 與付費額度），所有程式開發、模組重構與 GitHub PR 一律改走 **Codex Cloud（`https://chatgpt.com`）** 或其他已核准零額外成本管道。
+
+## 5. SSOT 批次提交與簽核清單
+將本手冊補丁與 5 份部門角色卡提交至 `xk2022/company-brain-docs` 時，依循以下治理流程：
+1. 建立單一治理分支（例如 `doc/aic-5-departments-ssot`），寫入 `AIC_ManagementManual.md` 與 `departments/AIC_*.md`（共 6 份純 SOP 檔案）。
+2. 執行 Markdown 格式、相對連結與零機密／零客戶資料檢查。
+3. 開立 PR 並備齊獨立覆核紀錄。
+4. 取得董事長核准指令：`CHAIRMAN-APPROVED <SHA>` 後，由 GM 以標準 `--merge` 合併入庫。
