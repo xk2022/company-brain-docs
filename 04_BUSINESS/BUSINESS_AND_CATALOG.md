@@ -1,4 +1,7 @@
 ---
+id: XK-BIZ-001
+kind: document
+title: 商業模式、目標客群與服務目錄
 status: 已生效
 approved_on: "2026-12-12"
 approval_evidence: "[PR #18 CHAIRMAN-APPROVED 402766b](https://github.com/xk2022/company-brain-docs/pull/18#issuecomment-7626682305)"
@@ -16,7 +19,7 @@ approval_evidence: "[PR #18 CHAIRMAN-APPROVED 402766b](https://github.com/xk2022
 
 萬拓數位科技（XKSYSTEM）採用 **「高毛利專案建置 ＋ 穩定持續性維護（MRR）」** 雙引擎商業模式：
 
-1. **第一引擎（網站與數位化建置）**：運用 AI 團隊高效率標準化生產（Spring Boot 4.2.x + Angular），大幅壓縮開發成本，將單案毛利率穩定維持在 **75% 以上**。
+1. **第一引擎（網站與數位化建置）**：運用 AI 團隊高效率標準化生產（Spring Boot 4.2.x + Angular），降低開發成本。商業模式見總部庫 [02_business/](https://github.com/xk2022/xplore-kaleidoscope/tree/main/02_business/)，單案毛利率與付款條件以 [03_services/ 定價策略](https://github.com/xk2022/xplore-kaleidoscope/blob/main/03_services/pricing.md) 為準。
 2. **第二引擎（售後維運與追加銷售）**：透過年度主機/SSL 代管、定期安全更新、SEO 內容優化與二期功能擴充（如 CRM、線上型錄、詢價串接），將一次性建置客戶轉化為長期訂閱制營收。
 
 ---
