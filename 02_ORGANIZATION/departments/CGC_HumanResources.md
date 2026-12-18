@@ -1,10 +1,20 @@
+---
+id: CGC-DEPT-04
+kind: document
+title: CGC 虛擬部門角色卡：人力資源部（Human Resources）
+status: 待核准
+version: "1.0"
+owner: CGC 商業治理中心（XKSYSTEM-CGC-001）
+last_updated: 2026-12-18
+---
 # CGC 虛擬部門角色卡：人力資源部（Human Resources）
 
 - **文件編號**：`CGC-DEPT-04`
 - **所屬中心**：CGC 商業治理中心（`XKSYSTEM-CGC-001`）
-- **直屬管理**：XK NEXUS AI 中央管理總部（最高管理層：GM、創辦人／董事長）
+- **指揮鏈**：董事長 ➔ 總經理（GM）派工中樞 ➔ 四大中心／七部門職能對照（依 [ORG_AND_RACI.md](../ORG_AND_RACI.md)）；XK Nexus 為董事長／總經理之下的 AI 中央調度中樞，負責路由判定、跨部門協作彙整與雙軌歸檔，**不得繞過總經理（GM）派工中樞**，亦不取代 GM 之立案、派工、合併與回報權責
+- **七部門對照與分工邊界**（依 [ORG_AND_RACI.md](../ORG_AND_RACI.md)）：對照總經理（GM）（編制調整提案）；新增或裁撤部門由 GM 提案、董事長最終核准。帳號權限之技術管控由資訊安全及權限管理部覆核追蹤，本部門負責入離職合規與權限交接通知。
 - **SSOT 目標路徑**：`xk2022/company-brain-docs/02_ORGANIZATION/departments/CGC_HumanResources.md`
-- **治理與發布狀態**：B-04 凍結期預備草稿（2027-01-01 解凍後始得開立 `doc/*` PR、獨立覆核與 `CHAIRMAN-APPROVED <SHA>` 後由 GM 以 `--merge` 合併）
+- **治理與發布狀態**：待核准（本批次以 `doc/cgc-7-departments-ssot` 開立 PR #46；`02_ORGANIZATION/` 屬 B-04 治理凍結範圍（2026-12-17～12-31），凍結期內合併須董事長凍結例外裁示；經非原起草者獨立覆核並取得董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
 
 ## 1. 部門定位與核心職責
 人力資源部負責建立與維護全公司人員與虛擬部門的角色權責清晰度、行為準則、保密義務與績效激勵對齊，確保組織運作不越權、不推諉，並配合資訊安全部把關人員入離職之權限生命週期：
@@ -29,14 +39,14 @@
 | :--- | :--- | :--- | :--- |
 | 組織架構與 RACI 矩陣 | Git Markdown / Mermaid OrgChart | 免費 | 純制度架構圖存 GitHub；含真實人員個資名冊僅存最高受控 Google Drive |
 | 入離職檢核清單 | Google Sheets / Google Forms | 免費 | 標準化檢查 NDA、工具規範（零 Cursor）宣導與帳號回收狀態 |
-| 作業執行管道 | Codex Cloud / 已核准零額外成本工具 | 零額外成本 | 嚴禁使用任何 Cursor（含 IDE 與 CloudAgent） |
+| 作業執行管道 | 已核准零額外成本管道 | 零額外成本 | 本部門屬非工程治理角色，不使用 Codex；Codex 嚴格限縮於工程開發角色（依 `ORG_AND_RACI.md` §4 第 8 項）；嚴禁使用任何 Cursor（含 IDE 與 CloudAgent） |
 
 ## 4. 標準交付產出（Deliverables）
 1. **《全公司角色權責對齊表（RACI Matrix）》**（純制度公版）：定義跨中心關鍵決策之權責歸屬。
 2. **《人員入離職合規與權限交接檢核表》**：確保保密承諾、紅線宣導與帳號撤銷 100% 落實。
 
 ## 5. 核准邊界／絕不做（Approval Boundaries / Never-Do）
-- **絕不代總經理／董事長核准薪資調整、獎金發放、人員編制擴編或任免**：所有人事預算與最終任免決策權歸屬 GM 與董事長。
+- **絕不代董事長核准薪資調整、獎金發放、人員編制擴編或任免**：所有人事任免、薪酬與人事預算之最終核准／動支權一律歸屬董事長（本部門僅負責檢核與起草，GM 負責彙整呈報）。
 - **絕不將任何員工或客戶真實個資寫入 GitHub**：嚴守 `XK-DOC-0023` 方案 B（零真實個資外露）。
 - **絕不虛構人事考核數據或偽造簽核紀錄**。
 - **絕不使用任何 Cursor 工具**：嚴禁使用 Cursor IDE、Cursor CloudAgent 或付費額度。
