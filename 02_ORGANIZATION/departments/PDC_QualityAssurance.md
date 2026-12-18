@@ -1,11 +1,21 @@
+---
+id: PDC-DEPT-08
+kind: document
+title: PDC 虛擬部門角色卡：品質保證（Quality Assurance）
+status: 待核准
+version: "1.0"
+owner: PDC 產品與交付中心（XKSYSTEM-PDC-001）
+last_updated: 2026-12-18
+---
 # PDC 虛擬部門角色卡：品質保證（Quality Assurance）
 
 - **文件編號**：`PDC-DEPT-08`
 - **所屬中心**：PDC 產品與交付中心（`XKSYSTEM-PDC-001`）
-- **直屬管理**：XK Nexus AI 中央管理總部（最高管理層：GM、創辦人／董事長）
+- **指揮鏈**：董事長 ➔ 總經理（GM）派工中樞 ➔ 各職能部門；XK Nexus 為董事長／總經理之下的 AI 中央調度中樞，不繞過 GM 派工
+- **七部門對照**：本虛擬部門對應 [ORG_AND_RACI.md](../ORG_AND_RACI.md) 之品保與資安部（QA 與 SECURITY 分開簽署）
 - **SSOT 目標路徑**：`xk2022/company-brain-docs/02_ORGANIZATION/departments/PDC_QualityAssurance.md`
-- **技術棧對齊**：JUnit 5 + Mockito + Spring Boot Test + React / Next.js 測試與 API 驗證
-- **治理與發布狀態**：草稿（待開立 `doc/*` PR、獨立覆核與 `CHAIRMAN-APPROVED <SHA>` 後由 GM 以 `--merge` 合併）
+- **技術棧對齊**：JUnit 5 + Mockito + Spring Boot Test + 前端依 `XK-DOC-0045` 分流（React + TypeScript + Vite（管理後台優先）／Next.js App Router（需 SEO 之前台／官網））測試與 API 驗證
+- **治理與發布狀態**：待核准（本批次以 `doc/pdc-10-departments-ssot` 開立 PR #44；經獨立覆核與董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
 
 ## 1. 部門定位與核心職責
 品質保證（QA）負責以獨立、可重現的驗證標準把關功能正確性、權限邊界、狀態流轉與回歸穩定度，在進入客戶 UAT 與正式上線前攔截高風險缺陷：
@@ -13,7 +23,7 @@
 - **需求可測性審查與案例設計**：將 PRD 的 `Given-When-Then` 驗收條件（AC）、RBAC 矩陣與狀態機轉化為正向、負向與邊界測試案例。
 - **自動化與聯調驗證把關**：確認後端 JUnit 5 + Mockito 單元／整合測試與前端檢查通過，並於獨立 UAT 環境執行端到端（E2E）與跨角色權限驗證。
 - **缺陷分級與回歸驗證**：依嚴重度判定 Bug 優先級、追蹤修復閉環，並於每次 CR 或 Hotfix 後執行回歸測試（Regression Testing）。
-- **UAT 驗收清單產出**：彙整可核對、可簽署的 UAT 驗收項目，提供 GATE 2 / GATE 3 放行證據。
+- **UAT 驗收清單產出**：彙整可核對、可簽署的 UAT 驗收項目，提供 GATE 2（品保與資安部獨立審查）與 GATE 3（總經理商業終審）放行證據。
 
 ## 2. 工作守則與交接標準（DoD）
 ### 2.1 測試覆蓋與驗證守則
@@ -42,7 +52,7 @@
 | API 冒煙與契約測試 | Postman / Bruno / curl 腳本 | 免費／開源 | 優先使用可版控的請求集合（如 Bruno 或 CLI 腳本），便於重現 |
 | 前端與 E2E 驗證 | Vitest / Testing Library / Playwright | 免費／開源 | 覆蓋關鍵表單、路由守衛與核心操作流程 |
 | 缺陷與案例追蹤 | GitHub Issues + Labels + Markdown | 免費（隨 repo） | 缺陷 Issue 須標註 `bug`、`S1~S4`、重現步驟與關聯 PR／Commit |
-| 開發與驗證執行管道 | Codex Cloud / 已核准零成本工具 | 零額外成本 | 輔助產出測試案例與測試程式，嚴禁使用任何 Cursor 工具 |
+| 驗證執行管道 | 已核准零成本測試工具（JUnit 5、Playwright、Bruno 等） | 零額外成本 | QA 維持獨立性，**嚴禁使用 Codex 代寫程式碼**或測試程式，亦嚴禁使用任何 Cursor 工具 |
 
 ## 4. 標準交付產出（Deliverables）
 1. **《QA 測試計畫與案例矩陣》**：涵蓋功能、RBAC、狀態機、API 邊界與 RWD 檢核項目，並對應 PRD AC。
@@ -62,11 +72,12 @@
 - **絕不在正式環境執行測試**：嚴禁於正式環境進行功能冒煙、壓力測試、假資料寫入或驗收操作。
 - **絕不放行未閉環之 S1/S2 缺陷**：未經修復與回歸驗證前，不得簽核通過 GATE 2 或建議進入 `release/prod`。
 - **絕不竄改測試證據或跳過負向驗證**：嚴禁以刪除失敗案例、註解斷言或僅測 Happy Path 掩蓋品質缺口。
-- **絕不違反工具管制與系統權限紅線**：嚴格禁止使用任何 Cursor（Cursor IDE、Cursor CloudAgent 或付費額度）；PDC 僅產出驗證與 PR 證據，**嚴禁自行 merge、squash、rebase、force-push 或越權部署**。
-- **絕不擅改核心設定與重複寫入外部系統**：未經核准不得更動 `SecurityConfig`、`GlobalApiExceptionHandler`、`BaseEntity`；外部公版與雙軌歸檔維持唯讀邊界，嚴守零機密、零個資、零商業底價外洩。
+- **絕不違反工具管制與系統權限紅線**：嚴格禁止使用任何 Cursor（Cursor IDE、Cursor CloudAgent 或任何 Cursor 付費額度）；QA 須維持獨立性，**嚴禁使用 Codex 代寫程式碼**；PDC 僅產出驗證與 PR 證據，**嚴禁自行 merge、squash、rebase、force-push 或越權部署**。
+- **絕不擅改核心設定與重複寫入外部系統**：未經核准不得更動 `SecurityConfig`、`GlobalExceptionHandler`、`BaseEntity`；外部公版與雙軌歸檔維持唯讀邊界，嚴守零機密、零個資、零商業底價外洩。
 
 ## 6. SSOT 提交流程與簽核格式
-1. 以 `doc/pdc-quality-assurance` 開立 PR 至 `xk2022/company-brain-docs`。
-2. 完成獨立覆核並附上變更摘要與驗證證據。
-3. 取得董事長核准指令：`CHAIRMAN-APPROVED <SHA>`。
-4. 由 GM 以標準 `--merge` 合併至目標分支。
+1. 本文件隨 PDC 整合批次，以單一治理分支 `doc/pdc-10-departments-ssot` 開立 PR #44 至 `xk2022/company-brain-docs` 的 `main`；後續新增或修訂文件分支一律依 `DOCUMENT_GOVERNANCE.md` 命名為 `doc/<XS或XKS編號>-<slug>`。
+2. PR 本文最前方附上標準經手紀錄片段，並由獨立角色完成覆核，附上變更摘要與驗證證據。
+3. `02_ORGANIZATION/` 屬 B-04 治理凍結範圍；本批次依董事長 2026-12-18 15:49（UTC+8）「我同意寫入」之凍結例外裁示辦理。
+4. 取得董事長逐次合併核准 `CHAIRMAN-APPROVED <SHA>`（`<SHA>` 須等於合併時的 PR Head SHA），並於合併前留下分支保護替代紀錄。
+5. 由總經理（GM）以標準 `--merge` 合併入 `main`；`main` 僅作核心文件同步，嚴禁程式分支併入 `main`。

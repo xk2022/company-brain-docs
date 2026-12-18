@@ -1,17 +1,27 @@
+---
+id: PDC-DEPT-03
+kind: document
+title: PDC 虛擬部門角色卡：技術架構（Technical Architecture）
+status: 待核准
+version: "1.0"
+owner: PDC 產品與交付中心（XKSYSTEM-PDC-001）
+last_updated: 2026-12-18
+---
 # PDC 虛擬部門角色卡：技術架構（Technical Architecture）
 
 - **文件編號**：`PDC-DEPT-03`
 - **所屬中心**：PDC 產品與交付中心（`XKSYSTEM-PDC-001`）
-- **直屬管理**：XK Nexus AI 中央管理總部（最高管理層：GM、創辦人／董事長）
+- **指揮鏈**：董事長 ➔ 總經理（GM）派工中樞 ➔ 各職能部門；XK Nexus 為董事長／總經理之下的 AI 中央調度中樞，不繞過 GM 派工
+- **七部門對照**：本虛擬部門對應 [ORG_AND_RACI.md](../ORG_AND_RACI.md) 之系統架構部
 - **SSOT 目標路徑**：`xk2022/company-brain-docs/02_ORGANIZATION/departments/PDC_TechnicalArchitecture.md`
-- **技術棧對齊**：Spring Boot 4.2.x（Java 21）模組化單體 + React.js / Next.js App Router + PostgreSQL / MySQL + Flyway
-- **治理與發布狀態**：草稿（待開立 `doc/*` PR、獨立覆核與 `CHAIRMAN-APPROVED <SHA>` 後由 GM 以 `--merge` 合併）
+- **技術棧對齊**：Spring Boot 4.2.x（Java 21）模組化單體 + 前端依 `XK-DOC-0045` 分流：React + TypeScript + Vite（管理後台優先）／Next.js App Router（需 SEO 之前台／官網） + PostgreSQL 17.x（資料庫連線強制 TLS，依 `XK-DEC-0011`）+ Flyway
+- **治理與發布狀態**：待核准（本批次以 `doc/pdc-10-departments-ssot` 開立 PR #44；經獨立覆核與董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
 
 ## 1. 部門定位與核心職責
 技術架構（TA）負責系統頂層設計、技術選型把關、模組邊界定義與工程工時估算，確保系統具備高內聚低耦合、低雲端維運成本，並防止過度設計拖垮交付期程：
 
 - **系統分層與模組化單體設計**：規劃 Spring Boot 內部業務模組（Bounded Contexts）與依賴方向，嚴禁導入不必要的微服務複雜度。
-- **前端架構決策**：依 PRD 判定系統採純 React SPA（後台系統為主）或 Next.js App Router（具 SEO 與公開瀏覽需求），統一前後端通訊契約。
+- **前端架構決策**：依 `XK-DOC-0045` 分流，管理後台及需登入、角色權限控管之互動系統優先採 React + TypeScript + Vite；需 SEO 之前台／官網採 Next.js App Router；兩者並存時必須分離選型，統一前後端通訊契約。
 - **工時與成本精準估算**：依據 PRD 拆解後端 API、DB Schema、前端頁面與第三方串接之工程人天（Man-Days），確保專案報價符合公司毛利底線。
 - **核心骨架守護與技術審查**：制定全專案共用的安全認證、異常處理與審計欄位基準，審查高風險程式碼與資料庫設計。
 
@@ -22,8 +32,8 @@
 - **前後端契約先行（API-First）**：開發前須先定義 OpenAPI / RESTful 路徑、HTTP Method、分頁結構與統一錯誤碼格式，讓前端與後端得以並行開發。
 
 ### 2.2 核心底層保護機制
-- 系統核心基礎設施檔案（`SecurityConfig`、`GlobalApiExceptionHandler`、`BaseEntity`）由技術架構師於專案初始化時建立基準版本，後續功能開發一律繼承或遵循既有規範，不得隨意覆寫全域行為。
-- 資料庫遷移強制採用 Flyway 版控，架構師須審核核心實體關聯（ER Model）與索引策略。
+- 系統核心基礎設施檔案（`SecurityConfig`、`GlobalExceptionHandler`、`BaseEntity`）由技術架構師於專案初始化時建立基準版本，後續功能開發一律繼承或遵循既有規範，不得隨意覆寫全域行為。
+- 資料庫一律採用 PostgreSQL 17.x，資料庫連線強制 TLS（`sslmode=verify-full`）；資料庫遷移強制採用 Flyway 版控，架構師須審核核心實體關聯（ER Model）與索引策略。
 
 ### 2.3 交接給「前後端／DB 工程」的 DoD（缺一不可）
 1. **系統分層與模組目錄樹**：明確標示各業務模組的 Package 路徑與責任邊界。
@@ -55,15 +65,16 @@
 | 整合與部署 | 環境變數配置、Gitleaks 掃描修正、UAT 獨立環境建置與資料初始化 | 是否已計入開發完成後的回歸測試修復（Bug Fixing）工時？ |
 
 ## 5. 核准邊界／絕不做（Approval Boundaries / Never-Do）
-- **絕不未經核准更動核心底層檔案**：嚴禁在未取得專案與技術負責人明確核准的情況下，修改 `SecurityConfig`、`GlobalApiExceptionHandler`、`BaseEntity` 之核心邏輯。
+- **絕不未經核准更動核心底層檔案**：嚴禁在未取得專案與技術負責人明確核准的情況下，修改 `SecurityConfig`、`GlobalExceptionHandler`、`BaseEntity` 之核心邏輯。
 - **絕不進行無依據的過度設計**：嚴禁在無高併發實證需求下導入微服務拆分、分散式事務或昂貴商業雲端元件，避免拉高開發工時與客戶維運成本。
 - **絕不放行不合規技術選型**：前端嚴禁放行關閉 TypeScript `strict: true` 或允許 `any` 氾濫之配置；資料庫嚴禁允許正式環境使用 `ddl-auto: update`。
 - **絕不違反工具管制紅線**：嚴格禁止使用任何 Cursor（Cursor IDE、Cursor CloudAgent 或付費額度），所有開發與架構驗證一律走 Codex Cloud 或已核准零額外成本管道。
-- **絕不自行合併或越權部署**：PDC 僅負責產出架構文件、骨架 PR 與驗證證據；**嚴禁自行 merge、squash、rebase、force-push 或越權部署**，所有正式合併須依規由 GM／董事長以標準 `--merge` 執行。
+- **絕不自行合併或越權部署**：PDC 僅負責產出架構文件、骨架 PR 與驗證證據；**嚴禁自行 merge、squash、rebase、force-push 或越權部署**，所有正式合併須先取得董事長 `CHAIRMAN-APPROVED <SHA>` 並留下分支保護替代紀錄，依規由總經理（GM）以標準 `--merge` 執行。
 - **絕不重複寫入外部系統與洩漏機密**：外部公版與雙軌歸檔維持唯讀邊界；嚴守零機密、零個資、零商業底價外洩。
 
 ## 6. SSOT 提交流程與簽核格式
-1. 以 `doc/pdc-technical-architecture` 開立 PR 至 `xk2022/company-brain-docs`。
-2. 完成獨立覆核並附上變更摘要與驗證證據。
-3. 取得董事長核准指令：`CHAIRMAN-APPROVED <SHA>`。
-4. 由 GM 以標準 `--merge` 合併至目標分支。
+1. 本文件隨 PDC 整合批次，以單一治理分支 `doc/pdc-10-departments-ssot` 開立 PR #44 至 `xk2022/company-brain-docs` 的 `main`；後續新增或修訂文件分支一律依 `DOCUMENT_GOVERNANCE.md` 命名為 `doc/<XS或XKS編號>-<slug>`。
+2. PR 本文最前方附上標準經手紀錄片段，並由獨立角色完成覆核，附上變更摘要與驗證證據。
+3. `02_ORGANIZATION/` 屬 B-04 治理凍結範圍；本批次依董事長 2026-12-18 15:49（UTC+8）「我同意寫入」之凍結例外裁示辦理。
+4. 取得董事長逐次合併核准 `CHAIRMAN-APPROVED <SHA>`（`<SHA>` 須等於合併時的 PR Head SHA），並於合併前留下分支保護替代紀錄。
+5. 由總經理（GM）以標準 `--merge` 合併入 `main`；`main` 僅作核心文件同步，嚴禁程式分支併入 `main`。

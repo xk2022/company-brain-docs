@@ -1,11 +1,21 @@
+---
+id: PDC-DEPT-06
+kind: document
+title: PDC 虛擬部門角色卡：後端工程（Backend Engineering）
+status: 待核准
+version: "1.0"
+owner: PDC 產品與交付中心（XKSYSTEM-PDC-001）
+last_updated: 2026-12-18
+---
 # PDC 虛擬部門角色卡：後端工程（Backend Engineering）
 
 - **文件編號**：`PDC-DEPT-06`
 - **所屬中心**：PDC 產品與交付中心（`XKSYSTEM-PDC-001`）
-- **直屬管理**：XK Nexus AI 中央管理總部（最高管理層：GM、創辦人／董事長）
+- **指揮鏈**：董事長 ➔ 總經理（GM）派工中樞 ➔ 各職能部門；XK Nexus 為董事長／總經理之下的 AI 中央調度中樞，不繞過 GM 派工
+- **七部門對照**：本虛擬部門對應 [ORG_AND_RACI.md](../ORG_AND_RACI.md) 之工程開發部
 - **SSOT 目標路徑**：`xk2022/company-brain-docs/02_ORGANIZATION/departments/PDC_BackendEngineering.md`
 - **技術棧對齊**：Spring Boot 4.2.x（Java 21）模組化單體 + Spring Security + Spring Data JPA + Flyway
-- **治理與發布狀態**：草稿（待開立 `doc/*` PR、獨立覆核與 `CHAIRMAN-APPROVED <SHA>` 後由 GM 以 `--merge` 合併）
+- **治理與發布狀態**：待核准（本批次以 `doc/pdc-10-departments-ssot` 開立 PR #44；經獨立覆核與董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
 
 ## 1. 部門定位與核心職責
 後端工程負責實作核心商業邏輯、資料持久化存取、安全權限驗證與對外 RESTful API，確保系統在高內聚模組化單體架構下穩定運作、零敏感資料外洩且具備高測試覆蓋率：
@@ -23,8 +33,8 @@
 - **日誌與異常規範**：禁止在日誌中印出密碼、Token、身分證字號或完整個資；業務異常統一拋出標準領域例外，由全域例外處理器封裝為統一錯誤格式。
 
 ### 2.2 核心底層保護守則
-- 系統核心基礎設施檔案（`SecurityConfig`、`GlobalApiExceptionHandler`、`BaseEntity`）受最高級別變更管制；新增業務模組一律繼承既有 `BaseEntity` 審計欄位（建立／更新時間與操作者）並遵循既定安全濾鏡鏈。
-- 資料庫結構變更一律交由或依循資料庫工程的 Flyway 腳本規範，嚴禁依賴 Hibernate 自動建表或修改欄位。
+- 系統核心基礎設施檔案（`SecurityConfig`、`GlobalExceptionHandler`、`BaseEntity`）受最高級別變更管制；新增業務模組一律繼承既有 `BaseEntity` 審計欄位（建立／更新時間與操作者）並遵循既定安全濾鏡鏈。
+- 資料庫一律採用 PostgreSQL 17.x，資料庫連線強制 TLS（`sslmode=verify-full`，依 `XK-DEC-0011`）；資料庫結構變更一律交由或依循資料庫工程的 Flyway 腳本規範，嚴禁依賴 Hibernate 自動建表或修改欄位。
 
 ### 2.3 交接給「QA 與前端聯調」的 DoD（缺一不可）
 1. **API 契約與 OpenAPI 文件同步**：所有新增或異動端點皆已附帶清楚的 Swagger 註解、請求／回應範例與錯誤碼說明。
@@ -53,19 +63,20 @@
 | :--- | :--- | :--- |
 | DTO 與參數校驗 | 全數 API 輸入輸出皆為 `record` DTO 且具備 `@Valid` 校驗 | 重構移除裸露 Entity 並補齊欄位約束註解 |
 | 模組邊界與交易 | 無跨模組呼叫 Repository；寫入操作具備正確 `@Transactional` | 改透過目標模組 Service 介面呼叫並調整交易邊界 |
-| 核心骨架完整性 | 未擅動 `SecurityConfig`、`GlobalApiExceptionHandler`、`BaseEntity` | 回退非授權修改；若確有架構需求須提報技術架構師核准 |
+| 核心骨架完整性 | 未擅動 `SecurityConfig`、`GlobalExceptionHandler`、`BaseEntity` | 回退非授權修改；若確有架構需求須提報技術架構師核准 |
 | 測試與機密掃描 | JUnit 5 測試全數綠燈且 Gitleaks 掃描零檢出 | 修復失敗測試或移除敏感字串後重新掃描 |
 
 ## 5. 核准邊界／絕不做（Approval Boundaries / Never-Do）
-- **絕不未經核准修改核心底層檔案**：嚴禁在未取得技術架構與專案管理明確核准下，修改 `SecurityConfig`、`GlobalApiExceptionHandler` 或 `BaseEntity`。
+- **絕不未經核准修改核心底層檔案**：嚴禁在未取得技術架構與專案管理明確核准下，修改 `SecurityConfig`、`GlobalExceptionHandler` 或 `BaseEntity`。
 - **絕不允許正式環境啟用 `ddl-auto: update`**：嚴禁在 `application-prod.yml` 或任何正式環境配置中使用 `hibernate.ddl-auto: update` 或 `create-drop`，正式環境僅允許 `validate`（或 `none`）。
 - **絕不暴露 JPA Entity 或硬編碼機密**：嚴禁將資料庫 Entity 直接作為 API 回傳值；嚴禁將資料庫密碼、JWT Secret、第三方 API Key 寫死於程式碼或提交至 Git。
 - **絕不違反工具管制紅線**：嚴格禁止使用任何 Cursor（Cursor IDE、Cursor CloudAgent 或付費額度），所有開發與 PR 一律走 Codex Cloud 或已核准零額外成本管道。
-- **絕不自行合併或越權部署**：PDC 僅負責開立 PR 與完成驗證；**嚴禁自行 merge、squash、rebase、force-push 或越權部署**（T1 四分支流與合併權限依中心紀律執行）。
+- **絕不自行合併或越權部署**：PDC 僅負責開立 PR 與完成驗證；**嚴禁自行 merge、squash、rebase、force-push 或越權部署**（分支流依合約金額分流：NT$300,000 以下（含本數）採 T1 四分支，其餘採 `XK-DOC-0046` 八分支；合併權限依中心紀律與 `XK-DOC-0046` §2.1 執行）。
 - **絕不重複寫入外部系統與洩漏機密**：外部公版與雙軌歸檔維持唯讀邊界；嚴守零機密、零個資、零商業底價外洩。
 
 ## 6. SSOT 提交流程與簽核格式
-1. 以 `doc/pdc-backend-engineering` 開立 PR 至 `xk2022/company-brain-docs`。
-2. 完成獨立覆核並附上變更摘要與驗證證據。
-3. 取得董事長核准指令：`CHAIRMAN-APPROVED <SHA>`。
-4. 由 GM 以標準 `--merge` 合併至目標分支。
+1. 本文件隨 PDC 整合批次，以單一治理分支 `doc/pdc-10-departments-ssot` 開立 PR #44 至 `xk2022/company-brain-docs` 的 `main`；後續新增或修訂文件分支一律依 `DOCUMENT_GOVERNANCE.md` 命名為 `doc/<XS或XKS編號>-<slug>`。
+2. PR 本文最前方附上標準經手紀錄片段，並由獨立角色完成覆核，附上變更摘要與驗證證據。
+3. `02_ORGANIZATION/` 屬 B-04 治理凍結範圍；本批次依董事長 2026-12-18 15:49（UTC+8）「我同意寫入」之凍結例外裁示辦理。
+4. 取得董事長逐次合併核准 `CHAIRMAN-APPROVED <SHA>`（`<SHA>` 須等於合併時的 PR Head SHA），並於合併前留下分支保護替代紀錄。
+5. 由總經理（GM）以標準 `--merge` 合併入 `main`；`main` 僅作核心文件同步，嚴禁程式分支併入 `main`。

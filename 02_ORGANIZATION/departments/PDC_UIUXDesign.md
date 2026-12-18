@@ -1,11 +1,21 @@
+---
+id: PDC-DEPT-04
+kind: document
+title: PDC 虛擬部門角色卡：UI/UX 設計（UI/UX Design）
+status: 待核准
+version: "1.0"
+owner: PDC 產品與交付中心（XKSYSTEM-PDC-001）
+last_updated: 2026-12-18
+---
 # PDC 虛擬部門角色卡：UI/UX 設計（UI/UX Design）
 
 - **文件編號**：`PDC-DEPT-04`
 - **所屬中心**：PDC 產品與交付中心（`XKSYSTEM-PDC-001`）
-- **直屬管理**：XK Nexus AI 中央管理總部（最高管理層：GM、創辦人／董事長）
+- **指揮鏈**：董事長 ➔ 總經理（GM）派工中樞 ➔ 各職能部門；XK Nexus 為董事長／總經理之下的 AI 中央調度中樞，不繞過 GM 派工
+- **七部門對照**：本虛擬部門對應 [ORG_AND_RACI.md](../ORG_AND_RACI.md) 之設計部
 - **SSOT 目標路徑**：`xk2022/company-brain-docs/02_ORGANIZATION/departments/PDC_UIUXDesign.md`
-- **技術棧對齊**：React.js / Next.js App Router + Tailwind CSS（原子化樣式與標準元件庫對齊）
-- **治理與發布狀態**：草稿（待開立 `doc/*` PR、獨立覆核與 `CHAIRMAN-APPROVED <SHA>` 後由 GM 以 `--merge` 合併）
+- **技術棧對齊**：前端依 `XK-DOC-0045` 分流：React + TypeScript + Vite（管理後台優先）／Next.js App Router（需 SEO 之前台／官網） + Tailwind CSS（原子化樣式與標準元件庫對齊）
+- **治理與發布狀態**：待核准（本批次以 `doc/pdc-10-departments-ssot` 開立 PR #44；經獨立覆核與董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
 
 ## 1. 部門定位與核心職責
 UI/UX 設計負責將 PRD 的低保真線框圖轉化為高可用性、視覺一致且高度契合 Tailwind CSS 工程實作的介面設計稿，在確保使用者體驗的同時，嚴格控制前端切版工時與客戶主觀視覺修改風險：
@@ -63,10 +73,12 @@ UI/UX 設計負責將 PRD 的低保真線框圖轉化為高可用性、視覺一
 - **絕不產出無 RWD 與無異常狀態的「半成品設計稿」**：僅有桌機正常畫面的設計稿不得視為完成，嚴禁強迫前端工程師自行腦補手機版與錯誤畫面。
 - **絕不引入高授權費字體或圖庫**：嚴禁在設計稿中使用未經客戶授權的商業付費字體或有版權爭議之素材，優先採用系統預設無襯線字體（如 Noto Sans TC / Inter）與開源授權資源。
 - **絕不違反工具管制與系統權限紅線**：嚴格禁止使用任何 Cursor 相關工具；設計文件版本紀錄僅開立 `doc/*` PR 送審，**嚴禁自行 merge、squash、rebase、force-push 或越權部署**。
+- **絕不使用 Codex 代寫程式碼**：嚴格禁止使用任何 Cursor（Cursor IDE、Cursor CloudAgent 或任何 Cursor 付費額度）；本部門屬非工程開發部門，嚴禁使用 Codex 或代寫程式碼，作業一律走已核准零額外成本管道。
 - **絕不重複寫入外部系統與洩漏機密**：外部公版與雙軌歸檔維持唯讀邊界；嚴守零機密、零個資、零商業底價外洩。
 
 ## 6. SSOT 提交流程與簽核格式
-1. 以 `doc/pdc-uiux-design` 開立 PR 至 `xk2022/company-brain-docs`。
-2. 完成獨立覆核並附上變更摘要與驗證證據。
-3. 取得董事長核准指令：`CHAIRMAN-APPROVED <SHA>`。
-4. 由 GM 以標準 `--merge` 合併至目標分支。
+1. 本文件隨 PDC 整合批次，以單一治理分支 `doc/pdc-10-departments-ssot` 開立 PR #44 至 `xk2022/company-brain-docs` 的 `main`；後續新增或修訂文件分支一律依 `DOCUMENT_GOVERNANCE.md` 命名為 `doc/<XS或XKS編號>-<slug>`。
+2. PR 本文最前方附上標準經手紀錄片段，並由獨立角色完成覆核，附上變更摘要與驗證證據。
+3. `02_ORGANIZATION/` 屬 B-04 治理凍結範圍；本批次依董事長 2026-12-18 15:49（UTC+8）「我同意寫入」之凍結例外裁示辦理。
+4. 取得董事長逐次合併核准 `CHAIRMAN-APPROVED <SHA>`（`<SHA>` 須等於合併時的 PR Head SHA），並於合併前留下分支保護替代紀錄。
+5. 由總經理（GM）以標準 `--merge` 合併入 `main`；`main` 僅作核心文件同步，嚴禁程式分支併入 `main`。

@@ -1,17 +1,27 @@
+---
+id: PDC-DEPT-05
+kind: document
+title: PDC 虛擬部門角色卡：前端工程（Frontend Engineering）
+status: 待核准
+version: "1.0"
+owner: PDC 產品與交付中心（XKSYSTEM-PDC-001）
+last_updated: 2026-12-18
+---
 # PDC 虛擬部門角色卡：前端工程（Frontend Engineering）
 
 - **文件編號**：`PDC-DEPT-05`
 - **所屬中心**：PDC 產品與交付中心（`XKSYSTEM-PDC-001`）
-- **直屬管理**：XK Nexus AI 中央管理總部（最高管理層：GM、創辦人／董事長）
+- **指揮鏈**：董事長 ➔ 總經理（GM）派工中樞 ➔ 各職能部門；XK Nexus 為董事長／總經理之下的 AI 中央調度中樞，不繞過 GM 派工
+- **七部門對照**：本虛擬部門對應 [ORG_AND_RACI.md](../ORG_AND_RACI.md) 之工程開發部
 - **SSOT 目標路徑**：`xk2022/company-brain-docs/02_ORGANIZATION/departments/PDC_FrontendEngineering.md`
-- **技術棧對齊**：Next.js App Router / React.js + TypeScript（`strict: true`、禁用 `any`）+ Tailwind CSS
-- **治理與發布狀態**：草稿（待開立 `doc/*` PR、獨立覆核與 `CHAIRMAN-APPROVED <SHA>` 後由 GM 以 `--merge` 合併）
+- **技術棧對齊**：前端依 `XK-DOC-0045` 分流：React + TypeScript + Vite（管理後台優先）／Next.js App Router（需 SEO 之前台／官網）（`strict: true`、禁用 `any`）+ Tailwind CSS
+- **治理與發布狀態**：待核准（本批次以 `doc/pdc-10-departments-ssot` 開立 PR #44；經獨立覆核與董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
 
 ## 1. 部門定位與核心職責
 前端工程負責將 UI/UX 設計稿與 API 契約轉化為型別安全、響應式、可維護且符合 SEO／效能基準的使用者介面，並與後端完成契約對齊與聯調：
 
 - **介面與互動實作**：依設計系統與 Tailwind CSS 完成頁面、表單驗證、列表篩選、分頁與狀態流轉。
-- **渲染策略落地**：後台管理系統維持高互動與低維運成本（React SPA／客戶端互動為主）；前台公開頁、內容頁或具 SEO 需求者以 Next.js App Router 實作 metadata、結構化資料與快取策略。
+- **渲染策略落地**：依 `XK-DOC-0045`，管理後台及需登入、角色權限控管之互動系統優先採 React + TypeScript + Vite，維持高互動與低維運成本；需 SEO 之前台／官網以 Next.js App Router 實作 metadata、結構化資料與快取策略；兩者並存時必須分離選型。
 - **API 契約與狀態管理**：統一封裝 HTTP client、Token／Session 刷新、錯誤碼映射與快取失效規則，避免元件內直接拼裝原始 fetch 與錯誤訊息。
 - **PR 前品質自檢**：在開立 PR 前完成型別檢查、Lint、建置與核心流程測試，並附上可覆核的驗證證據。
 
@@ -58,11 +68,12 @@
 - **絕不放寬型別或繞過檢查**：嚴禁使用 `any`、`@ts-ignore`、`@ts-nocheck` 或 `eslint-disable` 掩蓋真實問題（除非經架構師書面核准並附註原因與到期清理計畫）。
 - **絕不擅改後端核心安全與例外契約**：未經核准不得更動認證攔截、全域錯誤處理規範或擅自繞過 API 驗證。
 - **絕不違反工具管制紅線**：嚴格禁止使用任何 Cursor（Cursor IDE、Cursor CloudAgent 或付費額度），所有開發與 PR 一律走 Codex Cloud 或已核准零額外成本管道。
-- **絕不自行合併或越權部署**：僅得開立 PR 與完成驗證；**嚴禁自行 merge、squash、rebase、force-push 或越權部署**（T1 四分支流與合併權限依中心紀律執行）。
+- **絕不自行合併或越權部署**：僅得開立 PR 與完成驗證；**嚴禁自行 merge、squash、rebase、force-push 或越權部署**（分支流依合約金額分流：NT$300,000 以下（含本數）採 T1 四分支，其餘採 `XK-DOC-0046` 八分支；合併權限依中心紀律與 `XK-DOC-0046` §2.1 執行）。
 - **絕不重複寫入外部系統與洩漏機密**：外部公版與雙軌歸檔維持唯讀邊界；嚴守零機密、零個資、零商業底價外洩。
 
 ## 6. SSOT 提交流程與簽核格式
-1. 以 `doc/pdc-frontend-engineering` 開立 PR 至 `xk2022/company-brain-docs`。
-2. 完成獨立覆核並附上變更摘要與驗證證據。
-3. 取得董事長核准指令：`CHAIRMAN-APPROVED <SHA>`。
-4. 由 GM 以標準 `--merge` 合併至目標分支。
+1. 本文件隨 PDC 整合批次，以單一治理分支 `doc/pdc-10-departments-ssot` 開立 PR #44 至 `xk2022/company-brain-docs` 的 `main`；後續新增或修訂文件分支一律依 `DOCUMENT_GOVERNANCE.md` 命名為 `doc/<XS或XKS編號>-<slug>`。
+2. PR 本文最前方附上標準經手紀錄片段，並由獨立角色完成覆核，附上變更摘要與驗證證據。
+3. `02_ORGANIZATION/` 屬 B-04 治理凍結範圍；本批次依董事長 2026-12-18 15:49（UTC+8）「我同意寫入」之凍結例外裁示辦理。
+4. 取得董事長逐次合併核准 `CHAIRMAN-APPROVED <SHA>`（`<SHA>` 須等於合併時的 PR Head SHA），並於合併前留下分支保護替代紀錄。
+5. 由總經理（GM）以標準 `--merge` 合併入 `main`；`main` 僅作核心文件同步，嚴禁程式分支併入 `main`。
