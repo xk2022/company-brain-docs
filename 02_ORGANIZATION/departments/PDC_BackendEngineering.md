@@ -2,7 +2,9 @@
 id: PDC-DEPT-06
 kind: document
 title: PDC 虛擬部門角色卡：後端工程（Backend Engineering）
-status: 待核准
+status: 已生效
+approved_on: "2026-12-18"
+approval_evidence: "董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」"
 version: "1.0"
 owner: PDC 產品與交付中心（XKSYSTEM-PDC-001）
 last_updated: 2026-12-18
@@ -15,7 +17,7 @@ last_updated: 2026-12-18
 - **七部門對照**：本虛擬部門對應 [ORG_AND_RACI.md](../ORG_AND_RACI.md) 之工程開發部
 - **SSOT 目標路徑**：`xk2022/company-brain-docs/02_ORGANIZATION/departments/PDC_BackendEngineering.md`
 - **技術棧對齊**：Spring Boot 4.2.x（Java 21）模組化單體 + Spring Security + Spring Data JPA + Flyway
-- **治理與發布狀態**：待核准（本批次以 `doc/pdc-10-departments-ssot` 開立 PR #44；經獨立覆核與董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
+- **治理與發布狀態**：已生效｜核准日：2026-12-18｜證據：董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」（原批次紀錄：本批次以 `doc/pdc-10-departments-ssot` 開立 PR #44；經獨立覆核與董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
 
 ## 1. 部門定位與核心職責
 後端工程負責實作核心商業邏輯、資料持久化存取、安全權限驗證與對外 RESTful API，確保系統在高內聚模組化單體架構下穩定運作、零敏感資料外洩且具備高測試覆蓋率：

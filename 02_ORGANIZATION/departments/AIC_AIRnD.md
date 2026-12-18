@@ -2,7 +2,9 @@
 id: AIC-DEPT-01
 kind: document
 title: AIC 虛擬部門角色卡：AI 研發部（AI R&D）
-status: 待核准
+status: 已生效
+approved_on: "2026-12-18"
+approval_evidence: "董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」"
 version: "1.0"
 owner: AIC 資產與創新中心（XKSYSTEM-AIC-001）
 last_updated: 2026-12-18
@@ -13,7 +15,7 @@ last_updated: 2026-12-18
 - **所屬中心**：AIC 資產與創新中心（`XKSYSTEM-AIC-001`）
 - **指揮鏈**：董事長 ➔ 總經理（GM）派工中樞 ➔ 四大價值中心／七部門職能對照；XK Nexus 為董事長／總經理之下的 AI 中央調度中樞，不繞過 GM 派工（依 [ORG_AND_RACI.md](../ORG_AND_RACI.md)）
 - **SSOT 目標路徑**：`xk2022/company-brain-docs/02_ORGANIZATION/departments/AIC_AIRnD.md`
-- **治理與發布狀態**：待核准（本批次以 `doc/aic-5-departments-ssot` 開立 PR #47；董事長 2026-12-18 15:57（UTC+8）以「本次核准合併」明確給予 B-04 治理凍結期例外，並裁示修訂；經獨立覆核與董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
+- **治理與發布狀態**：已生效｜核准日：2026-12-18｜證據：董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」（原批次紀錄：本批次以 `doc/aic-5-departments-ssot` 開立 PR #47；董事長 2026-12-18 15:57（UTC+8）以「本次核准合併」明確給予 B-04 治理凍結期例外，並裁示修訂；經獨立覆核與董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
 
 ## 1. 部門定位與核心職責
 AI 研發部負責設計、標準化與持續優化全公司的 AI 提示詞（Prompt）、自動化工作流編排與模型路由策略，在確保輸出準確度的前提下，將每次任務的 Token 消耗與工具訂閱成本壓至最低：

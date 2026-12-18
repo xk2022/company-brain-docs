@@ -2,7 +2,9 @@
 id: CRO-DEPT-04
 kind: document
 title: CRO 虛擬部門角色卡：客戶關係部（Customer Relationship）
-status: 待核准
+status: 已生效
+approved_on: "2026-12-18"
+approval_evidence: "董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」"
 version: "1.0"
 owner: CRO 營收中心（XKSYSTEM-CRO-001）
 last_updated: 2026-12-18
@@ -14,7 +16,7 @@ last_updated: 2026-12-18
 - **指揮鏈**：董事長 ➔ 總經理（GM）派工中樞 ➔ 四大價值中心／七部門職能對照；XK Nexus 為董事長／總經理之下的 AI 中央調度中樞，不繞過 GM 派工（依 [ORG_AND_RACI.md](../ORG_AND_RACI.md)）
 - **SSOT 目標路徑**：`xk2022/company-brain-docs/02_ORGANIZATION/departments/CRO_CustomerRelationship.md`
 - **商業底線對齊**：CR 免費微調累計上限 4 小時、保固與付費維運邊界清晰、提升客戶留存與終身價值（LTV）
-- **治理與發布狀態**：待核准（本批次以 `doc/cro-5-departments-ssot` 開立 PR #45；董事長 2026-12-18 15:52（UTC+8）明確給予 B-04 治理凍結期例外；經獨立覆核與董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
+- **治理與發布狀態**：已生效｜核准日：2026-12-18｜證據：董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」（原批次紀錄：本批次以 `doc/cro-5-departments-ssot` 開立 PR #45；董事長 2026-12-18 15:52（UTC+8）明確給予 B-04 治理凍結期例外；經獨立覆核與董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
 
 ## 1. 部門定位與核心職責
 客戶關係部負責維繫簽約後與結案後之客戶信任關係，協助專案管理與客戶交付順利推進驗收與尾款回收，在商業層面守住「免費微調 4 小時上限」，並將客戶後續需求轉化為二期擴充（Phase 2）與長期維運合約：

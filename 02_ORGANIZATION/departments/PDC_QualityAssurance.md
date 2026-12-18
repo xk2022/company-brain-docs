@@ -2,7 +2,9 @@
 id: PDC-DEPT-08
 kind: document
 title: PDC 虛擬部門角色卡：品質保證（Quality Assurance）
-status: 待核准
+status: 已生效
+approved_on: "2026-12-18"
+approval_evidence: "董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」"
 version: "1.0"
 owner: PDC 產品與交付中心（XKSYSTEM-PDC-001）
 last_updated: 2026-12-18
@@ -15,7 +17,7 @@ last_updated: 2026-12-18
 - **七部門對照**：本虛擬部門對應 [ORG_AND_RACI.md](../ORG_AND_RACI.md) 之品保與資安部（QA 與 SECURITY 分開簽署）
 - **SSOT 目標路徑**：`xk2022/company-brain-docs/02_ORGANIZATION/departments/PDC_QualityAssurance.md`
 - **技術棧對齊**：JUnit 5 + Mockito + Spring Boot Test + 前端依 `XK-DOC-0045` 分流（React + TypeScript + Vite（管理後台優先）／Next.js App Router（需 SEO 之前台／官網））測試與 API 驗證
-- **治理與發布狀態**：待核准（本批次以 `doc/pdc-10-departments-ssot` 開立 PR #44；經獨立覆核與董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
+- **治理與發布狀態**：已生效｜核准日：2026-12-18｜證據：董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」（原批次紀錄：本批次以 `doc/pdc-10-departments-ssot` 開立 PR #44；經獨立覆核與董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
 
 ## 1. 部門定位與核心職責
 品質保證（QA）負責以獨立、可重現的驗證標準把關功能正確性、權限邊界、狀態流轉與回歸穩定度，在進入客戶 UAT 與正式上線前攔截高風險缺陷：

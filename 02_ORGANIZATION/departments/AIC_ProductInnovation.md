@@ -2,7 +2,9 @@
 id: AIC-DEPT-03
 kind: document
 title: AIC 虛擬部門角色卡：產品創新部（Product Innovation）
-status: 待核准
+status: 已生效
+approved_on: "2026-12-18"
+approval_evidence: "董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」"
 version: "1.0"
 owner: AIC 資產與創新中心（XKSYSTEM-AIC-001）
 last_updated: 2026-12-18
@@ -14,7 +16,7 @@ last_updated: 2026-12-18
 - **指揮鏈**：董事長 ➔ 總經理（GM）派工中樞 ➔ 四大價值中心／七部門職能對照；XK Nexus 為董事長／總經理之下的 AI 中央調度中樞，不繞過 GM 派工（依 [ORG_AND_RACI.md](../ORG_AND_RACI.md)）
 - **SSOT 目標路徑**：`xk2022/company-brain-docs/02_ORGANIZATION/departments/AIC_ProductInnovation.md`
 - **商業與驗證對齊**：以低成本精實實驗驗證「專案轉 SaaS」可行性，守住毛利複利與真實數據底線
-- **治理與發布狀態**：待核准（本批次以 `doc/aic-5-departments-ssot` 開立 PR #47；董事長 2026-12-18 15:57（UTC+8）以「本次核准合併」明確給予 B-04 治理凍結期例外，並裁示修訂；經獨立覆核與董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
+- **治理與發布狀態**：已生效｜核准日：2026-12-18｜證據：董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」（原批次紀錄：本批次以 `doc/aic-5-departments-ssot` 開立 PR #47；董事長 2026-12-18 15:57（UTC+8）以「本次核准合併」明確給予 B-04 治理凍結期例外，並裁示修訂；經獨立覆核與董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
 
 ## 1. 部門定位與核心職責
 產品創新部負責接收來自營收中心（CRO）的市場重複痛點與產品與交付中心（PDC）的模組沉澱成果，評估並設計「單次專案轉化為標準化 SaaS 產品」的商業模式、訂閱制架構雛形與低成本驗證實驗，在動用大規模研發資源前先用真實付費意願篩除偽需求：

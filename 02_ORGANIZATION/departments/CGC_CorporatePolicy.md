@@ -2,7 +2,9 @@
 id: CGC-DEPT-01
 kind: document
 title: CGC 虛擬部門角色卡：公司制度管理部（Corporate Policy & Governance）
-status: 待核准
+status: 已生效
+approved_on: "2026-12-18"
+approval_evidence: "董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」"
 version: "1.0"
 owner: CGC 商業治理中心（XKSYSTEM-CGC-001）
 last_updated: 2026-12-18
@@ -14,7 +16,7 @@ last_updated: 2026-12-18
 - **指揮鏈**：董事長 ➔ 總經理（GM）派工中樞 ➔ 四大中心／七部門職能對照（依 [ORG_AND_RACI.md](../ORG_AND_RACI.md)）；XK Nexus 為董事長／總經理之下的 AI 中央調度中樞，負責路由判定、跨部門協作彙整與雙軌歸檔，**不得繞過總經理（GM）派工中樞**，亦不取代 GM 之立案、派工、合併與回報權責
 - **七部門對照與分工邊界**（依 [ORG_AND_RACI.md](../ORG_AND_RACI.md)）：對照總經理（GM）（Skill 與規範索引、制度提案）；制度修訂由 GM 提案、董事長最終核准，本部門僅檢核文件治理秩序與凍結期紀律，不自行宣告制度生效。與品保與資安部（`QA_SECURITY`）之分工：`QA_SECURITY` 負責專案交付之 GATE 2 審查，本部門不重複簽署 GATE 2。
 - **SSOT 目標路徑**：`xk2022/company-brain-docs/02_ORGANIZATION/departments/CGC_CorporatePolicy.md`
-- **治理與發布狀態**：待核准（本批次以 `doc/cgc-7-departments-ssot` 開立 PR #46；`02_ORGANIZATION/` 屬 B-04 治理凍結範圍（2026-12-17～12-31），凍結期內合併須董事長凍結例外裁示；經非原起草者獨立覆核並取得董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
+- **治理與發布狀態**：已生效｜核准日：2026-12-18｜證據：董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」（原批次紀錄：本批次以 `doc/cgc-7-departments-ssot` 開立 PR #46；`02_ORGANIZATION/` 屬 B-04 治理凍結範圍（2026-12-17～12-31），凍結期內合併須董事長凍結例外裁示；經非原起草者獨立覆核並取得董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
 
 ## 1. 部門定位與核心職責
 公司制度管理部負責維護全公司規章制度、目錄結構與版本生命週期的一致性，確保 GitHub（SSOT 純 SOP 與空白公版）與受控 Google Drive（正式商業與客戶檔案）的權威邊界清晰無衝突：

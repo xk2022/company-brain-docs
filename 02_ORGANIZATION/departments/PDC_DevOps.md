@@ -2,7 +2,9 @@
 id: PDC-DEPT-09
 kind: document
 title: PDC 虛擬部門角色卡：維運與部署（DevOps）
-status: 待核准
+status: 已生效
+approved_on: "2026-12-18"
+approval_evidence: "董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」"
 version: "1.0"
 owner: PDC 產品與交付中心（XKSYSTEM-PDC-001）
 last_updated: 2026-12-18
@@ -15,7 +17,7 @@ last_updated: 2026-12-18
 - **七部門對照**：本虛擬部門對應 [ORG_AND_RACI.md](../ORG_AND_RACI.md) 之維運商務部（環境、部署、備份與回滾）
 - **SSOT 目標路徑**：`xk2022/company-brain-docs/02_ORGANIZATION/departments/PDC_DevOps.md`
 - **技術棧對齊**：GitHub Actions + Docker + Spring Boot 4.2.x（Java 21）+ 前端依 `XK-DOC-0045` 分流（React + TypeScript + Vite（管理後台優先）／Next.js App Router（需 SEO 之前台／官網））+ PostgreSQL 17.x（強制 TLS）+ Flyway + Gitleaks
-- **治理與發布狀態**：待核准（本批次以 `doc/pdc-10-departments-ssot` 開立 PR #44；經獨立覆核與董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
+- **治理與發布狀態**：已生效｜核准日：2026-12-18｜證據：董事長 2026-12-18 17:22（UTC+8）裁示「將CB今日產出的所有角色卡，改為核准狀態發布」（原批次紀錄：本批次以 `doc/pdc-10-departments-ssot` 開立 PR #44；經獨立覆核與董事長 `CHAIRMAN-APPROVED <SHA>` 後，由總經理（GM）以標準 `--merge` 合併入 `main`）
 
 ## 1. 部門定位與核心職責
 維運與部署（DevOps）負責建構標準化、低成本且可重複驗證的建置、安全掃描與環境配置體系，透過自動化管線落實分支流發布紀律、環境隔離與零機密外洩，並為管理層提供完整的上線與回滾技術保障：
